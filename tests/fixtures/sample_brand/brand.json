@@ -1,0 +1,61 @@
+{
+  "id": "sample-coffee",
+  "name": "Sample Coffee Co.",
+  "website": "",
+  "is_sample": true,
+  "offer": "a fictional supplier of office refreshments, used only for regression tests",
+  "facts": [
+    {
+      "id": "S1",
+      "text": "Illustrative plans cover small and medium offices.",
+      "url": "sample brand website"
+    },
+    {
+      "id": "S2",
+      "text": "For this fictional example, assume a lower unit price than capsules.",
+      "url": "sample brand website"
+    },
+    {
+      "id": "S3",
+      "text": "For this fictional example, assume reusable containers reduce packaging.",
+      "url": "sample brand website"
+    },
+    {
+      "id": "S4",
+      "text": "Fictional reference customers: Example Office and Example Hotel.",
+      "url": "sample brand website"
+    }
+  ],
+  "segments": [
+    {
+      "name": "Company",
+      "unit": "employees"
+    },
+    {
+      "name": "Coworking space",
+      "unit": "desks"
+    },
+    {
+      "name": "Hotel",
+      "unit": "rooms"
+    }
+  ],
+  "vendor_label": "coffee vendor",
+  "setup_label": "coffee setup",
+  "setup_examples": "machine brand, capsules, local roaster, coffee bar",
+  "events": "office move, opening, new floor, renovation, expansion, fundraising, fast hiring",
+  "source_hints": "the organisation's own site, annuaire-entreprises.data.gouv.fr, press, and hotel booking pages for room counts",
+  "identity_ignore": "accents, \"Hôtel/Hotel\" and legal suffixes",
+  "decision_topic": "the coffee / pantry supplier",
+  "decision_roles": "- Company: Office Manager, Workplace / Facility Manager, HR / People, COO or CFO; the founder if under 50 staff.\n- Coworking space: Community Manager, Site / General Manager, Operations Manager, founder.\n- Hotel: General Manager (Directeur), Hotel Manager, F&B Manager, owner.",
+  "dim_rules": "1. Commercial potential - compare the stated size with the illustrative offer [S1].\n2. Switching opportunity - explain upgrade opportunities and barriers; unknown setup is a gap [S2, S3].\n3. Buying timing - compare every event with today and distinguish completed events from future opportunities.\n4. ICP fit - explain fit using brand facts [S4]; distinguish fact from inference.\nUnknown vendor is a GAP, not a negative: assessment Unknown. No known event = Unknown, not Weak. An event already completed is not an upcoming window. Evaluate only cited facts; do not give numerical scores.",
+  "tier_rules": "A - High priority: strong commercial rationale supported by credible evidence, with a plausible entry point or a\n    timely buying signal, and no major identified barrier.\nB - Medium priority: reasonable fit, but the opportunity, timing or key evidence is incomplete or less compelling.\nC - Low priority: weak commercial rationale, poor fit, or a material barrier that makes outreach now less attractive.",
+  "search_location": {
+    "country": "FR",
+    "city": "Paris",
+    "timezone": "Europe/Paris"
+  },
+  "report_notes": [
+    "All brand statements and test leads are illustrative regression data, not evidence about real organisations."
+  ]
+}

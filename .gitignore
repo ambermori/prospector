@@ -1,0 +1,46 @@
+# Local credentials and configuration
+/config/secrets.yaml
+/config/config.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+
+# Business data, exports, browser sessions, and logs
+/data/
+/logs/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local test artifacts
+/.test-tmp*/
+/.guide-*.png
+/.ui-*.png
+/temp/
+/test-results/
+/playwright-report/
+
+# Private development context
+CLAUDE.md
+.claude/
+.codex/
+.agents/
+.idea/
+.vscode/
+
+# Build outputs
+/build/
+/dist/
+*.spec
+*.log
+.DS_Store
+Thumbs.db

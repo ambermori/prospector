@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prospector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <label class="campaign-pick">Brand <select id="brand-select"></select></label>
+  <button id="new-brand" type="button" class="ghost">New brand</button>
+  <label class="campaign-pick">Campaign <select id="campaign-select"></select></label>
+  <button id="new-campaign" type="button" class="ghost">New</button>
+  <button id="settings-open" type="button" class="ghost">Settings</button>
+  <button id="help" type="button" class="ghost help-btn">? Guide</button>
+</header>
+
+<div id="new-brand-box" class="help-modal" hidden>
+  <div class="help-box" style="height:auto;max-width:440px">
+    <div class="help-head"><b>New brand</b></div>
+    <div class="help-body"><input id="new-brand-name" type="text" placeholder="Brand name" style="width:100%;box-sizing:border-box">
+      <div class="inline"><button id="new-brand-go" type="button" class="primary">Create</button><button id="new-brand-cancel" type="button" class="ghost">Cancel</button></div></div>
+  </div>
+</div>
+
+<div id="help-modal" class="help-modal" hidden>
+  <div class="help-box">
+    <div class="help-head"><b id="help-title">Guide</b><button id="help-close" type="button" class="ghost">Close</button></div>
+    <div id="help-body" class="help-body"></div>
+  </div>
+</div>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="help-head"><b id="settings-title">Settings</b><button id="settings-close" type="button" class="ghost">Close</button></div>
+  <div class="settings-body"><label for="ui-language">Language</label>
+    <select id="ui-language"><option value="en">English</option><option value="zh">&#31616;&#20307;&#20013;&#25991;</option></select>
+    <p id="settings-error" class="report bad" hidden></p>
+  </div>
+</dialog>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="brand">Brand</button>
+  <button type="button" data-tab="pool" class="active">① Company pool</button>
+  <button type="button" data-tab="contacts">② Contacts (LinkedIn)</button>
+  <button type="button" data-tab="sequence">③ Outreach &amp; export</button>
+  <button type="button" data-tab="leads">④ Lead prioritisation</button>
+</nav>
+
+<section id="jobbar" class="jobbar" hidden>
+  <div class="job-head">
+    <span id="job-label" class="job-label"></span>
+    <div class="progress"><div id="job-progress"></div></div>
+    <span id="job-count" class="muted small"></span>
+    <button id="job-stop" type="button" class="ghost small-btn">Stop</button>
+    <button id="job-toggle" type="button" class="ghost small-btn">Log</button>
+    <button id="job-close" type="button" class="ghost small-btn" hidden>Close</button>
+  </div>
+  <pre id="job-log" class="job-log" hidden></pre>
+</section>
+
+<p id="nokey" class="banner warn" hidden>No AIHubMix API key found: add aihubmix_api_key to config/secrets.yaml.</p>
+
+<main>
+  <!-- 品牌资料：prompt 和 ④ 标准里和行业有关的文字都来自这里 -->
+  <section class="tab" data-panel="brand" hidden>
+    <div class="card brand-form">
+      <h2>Brand profile <span id="br-sample" class="count" hidden>Sample data</span></h2>
+      <div class="inline">
+        <label>Name <input id="br-name" type="text"></label>
+        <label>Website <input id="br-website" type="text" placeholder="https://"></label>
+        <button id="br-draft" type="button" title="Reads the website with web search and fills in this form. Nothing is saved until you press Save.">Draft from website (AI)</button>
+      </div>
+      <label>What it sells, and to whom <textarea id="br-offer" rows="2" placeholder="a French company that ..."></textarea></label>
+      <div class="br-facts-wrap">
+        <div class="br-facts-title">Facts the AI may cite</div>
+        <div id="br-facts"></div>
+        <button id="br-add-fact" type="button" class="ghost small-btn">+ Add fact</button>
+      </div>
+      <label id="br-personas-wrap" hidden>Drafted personas to add, one per line: Name: keyword, keyword <textarea id="br-personas" rows="4"></textarea></label>
+      <div class="inline"><button id="br-save" type="button" class="primary">Save</button></div>
+    </div>
+  </section>
+
+  <!-- ① 公司池 -->
+  <section class="tab" data-panel="pool">
+    <details class="card disclosure">
+      <summary>Pull a large company pool <span id="pull-info" class="count"></span></summary>
+      <div class="inline">
+        <span>Employees</span>
+        <span id="size-opts" class="inline"></span>
+      </div>
+      <div class="filter-row">
+        <span class="flabel">Sectors</span>
+        <div id="pool-sections" class="chips" title="None selected = all sectors"></div>
+      </div>
+      <div class="inline">
+        <label title="French department codes, comma-separated. Empty = all of France.">Departments <input id="pool-deps" type="text" placeholder="75, 92"></label>
+        <label title="Two-digit NAF divisions to remove from the results, comma-separated.">Exclude divisions <input id="pool-excl" type="text" placeholder="78, 81"></label>
+        <label class="check" title="Unchecked: independent SMEs (PME) only. Checked: subsidiaries of large groups too."><input type="checkbox" id="include-groups"> Include group subsidiaries</label>
+        <button id="pull" type="button" class="primary" title="Official French company register">Pull company pool</button>
+        <button id="pool-import" type="button" title="Excel or CSV with a Company column; optional: Website, Employees, Location, Industry, SIREN. Added to the current pool.">Import companies…</button>
+      </div>
+    </details>
+
+    <details class="card disclosure">
+      <summary>Existing clients (excluded) <span id="cl-count" class="count"></span></summary>
+      <div class="inline">
+        <button id="cl-import" type="button" class="ghost">Import list file…</button>
+
+        <label class="check"><input type="radio" name="cl-mode" value="append" checked> Add to list</label>
+        <label class="check"><input type="radio" name="cl-mode" value="replace"> Replace the whole list</label>
+        <button id="cl-toggle" type="button" class="ghost small-btn">View / paste</button>
+      </div>
+      <div id="cl-panel" hidden>
+        <textarea id="cl-paste" rows="3" placeholder="Or paste here: one company per line, optionally with its SIREN (Acme; 829 ...)"></textarea>
+        <div class="inline"><button id="cl-paste-go" type="button" class="ghost small-btn">Import pasted list</button></div>
+        <div id="cl-list" class="cl-list"></div>
+      </div>
+    </details>
+
+    <details class="card disclosure" id="filter-card" hidden>
+      <summary>Filter <span id="filtered-count" class="count"></span></summary>
+      <div class="filter-row">
+        <span class="flabel">Industry</span>
+        <div id="f-divisions" class="chips"></div>
+      </div>
+      <div class="filter-row">
+        <span class="flabel">Employees</span>
+        <div id="f-sizes" class="chips"></div>
+      </div>
+      <div class="filter-row">
+        <span class="flabel">District</span>
+        <div id="f-arr" class="chips"></div>
+      </div>
+      <div class="filter-row">
+        <span class="flabel">Other</span>
+        <label class="check"><input type="checkbox" id="f-hq"> Head office in the target area only</label>
+        <input id="f-q" type="text" placeholder="Search by name">
+        <label title="Recommended = head office in the target area and single office first">Sort <select id="f-sort">
+          <option value="default" title="Head office in the target area and single office first">Recommended</option>
+          <option value="size">Employees, largest first</option>
+          <option value="name">Name</option>
+        </select></label>
+      </div>
+    </details>
+
+    <div class="pick-row" id="pick-row" hidden>
+      <span id="pick-count" class="muted small"></span>
+      <button id="pick-clear" type="button" class="ghost small-btn">Clear selection</button>
+
+    </div>
+    <div class="table-scroll" tabindex="0">
+    <table class="tbl" id="pool-table" hidden>
+      <colgroup><col style="width:36px"><col style="width:44px"><col style="width:25%"><col style="width:100px"><col style="width:23%"><col style="width:16%"><col></colgroup>
+      <thead><tr><th class="w-check"><input type="checkbox" id="pick-page" title="Select the companies shown"></th><th>#</th><th>Company</th><th>Employees</th><th>Address</th><th>Industry</th><th>Contact</th></tr></thead>
+      <tbody id="pool-body"></tbody>
+    </table>
+    </div>
+    <div class="more-row"><button id="pool-more" type="button" class="ghost" hidden>Show more</button></div>
+    <p id="pool-empty" class="empty">No company pool yet. Tick employee ranges and click "Pull company pool".</p>
+  </section>
+
+  <!-- ② 联系人（LinkedIn） -->
+  <section class="tab" data-panel="contacts" hidden>
+    <details class="card disclosure">
+      <summary title="Top to bottom = search priority; keywords are searched together with OR">Personas</summary>
+      <div id="roles" class="rows"></div>
+      <button id="persona-new" type="button" class="ghost small-btn">+ New persona</button>
+    </details>
+
+    <div class="card">
+      <h2>Find contacts on LinkedIn</h2>
+      <div class="inline">
+        <span class="flabel">Which</span>
+        <label class="check"><input type="radio" name="scope" value="filtered" checked> Filtered in ① <span id="scope-filtered" class="muted small"></span></label>
+        <label class="check"><input type="radio" name="scope" value="picked"> Selected in ① <span id="scope-picked" class="muted small"></span></label>
+      </div>
+      <div class="inline">
+        <span class="flabel">Mode</span>
+        <label class="check"><input type="radio" name="mode" value="target"> Stop at <input id="target" type="number" min="1"> with a contact</label>
+        <label class="check" title="Searches up to this many companies per run; the next run continues where it stopped"><input type="radio" name="mode" value="all"> All · <input id="batch" type="number" min="1"> per batch</label>
+      </div>
+      <div class="inline">
+        <span class="flabel"></span>
+        <label title="Most LinkedIn pages opened in one run">Max <input id="li-pages" type="number" min="5"> pages</label>
+        <button id="find" type="button" class="primary">Search LinkedIn</button>
+
+      </div>
+      <p id="last-report" class="report" hidden></p>
+    </div>
+
+    <h3>With a contact <span id="done-count" class="count"></span>
+      <span class="cols-wrap"><button id="cols-btn" type="button" class="ghost small-btn">Columns</button>
+        <div id="cols-pop" class="cols-pop" hidden></div></span></h3>
+    <div class="table-scroll" tabindex="0">
+    <table class="tbl" id="contacts-table">
+      <colgroup id="done-columns"></colgroup>
+      <thead id="done-head"></thead>
+      <tbody id="done-body"></tbody>
+    </table>
+    </div>
+    <p id="done-empty" class="empty">No company with a contact yet.</p>
+
+    <details class="card disclosure" id="nf-card" hidden>
+      <summary>Not found on LinkedIn <span id="nf-count" class="count"></span></summary>
+      <div class="inline">
+        <label class="check"><input type="checkbox" id="nf-all"> Select all</label>
+        <button id="web-enrich" type="button" class="primary">Fill in selected with web search</button>
+        <span id="nf-picked" class="muted small"></span>
+      </div>
+      <div class="table-scroll" tabindex="0">
+    <table class="tbl">
+        <thead><tr><th class="w-check"></th><th>Company</th><th>Result</th><th>Add manually</th><th></th></tr></thead>
+        <tbody id="nf-body"></tbody>
+      </table>
+    </div>
+    </details>
+  </section>
+
+  <!-- ③ 外联序列与导出 -->
+  <section class="tab" data-panel="sequence" hidden>
+    <details class="card disclosure">
+      <summary>Personas &amp; templates <span id="tp-count" class="count"></span></summary>
+      <div class="tp-layout">
+        <div class="tp-side">
+          <div id="tp-list" class="tp-list"></div>
+          <button id="tp-import-open" type="button" class="ghost">Import templates…</button>
+        </div>
+        <div id="tp-main" class="tp-main"></div>
+      </div>
+    </details>
+
+    <div class="card" id="tpi-card" hidden>
+      <h2>Import templates</h2>
+      <div class="inline">
+        <button id="tpi-file" type="button" class="ghost">Choose file…</button>
+
+      </div>
+      <textarea id="tpi-text" rows="8" placeholder="Persona 1: Operations&#10;&#10;Subject: A simpler setup for [Company]&#10;&#10;Hi [First Name], …"></textarea>
+      <div class="inline">
+        <button id="tpi-parse" type="button" class="primary">Detect templates</button>
+        <button id="tpi-close" type="button" class="ghost">Close</button>
+      </div>
+      <div id="tpi-cands"></div>
+      <div id="tpi-actions" class="tpi-actions" hidden>
+        <button id="tpi-go" type="button" class="primary">Import selected</button>
+        <span id="tpi-msg" class="muted small"></span>
+      </div>
+    </div>
+
+    <details class="card disclosure">
+      <summary>Variables</summary>
+      <div id="tp-vars" class="vars"></div>
+    </details>
+
+    <div class="card">
+      <h2>Contacts &amp; emails by company <span id="pz-count" class="count"></span></h2>
+      <div id="pz-box"></div>
+    </div>
+
+    <div class="card">
+      <h2>Export</h2>
+      <p id="export-warn" class="report bad" hidden></p>
+      <div class="inline">
+        <button id="export-xlsx" type="button" class="primary">Export Excel</button>
+        <button id="export-md" type="button" class="ghost">Export report (.md)</button>
+        <button id="open-exports" type="button" class="ghost">Open export folder</button>
+      </div>
+      <p id="export-msg" class="muted small" hidden></p>
+    </div>
+  </section>
+
+  <!-- ④ 线索分档 -->
+  <section class="tab" data-panel="leads" hidden>
+    <div class="card">
+      <div class="inline">
+        <div class="seg" id="ld-set">
+          <button type="button" data-set="mock" class="active">Lead list <span class="count" id="ld-n-mock"></span></button>
+          <button type="button" data-set="real">Company pool (from ②) <span class="count" id="ld-n-real"></span></button>
+        </div>
+        <span id="ld-tiers" class="ld-tiers"></span>
+        <span id="ld-start" class="small"></span>
+        <span class="muted small" id="ld-usd" title="AI cost for ④"></span>
+      </div>
+      <div class="inline">
+        <button id="ld-enrich" type="button" class="primary">Enrich accounts (AI)</button>
+        <button id="ld-assess" type="button" class="primary">Assess &amp; prioritise (AI)</button>
+        <button id="ld-contacts" type="button" title="Only tier A leads with a verified identity and no contact yet">Enrich contacts</button>
+        <span id="ld-calls" class="small" hidden>Prompts: <button id="ld-assess-call" type="button" class="link" title="Assessment prompt &amp; output" hidden>Assess</button>
+          <button id="ld-prio-call" type="button" class="link" title="Prioritisation prompt &amp; output" hidden>Prioritise</button></span>
+        <span class="sep"></span>
+        <button id="ld-import-open" type="button" class="ghost small-btn mock-only">Import leads</button>
+        <button id="ld-export" type="button" class="ghost small-btn">Export report (.md + .xlsx)</button>
+      </div>
+      <div id="ld-stale" class="ld-stale" hidden>Criteria changed — results are from the old version</div>
+      <div id="ld-import" class="ld-import" hidden>
+        <textarea id="ld-import-text" rows="5" placeholder="Company Name&#9;Segment&#9;Size&#9;Location&#9;Current Vendor&#9;Notes"></textarea>
+        <div class="inline">
+          <button id="ld-import-paste" type="button">Use pasted table</button>
+          <button id="ld-import-file" type="button" class="ghost">Choose file (.xlsx / .csv)</button>
+          <button id="ld-import-seed" type="button" class="ghost" hidden>Restore the saved lead list</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="card" id="ld-rules-card">
+      <summary>Criteria</summary>
+      <div class="ld-criteria">
+        <label>Four dimensions <textarea id="ld-dims" rows="14"></textarea></label>
+        <label>A / B / C <textarea id="ld-tier-rules" rows="5"></textarea></label>
+        <label>Decision makers (used by Enrich contacts) <textarea id="ld-roles" rows="3"></textarea></label>
+        <div class="inline"><button id="ld-save-criteria" type="button" class="primary">Save criteria</button></div>
+      </div>
+      <div id="ld-rules"></div>
+    </details>
+
+    <div class="table-scroll" tabindex="0">
+    <table class="tbl ld-tbl">
+      <thead><tr><th>#</th><th>Tier</th><th>Company</th><th>Size / vendor</th>
+        <th class="dm" title="Commercial potential">Potential</th><th class="dm" title="Switching opportunity">Switching</th><th class="dm" title="Buying timing">Timing</th><th class="dm">ICP fit</th><th class="dm" title="Data confidence">Confidence</th>
+        <th>Status</th><th>Identity</th></tr></thead>
+      <tbody id="ld-body"></tbody>
+    </table>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

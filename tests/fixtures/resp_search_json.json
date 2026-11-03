@@ -1,0 +1,52 @@
+{
+  "status": "completed",
+  "model": "test-model",
+  "output": [
+    {
+      "type": "web_search_call",
+      "action": {
+        "type": "search",
+        "queries": [
+          "synthetic company headcount"
+        ],
+        "sources": [
+          {
+            "url": "https://www.example.org/hotel-guide/welcome/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "web_search_call",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.example.org/hotel-guide/welcome/"
+      }
+    },
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"accounts\": [{\"name\": \"Example Hotel 1\", \"paris_address\": \"9 Example Street, 75011 Paris ([example.org](https://www.example.org/hotel-guide/welcome/))\", \"employees\": null}, {\"name\": \"Example Hotel 2\", \"paris_address\": \"2 Example Street, Paris\", \"employees\": null}, {\"name\": \"Example Hotel 3\", \"paris_address\": \"3 Example Street, Paris\", \"employees\": null}]}",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.example.org/hotel-guide/welcome/",
+              "title": "Synthetic source"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 100,
+    "output_tokens": 50
+  },
+  "tool_usage": {
+    "web_search": {
+      "num_requests": 16
+    }
+  }
+}

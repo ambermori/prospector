@@ -1,0 +1,12 @@
+# Copy to config.yaml. Model availability depends on your provider account.
+aihubmix_base_url: "https://aihubmix.com/v1"
+search_model: "gpt-6-sol"
+search_effort: "low"
+search_context_size: "medium"
+writing_model: "gpt-6-luna"
+writing_effort: "low"
+concurrency: 3
+timeout_seconds: 240
+
+# Optional display estimates, not live provider prices. Supply your own rates.
+prices: {}

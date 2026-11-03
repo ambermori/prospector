@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "siren": "000000001",
+      "nom_complet": "EXAMPLE FINANCE",
+      "tranche_effectif_salarie": "31",
+      "annee_tranche_effectif_salarie": "2024",
+      "activite_principale": "66.19B",
+      "categorie_entreprise": "PME",
+      "nombre_etablissements_ouverts": 1,
+      "siege": {
+        "code_postal": "75013",
+        "adresse": "1 RUE EXEMPLE 75013 PARIS",
+        "libelle_commune": "PARIS"
+      },
+      "dirigeants": [
+        {
+          "type_dirigeant": "personne physique",
+          "prenoms": "ALICE",
+          "nom": "EXAMPLE",
+          "qualite": "President"
+        },
+        {
+          "type_dirigeant": "personne physique",
+          "prenoms": "BOB",
+          "nom": "EXAMPLE",
+          "qualite": "Commissaire aux comptes"
+        },
+        {
+          "type_dirigeant": "personne morale",
+          "denomination": "EXAMPLE HOLDING",
+          "qualite": "Director"
+        }
+      ]
+    },
+    {
+      "siren": "000000002",
+      "nom_complet": "EXAMPLE AGENCIES",
+      "tranche_effectif_salarie": "22",
+      "annee_tranche_effectif_salarie": "2024",
+      "activite_principale": "62.01Z",
+      "categorie_entreprise": "PME",
+      "nombre_etablissements_ouverts": 2,
+      "siege": {
+        "code_postal": "69001",
+        "adresse": "2 RUE EXEMPLE 69001 LYON",
+        "libelle_commune": "LYON"
+      },
+      "matching_etablissements": [
+        {
+          "code_postal": "75016",
+          "adresse": "3 RUE EXEMPLE 75016 PARIS",
+          "libelle_commune": "PARIS",
+          "etat_administratif": "A"
+        }
+      ],
+      "dirigeants": []
+    }
+  ],
+  "total_results": 2,
+  "page": 1,
+  "per_page": 25,
+  "total_pages": 1
+}

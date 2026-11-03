@@ -1,0 +1,165 @@
+{
+  "source": "Synthetic regression lead list; not for prospecting",
+  "rows": [
+    [
+      "Example Hotel 01",
+      "Hotel",
+      45,
+      "Paris 9e",
+      "Unknown",
+      "Illustrative hotel, renovated 2025"
+    ],
+    [
+      "Example Coworking space 02",
+      "Coworking space",
+      120,
+      "Paris 11e",
+      "None (in-house machine)",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 03",
+      "Company",
+      80,
+      "Paris 8e",
+      "Nespresso Professional",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Hotel 04",
+      "Hotel",
+      60,
+      "Boulogne-Billancourt",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 05",
+      "Company",
+      18,
+      "Paris 3e",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Coworking space 06",
+      "Coworking space",
+      80,
+      "Paris 10e",
+      "Local roaster (unnamed)",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Hotel 07",
+      "Hotel",
+      32,
+      "Paris 4e",
+      "Competitor: Malongo",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 08",
+      "Company",
+      150,
+      "La Defense",
+      "Nespresso Professional",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Coworking space 09",
+      "Coworking space",
+      60,
+      "Paris 20e",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Hotel 10",
+      "Hotel",
+      50,
+      "Levallois-Perret",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 11",
+      "Company",
+      35,
+      "Paris 2e",
+      "None (instant coffee)",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Coworking space 12",
+      "Coworking space",
+      150,
+      "Montreuil",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Hotel 13",
+      "Hotel",
+      70,
+      "Paris 9e",
+      "Competitor: Segafredo",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 14",
+      "Company",
+      60,
+      "Paris 15e",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Coworking space 15",
+      "Coworking space",
+      90,
+      "Paris 17e",
+      "Unknown",
+      "Illustrative space, opened early 2026"
+    ],
+    [
+      "Example Hotel 16",
+      "Hotel",
+      28,
+      "Paris 6e",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 17",
+      "Company",
+      40,
+      "Neuilly-sur-Seine",
+      "Nespresso Professional",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Coworking space 18",
+      "Coworking space",
+      45,
+      "Paris 19e",
+      "None (in-house machine)",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Hotel 19",
+      "Hotel",
+      55,
+      "Paris 7e",
+      "Unknown",
+      "Fictional regression scenario"
+    ],
+    [
+      "Example Company 20",
+      "Company",
+      22,
+      "Paris 11e",
+      "Unknown",
+      "Fictional regression scenario"
+    ]
+  ]
+}
