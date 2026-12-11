@@ -1,3 +1,9 @@
+## Try the offline demo first
+
+On first launch, LumaDesk Demo opens with a fictional brand, companies, contacts, outreach templates and priority results already filled in. Follow the guidance on each tab, or create a new campaign and replay the workflow from pulling companies to exporting outreach. No API key or LinkedIn login is needed: searches and assessments replay local scenarios, tiers are preset examples, and exports are real files marked as fictional demo material. Editing criteria does not run a live model; source links open local scenario cards.
+
+Use Reset demo to restore the starting scenario, or Use my own data to work with real prospects. Your other brands are kept separate, and Try demo in the top bar lets you return later.
+
 ## From a target customer to a sales conversation
 
 Prospector helps you prepare for business development: identify relevant companies, find suitable contacts and prepare outreach for them. The result is an actionable prospect list with supporting copy, rather than a collection of company names. You still send emails or LinkedIn messages through your own tools.

@@ -4,6 +4,18 @@ Prospector 是一个用于 B2B 客户开发的桌面应用。你可以在这里�
 
 做 prospecting 时，找到公司往往只是开始。接下来还需要判断这家公司是否适合自己的产品、应该联系谁，以及怎样让对方理解这次联系与他的工作有什么关系。Prospector 将这些工作放在同一个流程里，让公司研究、联系人和外联文案能够衔接起来。它支持多品牌和中英文界面，适合围绕不同业务分别开展客户开发。
 
+## 先体验一个完整的 Demo
+
+首次启动会直接进入 **LumaDesk Demo**，这是一个虚构的办公设备订阅品牌。品牌介绍、十家目标公司、七位已找到的联系人、三类目标角色的外联模板，以及 A / B / C 线索评估都已经准备好，你可以沿着页面上的提示体验完整流程，无需先配置 API key 或登录 LinkedIn。
+
+Demo 可以筛选公司、查看证据、修改模板和变量，并导出 Excel / Markdown 文件。点击搜索、补充资料或评估时，应用会重放本地场景，不访问 LinkedIn、不调用 AI，也不产生费用。评级来自预设案例，修改评估标准不会触发真正的模型推理；来源按钮打开的是本地场景卡片。页面和导出文件都会注明这些内容是虚构的。
+
+想从头试一次，可以在 Demo 中新建批次，再依次体验拉取公司、搜索联系人、评估和外联。点击“重置 Demo”会恢复初始场景，其他品牌不受影响。准备处理真实业务时，选择“使用自己的数据”；已有使用记录的用户也可以随时通过顶栏的“体验 Demo”进入样机。
+
+![Demo 公司池](docs/demo-company-pool.png)
+
+![Demo 线索优先级](docs/demo-prioritisation.png)
+
 ## 怎样完成一次客户开发
 
 开始之前，先准备品牌介绍、官网，以及对目标客户的大致判断，例如希望服务哪些地区、行业和规模的企业。如果已经有公司名单、已有客户名单或外联模板，也可以在后面的流程中提供给应用。
@@ -53,7 +65,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-首次配置时，复制仓库提供的示例文件。如果已经有自己的配置，可以直接修改现有文件：
+只体验 Demo 时可以跳过配置，直接启动应用。使用真实 AI 功能前，复制仓库提供的示例文件。如果已经有自己的配置，可以直接修改现有文件：
 
 ```powershell
 Copy-Item config/config.example.yaml config/config.yaml
@@ -74,7 +86,7 @@ AI 功能目前通过 AIHubMix 调用。在 `config/config.yaml` 中设置账号
 .\.venv\Scripts\python.exe -m app.main
 ```
 
-首次启动会创建空白品牌和本地数据目录，你可以从填写自己的品牌资料开始。应用内置[中文指南](PLAYBOOK.zh.md)和[英文指南](PLAYBOOK.md)，界面语言可以在设置中切换。语言设置只改变界面和指南，业务资料、模板正文及 AI 原始输出保留原文。
+首次启动会创建独立的 Demo 品牌和本地数据目录，可以立即浏览完整样机。选择“使用自己的数据”后，再填写自己的品牌资料。应用内置[中文指南](PLAYBOOK.zh.md)和[英文指南](PLAYBOOK.md)，界面语言可以在设置中切换。语言设置只改变界面和指南，业务资料、模板正文及 AI 原始输出保留原文。
 
 联系人搜索使用系统 Microsoft Edge，需要你自行登录 LinkedIn。当前浏览器模块使用本机调试端口 `9334`，登录配置保存在项目同级的 `job_filter/data/linkedin/edge_profile` 中；使用时应避免其他工具同时占用这一配置。Playwright 使用系统 Edge，无需另行下载 Chromium。
 
@@ -94,7 +106,7 @@ AI 功能目前通过 AIHubMix 调用。在 `config/config.yaml` 中设置账号
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-单元测试使用临时品牌目录和固定样本，不需要真实 API key。`tests/check_ui_browser.py` 是另外运行的浏览器检查脚本。公开测试样本只用于回归测试，相关说明见 [tests/fixtures/README.md](tests/fixtures/README.md)。
+单元测试使用临时品牌目录和固定样本，不需要真实 API key。`tests/check_ui_browser.py` 是另外运行的浏览器检查脚本；`python tests/check_demo_browser.py` 会在隔离数据目录中检查 Demo 的完整流程，需要系统 Edge。公开测试样本只用于回归测试，相关说明见 [tests/fixtures/README.md](tests/fixtures/README.md)。
 
 ## 许可证
 

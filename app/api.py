@@ -17,7 +17,7 @@ import webbrowser
 from urllib.parse import quote
 
 from app import brand_draft, brands, campaign, clients_list, clipboard, export, fill, llm, registry, research
-from app import export_part2, lead_ai, leads
+from app import demo, export_part2, lead_ai, leads
 from app import templates as tpl
 from app import settings as settings_mod
 from app.config import load_settings
@@ -51,6 +51,9 @@ class Api:
     def __init__(self):
         self._lock = threading.RLock()
         self._job = None
+        self._demo_previous = None
+        if not brands._ids():
+            demo.install()
         self._load_brand()
 
     def _load_brand(self):
@@ -82,7 +85,46 @@ class Api:
                                      "area": registry.area_label(self._s.get("departments"))},
                     "campaign": view, "job": self._job.view() if self._job else None,
                     "models": {"search": conf["search_model"], "writing": conf["writing_model"]},
-                    "has_key": bool(conf["api_key"])}
+                    "has_key": bool(conf["api_key"]), "demo": demo.active()}
+
+    def enter_demo(self):
+        with self._lock:
+            if self._busy():
+                return {"ok": False, "error": "Stop the running task before switching modes"}
+            if not demo.active():
+                self._demo_previous = brands.active_id()
+            demo.install()
+            self._job = None
+            self._load_brand()
+        return {"ok": True}
+
+    def reset_demo(self):
+        with self._lock:
+            if not demo.active() or self._busy():
+                return {"ok": False, "error": "Open the demo and stop any running task before resetting"}
+            demo.populate()
+            self._job = None
+            self._load_brand()
+        return {"ok": True}
+
+    def leave_demo(self):
+        with self._lock:
+            if self._busy():
+                return {"ok": False, "error": "Stop the running task before switching modes"}
+            choices = [bid for bid in brands._ids() if not brands.load(bid).get("is_demo")]
+            bid = self._demo_previous if self._demo_previous in choices else (choices[0] if choices else brands.create("My brand")["id"])
+            return self.switch_brand(bid)
+
+    def _demo_job(self, label, kind, **options):
+        def work(job, _client):
+            with self._lock:
+                demo.apply(self, kind, job, **options)
+        return self._start(label, 1, work, offline=True)
+
+    def get_demo_source(self, url):
+        if not demo.active():
+            return {"ok": False, "error": "Not in demo mode"}
+        return {"ok": True, "text": demo.source_text(url)}
 
     def get_pool(self):
         with self._lock:
@@ -167,6 +209,8 @@ class Api:
         return {"ok": True}
 
     def start_brand_draft(self, website):
+        if demo.active():
+            return self._demo_job("Draft brand from website", "draft")
         website = (website or "").strip()
         if not brand_draft.domain_of(website):
             return {"ok": False, "error": "Enter the brand's website first"}
@@ -183,12 +227,16 @@ class Api:
 
     def new_campaign(self):
         with self._lock:
+            if self._busy():
+                return self.get_state()
             self._c = campaign.new_campaign()
             campaign.save(self._c)
         return self.get_state()
 
     def open_campaign(self, cid):
         with self._lock:
+            if self._busy():
+                return self.get_state()
             self._c = campaign.load(cid)
         return self.get_state()
 
@@ -234,6 +282,8 @@ class Api:
             job.result = {"kept": len(res["pool"]), "total_api": res["total_api"]}
             job.say(f"Done: {res['total_api']} companies in the register match; {len(res['pool'])} kept after removing "
                     f"those without an address in {area}" + (" and the excluded sectors" if excluded else ""))
+        if demo.active():
+            return self._demo_job("Pull company pool", "pull")
         return self._start("Pull company pool", 1, work)
 
     def pick_pool_file(self):
@@ -405,6 +455,8 @@ class Api:
             job.result = rep
             job.say(rep["summary"])
         label = f"Find contacts on LinkedIn (stop at {target})" if mode == "target" else f"Find contacts on LinkedIn (batch of {batch})"
+        if demo.active():
+            return self._demo_job(label, "find", order=order, limit=limit, target=target if mode == "target" else None)
         return self._start(label, limit, work)
 
     def start_web_enrich(self, sirens):
@@ -498,6 +550,8 @@ class Api:
                 campaign.save(c)
             job.result = rep
             job.say(rep["summary"])
+        if demo.active():
+            return self._demo_job("Web fill-in", "web", order=sirens)
         return self._start("Web fill-in", len(sirens), work)
 
     def remove_account(self, siren, removed):
@@ -694,7 +748,7 @@ class Api:
                     "real": out["real"], "assess_calls": d["assess_calls"], "start_with": d["start_with"],
                     "rules": {"dims": b["dim_rules"], "tiers": b["tier_rules"], "roles": b["decision_roles"], "facts": b["facts"]},
                     "stale": {w: d["assess_rules"].get(w, brands.criteria_hash(b)) != brands.criteria_hash(b) for w in ("mock", "real")},
-                    "brand": {k: b[k] for k in ("id", "name", "setup_label", "report_notes")},
+                    "brand": {**{k: b[k] for k in ("id", "name", "setup_label", "report_notes")}, "is_demo": b.get("is_demo", False)},
                     "has_seed": leads.has_seed(), "area": registry.area_label(self._s.get("departments")),
                     "usd": round(usd, 2)}
 
@@ -763,6 +817,8 @@ class Api:
 
     def start_lead_enrich(self, which, ids=None):
         """AI 补充公司信息（gpt-6-sol + web search）。默认只跑还没补充过的；ids 给了就重跑这几条。"""
+        if demo.active():
+            return self._demo_job("Enrich accounts (AI)", "enrich", which=which, ids=ids)
         def pick(d):
             rows = self._lead_set(d, which)
             return [x for x in rows if (x["id"] in ids if ids else not x.get("enrich"))]
@@ -780,6 +836,8 @@ class Api:
 
     def start_lead_contacts(self, which, ids=None):
         """A 档、还没有联系人的线索：AI 补充联系人（真实公司在 ② 已经有了，不再查）。ids 给了就只跑这几条（演示用）。"""
+        if demo.active():
+            return self._demo_job("Enrich contacts (AI)", "contacts", which=which, ids=ids)
         def pick(d):
             rows = self._lead_set(d, which)
             if ids:
@@ -797,6 +855,8 @@ class Api:
 
     def start_lead_assess(self, which):
         """AI 评估与分档（gpt-6-luna，两次调用，整组一起）：先按 4 个维度写亮点 / 缺点 / 缺口，再统一分 A / B / C。"""
+        if demo.active():
+            return self._demo_job("Assess & prioritise (AI)", "assess", which=which)
         if not brands.load()["offer"]:
             return {"ok": False, "error": "Fill in what this brand sells in the Brand tab first"}
         with self._lock:
@@ -831,7 +891,10 @@ class Api:
 
     # ---------- 后台任务 ----------
 
-    def _start(self, label, total, work):
+    def _start(self, label, total, work, offline=False):
+        # Fail closed: a demo action must explicitly select the offline runner.
+        if demo.active() and not offline:
+            return {"ok": False, "error": "Live requests are disabled in demo mode"}
         with self._lock:
             if self._job and self._job.running:
                 return {"ok": False, "error": f"\"{self._job.label}\" is still running; wait for it or stop it first"}
@@ -839,8 +902,10 @@ class Api:
         conf = load_settings()
 
         def run():
-            client = llm.Client(conf)
+            client = None
             try:
+                if not offline:
+                    client = llm.Client(conf)
                 work(job, client)
             except (llm.LLMError, registry.RegistryError, RuntimeError) as e:
                 job.error = str(e)
@@ -850,7 +915,7 @@ class Api:
                 job.say(f"Program error: {job.error}")
                 traceback.print_exc()
             finally:
-                snap = client.meter.snapshot(conf["prices"])
+                snap = client.meter.snapshot(conf["prices"]) if client else {"calls": 0}
                 if snap["calls"]:
                     job.say(f"AI usage: {snap['calls']} calls, {snap['searches']} searches, about ${snap['usd']:.3f}")
                 job.running = False
@@ -879,12 +944,16 @@ class Api:
             return False
 
     def open_url(self, url):
+        if demo.active():
+            return False
         if url and url.startswith(("http://", "https://")):
             webbrowser.open(url)
             return True
         return False
 
     def linkedin_search(self, name, company):
+        if demo.active():
+            return False
         q = quote(f"{name or ''} {company or ''}".strip())
         webbrowser.open(f"https://www.linkedin.com/search/results/people/?keywords={q}")
         return True

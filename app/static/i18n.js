@@ -2,6 +2,25 @@
 // Translate only UI-owned text. Company names, research and template bodies stay intact.
 const I18n = (() => {
   const zh = {
+    "Try demo": "体验 Demo",
+    "Offline demo": "离线 Demo",
+    "Reset demo": "重置 Demo",
+    "Use my own data": "使用自己的数据",
+    "Continue": "继续",
+    "Demo source card": "Demo 来源卡片",
+    "Fictional data. AI and LinkedIn actions replay local scenarios. No API key, login or usage charges.": "所有内容均为虚构。AI 与 LinkedIn 操作重放本地场景，无需密钥或登录，也不产生费用。",
+    "Reset all demo edits? Your other brands will be kept.": "重置 Demo 中的全部修改？其他品牌的数据会保留。",
+    "A fictional workplace subscription brand is ready. Review its offer and facts, then explore the target companies.": "这里已准备好一个虚构的办公设备订阅品牌。先了解产品和品牌事实，再查看它准备开发的目标公司。",
+    "Filter ten fictional companies and see one existing client excluded. Pull company pool replays the local list with your filters; Contacts (LinkedIn) can search your selection.": "公司池中有十家虚构公司，其中一家作为已有客户排除。可以筛选或勾选公司；拉取操作会按条件重放本地名单，再到“联系人（LinkedIn）”体验搜索。",
+    "Review seven fictional contacts, search the remaining company or use web fill-in on an unresolved result. All searches are offline simulations.": "已有七位虚构联系人可供查看。可以搜索尚未处理的公司，或对未找到的结果使用网页补充；这些操作均为离线模拟。",
+    "Compare A, B and C scenarios, open a row to inspect evidence, and replay enrichment or assessment. Ratings are preset demo outcomes. Export the priority report or continue to outreach.": "比较 A、B、C 三种机会，展开公司查看模拟证据，并体验补充资料和评估。评级来自预设场景。可导出优先级报告，再到“外联与导出”准备文案。",
+    "Open Personas & templates, edit a message and inspect filled-in company outreach. Export creates real Excel and Markdown files clearly marked as fictional demo material.": "展开“角色与模板”编辑文案，再查看各家公司填入变量后的内容。导出会生成真实可用的 Excel 和 Markdown 文件，并明确标注内容为虚构 Demo。",
+    "Explore Company pool": "前往公司池",
+    "Explore Contacts (LinkedIn)": "前往联系人（LinkedIn）",
+    "Explore Lead prioritisation": "前往线索优先级",
+    "Explore Outreach & export": "前往外联与导出",
+    "Back to Brand": "返回品牌",
+
     "Delete":"删除", "+ Date":"＋日期", "Persona":"目标角色", "First name":"名", "Last name":"姓", "Body":"正文", "Note (optional)":"备注（可选）", "Message to send once they accept":"对方接受邀请后发送的消息", "Follow-up email":"跟进邮件", "Connection":"好友邀请", "Connection request + after acceptance":"好友邀请与后续消息", "Insert variable…":"插入变量…", "+ New variable / link…":"＋新建变量／链接…", "Custom":"自定义", "Double-click to edit":"双击编辑", "No company with a contact in ② yet.":"② 中暂无已有联系人的公司。", "Choose a persona first":"请先选择目标角色", "The list is empty":"名单为空", "Removed":"已移除", "Error":"错误", "✗ Not found":"✗ 未找到", "(empty)":"（空）", "(inference)":"（推断）", "Strongest positive":"最强优势", "Main risk / gap":"主要风险／信息缺口", "Next action":"下一步行动", "Borderline":"临界情况", "Date check (code)":"日期检查", "Facts used in the assessment":"评估引用的事实", "Not enriched yet.":"尚未补充资料。", "Rejected namesakes":"已排除的同名公司", "Confirmed current on LinkedIn in ②":"已在②通过 LinkedIn 确认在职", "(not a target role)":"（非目标角色）", "Found by contact enrichment:":"联系人补充结果：", "No named contact found.":"未找到具名联系人。", "Enrichment":"补充资料", "Prompts & outputs":"提示词与输出", "Re-enrich this lead":"重新补充此线索", "Searches the model ran":"模型执行的搜索", "Output format (JSON schema)":"输出格式（JSON schema）", "Commercial potential":"商业潜力", "Switching opportunity":"更换机会", "Buying timing":"采购时机", "Data confidence":"数据可信度", "None selected = all sectors":"不选择表示所有行业", "French department codes, comma-separated. Empty = all of France.":"法国省份代码，用逗号分隔；留空表示法国全境。", "Two-digit NAF divisions to remove from the results, comma-separated.":"从结果中排除的两位 NAF 行业代码，用逗号分隔。", "Unchecked: independent SMEs (PME) only. Checked: subsidiaries of large groups too.":"不勾选时仅包含独立中小企业；勾选后也包含大集团子公司。", "Official French company register":"法国官方企业登记", "Select the companies shown":"选择当前显示的公司", "Top to bottom = search priority; keywords are searched together with OR":"从上到下为搜索优先级；关键词以“或”组合搜索。", "Most LinkedIn pages opened in one run":"单次任务最多打开的 LinkedIn 页面数", "LinkedIn keywords, comma-separated":"LinkedIn 关键词，用逗号分隔", "Delete this variable":"删除此变量", "Planned send date (optional)":"计划发送日期（可选）", "Remove date":"移除日期", "Optional: pick a planned send date":"可选：设置计划发送日期", "Template used for this step":"此步骤使用的模板",
     "Brand":"品牌", "Campaign":"批次", "New brand":"新建品牌", "New":"新建", "? Guide":"使用指南", "Guide":"使用指南", "Edit":"编辑", "Restore default":"恢复默认", "Guide saved":"使用指南已保存", "Default guide restored":"已恢复默认使用指南", "Discard your changes to the guide?":"放弃对使用指南的修改？", "Restore the default guide? Your edited version will be deleted.":"恢复默认使用指南？你修改过的版本会被删除。","Settings":"设置", "Language":"界面语言", "Close":"关闭", "Cancel":"取消", "Create":"创建", "Save":"保存", "Brand name":"品牌名称",
     "① Company pool":"① 公司池", "② Contacts (LinkedIn)":"② 联系人（LinkedIn）", "③ Outreach & export":"③ 外联与导出", "④ Lead prioritisation":"④ 线索优先级",

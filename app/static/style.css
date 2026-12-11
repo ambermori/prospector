@@ -438,3 +438,11 @@ main { padding: 16px 20px 32px; }
  .row.role, .var-row, .cl-item, .fact-row { grid-template-columns: minmax(0, 1fr); }
  .row.role input { width: 100%; }
 }
+
+/* Demo context stays separate from editable business content. */
+.demo-banner { padding: 12px 20px; background: #edf4ef; border-bottom: 1px solid #ccdacf; flex-shrink: 0; }
+.demo-banner[hidden] { display: none; }
+.demo-heading { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--accent); font-size: 13px; }
+.demo-context { margin: 8px 0; max-width: 1050px; font-size: 13px; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-actions button { font-size: 13px; padding: 5px 10px; }

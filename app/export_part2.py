@@ -126,6 +126,9 @@ def export_xlsx(data: dict, path: Path) -> Path:
             for c in row:
                 c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.freeze_panes = "E2"
+    if data["brand"].get("is_demo"):
+        from app import demo
+        demo.mark_workbook(wb)
     wb.save(path)
     return path
 
@@ -133,6 +136,8 @@ def export_xlsx(data: dict, path: Path) -> Path:
 # ---------- md 报告 ----------
 
 def build_report(data: dict) -> str:
+    if data["brand"].get("is_demo"):
+        return build_demo_report(data)
     mock, real = data["mock"], data["real"]
     L = [f"# {data['brand']['name']} - AI enrichment and lead prioritisation", "",
          f"_{datetime.now():%d %b %Y}. Every fact carries its source. Facts from the lead list are marked as list data "
@@ -251,6 +256,28 @@ def build_report(data: dict) -> str:
     L += prompts_section(data)
     L += automation_section()
     return "\n".join(L) + "\n"
+
+
+def build_demo_report(data):
+    from app import demo
+    lines = [f"# {data['brand']['name']} - Demo priority report", "", "> " + demo.NOTICE, "",
+             "Identity matches, contact readiness, evidence and ratings below are simulated. No websites or LinkedIn profiles were checked.", ""]
+    for which, title in (("mock", "Independent lead list"), ("real", "Company pool contacts")):
+        lines += ["## " + title, "", "| Company | Tier | Readiness (simulated) | Next action |", "| --- | --- | --- | --- |"]
+        for row in data[which]:
+            a = row.get("assess") or {}
+            lines.append(f"| {_md(row['name'])} | {a.get('tier', '-')} | {leads.STATUS_EN[row['status']]} | {_md(a.get('next_action', 'Review scenario'))} |")
+        for row in data[which]:
+            a = row.get("assess") or {}
+            lines += ["", "### " + row["name"], a.get("rationale", "Not assessed in the demo yet."), "",
+                      "- Main gap: " + a.get("main_risk_or_gap", "Review scenario"),
+                      "- Fictional contact: " + (contact_text(row) or "Not added yet")]
+            for dim in leads.DIMENSIONS:
+                lines.append(f"- {leads.DIM_EN[dim]}: {(a.get(dim) or {}).get('assessment', 'Unknown')}")
+            lines += ["", "Scenario facts: " + "; ".join(f["fact"] for f in a.get("facts") or []), ""]
+        for call in data["assess_calls"].get(which, []):
+            lines += _show(call, f"Offline scenario replay - {title}")
+    return "\n".join(lines) + "\n"
 
 
 def _call_of(x: dict, kind: str):

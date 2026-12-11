@@ -11,6 +11,7 @@
   <button id="new-brand" type="button" class="ghost">New brand</button>
   <label class="campaign-pick">Campaign <select id="campaign-select"></select></label>
   <button id="new-campaign" type="button" class="ghost">New</button>
+  <button id="demo-open" type="button" class="ghost">Try demo</button>
   <button id="settings-open" type="button" class="ghost">Settings</button>
   <button id="help" type="button" class="ghost help-btn">? Guide</button>
 </header>
@@ -51,6 +52,16 @@
   <button type="button" data-tab="sequence">③ Outreach &amp; export</button>
   <button type="button" data-tab="leads">④ Lead prioritisation</button>
 </nav>
+
+<section id="demo-banner" class="demo-banner" hidden>
+  <div class="demo-heading"><strong>Offline demo</strong><span>Fictional data. AI and LinkedIn actions replay local scenarios. No API key, login or usage charges.</span></div>
+  <div id="demo-context" class="demo-context"></div>
+  <div class="demo-actions">
+    <button id="demo-next" type="button" class="primary">Continue</button>
+    <button id="demo-reset" type="button" class="ghost">Reset demo</button>
+    <button id="demo-leave" type="button" class="ghost">Use my own data</button>
+  </div>
+</section>
 
 <section id="jobbar" class="jobbar" hidden>
   <div class="job-head">

@@ -75,7 +75,7 @@ window.addEventListener("pywebviewready", async () => {
   await loadTemplates();
   await loadLeads();
   renderBrand();
-  if (!S.brand.offer) showTab("brand");
+  if (S.demo || !S.brand.offer) showTab("brand");
 });
 
 // 窄窗口下表格改成上下排列（style.css），每格靠 data-label 显示列名
@@ -93,11 +93,14 @@ new MutationObserver(() => requestAnimationFrame(labelTableCells)).observe(docum
 function showTab(name) {
   $$("#tabs button").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
   $$(".tab").forEach((p) => { p.hidden = p.dataset.panel !== name; });
+  renderDemoGuide(name);
   requestAnimationFrame(() => { $("main").scrollTop = 0; });
 }
 
 // 换品牌后所有数据都要重取
 async function reloadBrand() {
+  BR_DRAFT = null;
+  PICKED.clear(); NF_PICKED.clear();
   LD_OPEN.clear();
   $("#jobbar").hidden = true;
   CRITERIA.forEach(([sel]) => { delete $(sel).dataset.saved; });   // 没保存的改动不带到别的品牌
@@ -217,6 +220,18 @@ function renderAll() {
 }
 
 function bind() {
+  const demoAction = async (action) => {
+    const result = await action();
+    if (!result.ok) { toast(result.error); return; }
+    await reloadBrand();
+    showTab("brand");
+  };
+  $("#demo-open").addEventListener("click", () => demoAction(() => api().enter_demo()));
+  $("#demo-reset").addEventListener("click", () => {
+    if (confirm(I18n.t("Reset all demo edits? Your other brands will be kept."))) demoAction(() => api().reset_demo());
+  });
+  $("#demo-leave").addEventListener("click", () => demoAction(() => api().leave_demo()));
+  $("#demo-next").addEventListener("click", () => showTab($("#demo-next").dataset.next));
   $("#tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-tab]");
     if (!b) return;
@@ -228,9 +243,19 @@ function bind() {
     // 点「列」面板外面就关掉（面板内容会重画，所以按事件路径判断）
     if (!e.composedPath().some((n) => n.id === "cols-pop" || n.id === "cols-btn")) $("#cols-pop").hidden = true;
   });
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", async (e) => {
     const u = e.target.closest("[data-url]");
-    if (u) { e.preventDefault(); api().open_url(u.dataset.url); }
+    if (u) {
+      e.preventDefault();
+      if (S && S.demo) {
+        const source = await api().get_demo_source(u.dataset.url);
+        if (!source.ok) { toast(source.error); return; }
+        setGuideMode("none");
+        I18n.text($("#help-title"), "Demo source card");
+        $("#help-body").innerHTML = `<pre class="call-pre">${esc(source.text)}</pre>`;
+        $("#help-modal").hidden = false;
+      } else api().open_url(u.dataset.url);
+    }
   });
   $("#campaign-select").addEventListener("change", async (e) => { await api().open_campaign(e.target.value); await refresh({ pool: true }); });
   $("#new-campaign").addEventListener("click", async () => { await api().new_campaign(); await refresh({ pool: true }); toast("Created an empty campaign"); });
@@ -449,7 +474,26 @@ function renderTop() {
   if (!items.some((c) => c.id === S.campaign.id)) items.unshift({ id: S.campaign.id, pool: 0, complete: 0 });
   sel.innerHTML = items.map((c) => `<option value="${esc(c.id)}" title="Pool ${c.pool} · with a contact ${c.complete}">${esc(campaignDate(c.id))}</option>`).join("");
   sel.value = S.campaign.id;
-  $("#nokey").hidden = !!S.has_key;
+  $("#nokey").hidden = !!S.has_key || !!S.demo;
+  $("#demo-banner").hidden = !S.demo;
+  $("#demo-open").hidden = !!S.demo;
+  renderDemoGuide();
+}
+
+const DEMO_STEPS = {
+  brand: ["A fictional workplace subscription brand is ready. Review its offer and facts, then explore the target companies.", "pool", "Explore Company pool"],
+  pool: ["Filter ten fictional companies and see one existing client excluded. Pull company pool replays the local list with your filters; Contacts (LinkedIn) can search your selection.", "contacts", "Explore Contacts (LinkedIn)"],
+  contacts: ["Review seven fictional contacts, search the remaining company or use web fill-in on an unresolved result. All searches are offline simulations.", "leads", "Explore Lead prioritisation"],
+  leads: ["Compare A, B and C scenarios, open a row to inspect evidence, and replay enrichment or assessment. Ratings are preset demo outcomes. Export the priority report or continue to outreach.", "sequence", "Explore Outreach & export"],
+  sequence: ["Open Personas & templates, edit a message and inspect filled-in company outreach. Export creates real Excel and Markdown files clearly marked as fictional demo material.", "brand", "Back to Brand"]
+};
+function renderDemoGuide(name) {
+  if (!S || !S.demo) return;
+  const tab = name || $("#tabs button.active")?.dataset.tab || "brand";
+  const [text, next, label] = DEMO_STEPS[tab];
+  I18n.text($("#demo-context"), text);
+  I18n.text($("#demo-next"), label);
+  $("#demo-next").dataset.next = next;
 }
 
 // ---------------- ① 公司池 ----------------

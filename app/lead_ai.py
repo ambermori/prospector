@@ -442,6 +442,8 @@ def read_call(raw) -> dict:
     p = brands.raw_dir() / Path(raw or "").name
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
+        if brands.load().get("is_demo") and isinstance(d.get("demo_record"), dict):
+            return d["demo_record"]
         r = llm.parse_response(d.get("response") or {})
     except (ValueError, OSError, llm.LLMError):
         return None

@@ -50,6 +50,8 @@ def account_rows(c: dict) -> list:
 
 
 def linkedin_label(ct: dict) -> str:
+    if brands.load().get("is_demo"):
+        return "Simulated only - no LinkedIn verification"
     li = ct.get("linkedin") or {}
     if li.get("status") == "current":
         return f"yes — currently at the company ({li.get('checked_at', '')})" + (
@@ -103,6 +105,9 @@ def export_xlsx(c: dict, s: dict, out_dir: Path = None, tdata: dict = None) -> P
                 x.alignment = Alignment(wrap_text=True, vertical="top")
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{brands.slug(brands.load()['name'])}_prospecting_{c['id']}_{_stamp()}.xlsx"
+    if brands.load().get("is_demo"):
+        from app import demo
+        demo.mark_workbook(wb)
     wb.save(path)
     return path
 
@@ -115,6 +120,9 @@ def build_report(c: dict, s: dict, prices: dict, tdata: dict = None) -> str:
     cost = usage_cost(u.get("by_model") or {}, u.get("searches", 0), prices)["usd"]
     tried = len(c.get("accounts") or {})
     L = [f"# {brands.load()['name']} — Prospecting report\n"]
+    if brands.load().get("is_demo"):
+        from app import demo
+        L += ["> " + demo.NOTICE, ""]
     short = _shortfall(c, s["target"])
     if short:
         L.append(f"> **{short}**\n")
