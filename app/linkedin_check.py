@@ -1,6 +1,6 @@
 """LinkedIn 核查：确认联系人现在还在这家公司；离职了（或 LinkedIn 上找不到）就在 LinkedIn 上找一个在职的人顶替。
 
-用户 2026-10-09 明确选的「全自动、放慢速度」：借用 linkedin_job_filter 已经登录的 Edge（调试端口 9334），
+用户 2026-10-09 明确选的「全自动、放慢速度」：借用 job_filter（岗位筛选）LinkedIn 平台已经登录的 Edge（调试端口 9334），
 Playwright connect_over_cdp 接管（连接写法照抄 job_desc_collector/app/fetcher.py）。每个页面之间随机等 5–10 秒，
 一次最多打开 N 个页面，碰到登录 / 验证页立即停下并把 Edge 提到前台让用户处理。
 
@@ -27,7 +27,7 @@ from app import llm
 
 EDGE_PATH = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PORT = 9334
-PROFILE_DIR = Path(__file__).resolve().parents[2] / "linkedin_job_filter" / "data" / "edge_profile"
+PROFILE_DIR = Path(__file__).resolve().parents[2] / "job_filter" / "data" / "linkedin" / "edge_profile"
 EDGE_RENDER_FLAGS = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
                      "--disable-background-timer-throttling"]
 LOGIN_PARTS = ("/login", "/authwall", "/checkpoint", "/uas/", "/signup")

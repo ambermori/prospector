@@ -898,17 +898,51 @@ class Api:
         with self._lock:
             return ui_preferences.save(language)
 
+    # 使用说明的自定义版放这里（data/ 不进仓库）；有就优先用，没有用项目根目录的默认版
+    GUIDE_DIR = None
+
+    @classmethod
+    def _playbook_paths(cls, language):
+        from app.config import DATA_DIR, ROOT_DIR
+        filename = "PLAYBOOK.zh.md" if language == "zh" else "PLAYBOOK.md"
+        return ROOT_DIR / filename, (cls.GUIDE_DIR or DATA_DIR / "guide") / filename
+
+    @staticmethod
+    def _render_playbook(text):
+        import markdown
+        return markdown.markdown(text, extensions=["tables", "sane_lists"])
+
+    def get_playbook_source(self, language="en"):
+        """编辑框用的 markdown 原文；custom = 是否已有自定义版。"""
+        default, custom = self._playbook_paths(language)
+        is_custom = custom.is_file()
+        try:
+            text = (custom if is_custom else default).read_text(encoding="utf-8")
+        except OSError:
+            text = ""
+        return {"text": text, "custom": is_custom}
+
     def get_playbook(self, language="en"):
         """顶栏「？使用说明」：PLAYBOOK.md → HTML（页面上不放大段说明，都写在这里）。"""
-        import markdown
-
-        from app.config import ROOT_DIR
+        default, custom = self._playbook_paths(language)
         try:
-            filename = "PLAYBOOK.zh.md" if language == "zh" else "PLAYBOOK.md"
-            text = (ROOT_DIR / filename).read_text(encoding="utf-8")
+            text = (custom if custom.is_file() else default).read_text(encoding="utf-8")
         except OSError as e:
             return f"<p>Cannot read PLAYBOOK.md: {e}</p>"
-        return markdown.markdown(text, extensions=["tables", "sane_lists"])
+        return self._render_playbook(text)
+
+    def save_playbook(self, language, text):
+        """保存自定义版（只写 data/guide，不动项目里的默认版）。"""
+        _, custom = self._playbook_paths(language)
+        custom.parent.mkdir(parents=True, exist_ok=True)
+        custom.write_text(text or "", encoding="utf-8")
+        return self._render_playbook(text or "")
+
+    def reset_playbook(self, language="en"):
+        """恢复默认 = 删掉自定义版。"""
+        _, custom = self._playbook_paths(language)
+        custom.unlink(missing_ok=True)
+        return self.get_playbook(language)
 
     def copy(self, text):
         try:

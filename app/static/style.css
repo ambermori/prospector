@@ -204,6 +204,9 @@ summary { cursor: pointer; font-weight: 600; }
 
 /* 使用说明（PLAYBOOK.md）阅读层；② 的 persona 行 */
 .help-btn { margin-left: 4px; }
+.help-actions { margin: 0; gap: 8px; }
+.help-editor { flex: 1; min-height: 0; width: auto; box-sizing: border-box; margin: 12px 18px 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; resize: none; font: 13px/1.6 Consolas, "Microsoft YaHei", monospace; }
+.help-editor[hidden], .help-body[hidden] { display: none; }
 /* ④ 线索打分 */
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .seg button { border: none; border-radius: 0; }

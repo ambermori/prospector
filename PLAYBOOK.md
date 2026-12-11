@@ -37,3 +37,7 @@ Once you know which company to approach and who will receive your message, move 
 After preparing your email or LinkedIn templates, complete shared values such as your signature and booking link, then review the actual copy for each company. Check that the persona assignment, names and company details are right and that no placeholders remain unresolved. If you assessed priorities, use that report to choose whom to approach first; the outreach export does not automatically restrict itself to high-priority companies.
 
 Finally, export your target companies, contacts and outreach material for use in your own sales workflow. You have now turned an initial customer profile into a set of selected opportunities, with someone to contact and a message ready for review. To resume later, choose the same brand and campaign. To start a fresh company-search run while keeping the brand context, create a new campaign under that brand.
+
+## Make this guide your own
+
+Click **Edit** at the top of this guide to rewrite it in Markdown. Your version is saved locally in `data/guide/` (English and Chinese separately) and shown instead of the built-in one. **Restore default** brings back the original.

@@ -25,8 +25,14 @@
 
 <div id="help-modal" class="help-modal" hidden>
   <div class="help-box">
-    <div class="help-head"><b id="help-title">Guide</b><button id="help-close" type="button" class="ghost">Close</button></div>
+    <div class="help-head"><b id="help-title">Guide</b><span class="inline help-actions">
+      <button id="help-reset" type="button" class="ghost" hidden>Restore default</button>
+      <button id="help-edit" type="button" class="ghost" hidden>Edit</button>
+      <button id="help-cancel" type="button" class="ghost" hidden>Cancel</button>
+      <button id="help-save" type="button" class="primary" hidden>Save</button>
+      <button id="help-close" type="button" class="ghost">Close</button></span></div>
     <div id="help-body" class="help-body"></div>
+    <textarea id="help-editor" class="help-editor" spellcheck="false" hidden></textarea>
   </div>
 </div>
 

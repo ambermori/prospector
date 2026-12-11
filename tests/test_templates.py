@@ -179,9 +179,10 @@ def test_load_without_file_is_empty(tmp_path):
     assert tpl.load(tmp_path / "t.json")["personas"] == []
 
 
-def test_playbook_renders_html():
+def test_playbook_renders_html(tmp_path, monkeypatch):
     from app.api import Api
-    html = Api.get_playbook(None)
+    monkeypatch.setattr(Api, "GUIDE_DIR", tmp_path)  # 本机的自定义指南不影响这条
+    html = Api().get_playbook()
     assert "<h1" not in html and "<h2" in html and "persona" in html.lower()
 
 

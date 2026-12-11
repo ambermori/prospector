@@ -306,15 +306,34 @@ function bind() {
     if (inp) inp.focus();
   });
   // 使用说明（PLAYBOOK.md）：页面上不放大段说明
-  $("#help").addEventListener("click", async () => {
-    I18n.text($("#help-title"), "Guide");
-    $("#help-body").innerHTML = await api().get_playbook(I18n.language);
-    $("#help-modal").hidden = false;
-    $("#help-body").scrollTop = 0;
+  $("#help").addEventListener("click", () => openGuide());
+  $("#help-close").addEventListener("click", () => closeHelp());
+  $("#help-modal").addEventListener("click", (e) => { if (e.target.id === "help-modal") closeHelp(); });
+  document.addEventListener("keydown", (e) => {
+    if ($("#help-modal").hidden) return;
+    if (e.key === "Escape") closeHelp();
+    else if (GUIDE.mode === "edit" && e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); saveGuide(); }
   });
-  $("#help-close").addEventListener("click", () => { $("#help-modal").hidden = true; });
-  $("#help-modal").addEventListener("click", (e) => { if (e.target.id === "help-modal") $("#help-modal").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#help-modal").hidden = true; });
+  // 自定义使用指南：存 data/guide，切到编辑框改 markdown
+  $("#help-edit").addEventListener("click", async () => {
+    const src = await api().get_playbook_source(I18n.language);
+    GUIDE.original = src.text;
+    $("#help-editor").value = src.text;
+    setGuideMode("edit");
+    $("#help-editor").focus();
+  });
+  $("#help-cancel").addEventListener("click", () => {
+    if (guideDirty() && !confirm(I18n.t("Discard your changes to the guide?"))) return;
+    setGuideMode("read");
+  });
+  $("#help-save").addEventListener("click", () => saveGuide());
+  $("#help-reset").addEventListener("click", async () => {
+    if (!confirm(I18n.t("Restore the default guide? Your edited version will be deleted."))) return;
+    $("#help-body").innerHTML = await api().reset_playbook(I18n.language);
+    GUIDE.custom = false;
+    setGuideMode("read");
+    toast("Default guide restored");
+  });
 
   // ③ persona 与模板 / 导出
   bindOutreach();
@@ -322,6 +341,51 @@ function bind() {
   $("#export-xlsx").addEventListener("click", () => doExport(api().export_xlsx()));
   $("#export-md").addEventListener("click", () => doExport(api().export_md()));
   $("#open-exports").addEventListener("click", () => api().open_path(""));
+}
+
+// ---------------- 使用指南（可自定义） ----------------
+// mode: none = 弹窗显示的不是指南（Prompt & output）；read / edit
+const GUIDE = { mode: "none", custom: false, original: "" };
+
+function setGuideMode(mode) {
+  GUIDE.mode = mode;
+  const editing = mode === "edit";
+  $("#help-body").hidden = editing;
+  $("#help-editor").hidden = !editing;
+  $("#help-edit").hidden = mode !== "read";
+  $("#help-reset").hidden = mode !== "read" || !GUIDE.custom;
+  $("#help-save").hidden = !editing;
+  $("#help-cancel").hidden = !editing;
+  $("#help-close").hidden = editing;
+}
+
+function guideDirty() { return GUIDE.mode === "edit" && $("#help-editor").value !== GUIDE.original; }
+
+async function openGuide() {
+  I18n.text($("#help-title"), "Guide");
+  const src = await api().get_playbook_source(I18n.language);
+  GUIDE.custom = src.custom;
+  $("#help-body").innerHTML = await api().get_playbook(I18n.language);
+  setGuideMode("read");
+  $("#help-modal").hidden = false;
+  $("#help-body").scrollTop = 0;
+}
+
+async function saveGuide() {
+  const text = $("#help-editor").value;
+  try {
+    $("#help-body").innerHTML = await api().save_playbook(I18n.language, text);
+  } catch (e) { toast(String(e), 5000); return; }
+  GUIDE.custom = true;
+  setGuideMode("read");
+  $("#help-body").scrollTop = 0;
+  toast("Guide saved");
+}
+
+function closeHelp() {
+  if (guideDirty() && !confirm(I18n.t("Discard your changes to the guide?"))) return;
+  if (GUIDE.mode === "edit") setGuideMode("read");
+  $("#help-modal").hidden = true;
 }
 
 // ---------------- 后台任务 ----------------
@@ -1512,6 +1576,7 @@ async function showCall(c, title, leadId) {
     note = `<p class="small muted">All ${s.n} leads were sent in this one call. Shown: the instructions verbatim, then only this lead's input and output; the other ${s.n - 1} leads are left out. The full call is under Prompts in the toolbar.</p>`;
   }
   const tool = r.tools.length ? `web_search (${esc(JSON.stringify(r.tools[0]))})` : "no web search";
+  setGuideMode("none");
   I18n.text($("#help-title"), `Prompt & output · ${title}`);
   $("#help-body").innerHTML = `
     <p class="small muted">Model ${esc(r.model)} · ${tool} · ${esc(c.at)} · ${c.seconds || 0}s · $${(c.usd || 0).toFixed(3)}${s ? " (whole call)" : ""}</p>${note}
@@ -1538,9 +1603,7 @@ async function initPreferences() {
     try {
       const saved = await api().save_ui_preferences(language.value);
       I18n.setLanguage(saved.language);
-      if (!$("#help-modal").hidden && $("#help-title").textContent === I18n.t("Guide")) {
-        $("#help-body").innerHTML = await api().get_playbook(I18n.language);
-      }
+      if (!$("#help-modal").hidden && GUIDE.mode === "read") await openGuide();
     } catch (error) {
       language.value = I18n.language;
       $("#settings-error").textContent = String(error);

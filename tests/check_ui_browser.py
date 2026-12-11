@@ -21,8 +21,12 @@ with sync_playwright() as p:
       window.pywebview = {api: {
         get_ui_preferences: async () => ({language:'en'}),
         save_ui_preferences: async language => ({language}),
-        get_playbook: async language => language === 'zh' ? '<p>关键说明</p>' : '<p>Essentials</p>'
+        get_playbook: async language => GUIDE_FAKE[language] ? `<p>${GUIDE_FAKE[language]}</p>` : (language === 'zh' ? '<p>关键说明</p>' : '<p>Essentials</p>'),
+        get_playbook_source: async language => ({text: GUIDE_FAKE[language] || 'Essentials', custom: !!GUIDE_FAKE[language]}),
+        save_playbook: async (language, text) => { GUIDE_FAKE[language] = text; return `<p>${text}</p>`; },
+        reset_playbook: async language => { delete GUIDE_FAKE[language]; return language === 'zh' ? '<p>关键说明</p>' : '<p>Essentials</p>'; }
       }};
+      window.GUIDE_FAKE = {};
       await initPreferences(); bind();
     }""")
     assert page.locator('details.disclosure[open]').count() == 0
@@ -45,6 +49,18 @@ with sync_playwright() as p:
     page.screenshot(path=str(root / '.ui-zh-preview.png'))
     page.locator('#help').click()
     assert page.locator('#help-body').inner_text() == '关键说明'
+    assert page.locator('#help-edit').inner_text() == '编辑'
+    assert not page.locator('#help-reset').is_visible()
+    page.locator('#help-edit').click()
+    assert page.locator('#help-editor').is_visible() and not page.locator('#help-close').is_visible()
+    page.locator('#help-editor').fill('我的指南')
+    page.keyboard.press('Control+s')
+    page.wait_for_function("document.querySelector('#help-body').textContent === '我的指南'")
+    assert page.locator('#help-reset').is_visible()
+    page.once('dialog', lambda d: d.accept())
+    page.locator('#help-reset').click()
+    page.wait_for_function("document.querySelector('#help-body').textContent === '关键说明'")
+    assert not page.locator('#help-reset').is_visible()
     page.locator('#help-close').click()
     page.locator('#settings-open').click()
     page.locator('#ui-language').select_option('en')
