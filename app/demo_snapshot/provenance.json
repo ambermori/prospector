@@ -1,0 +1,34 @@
+{
+ "captured_at": "2026-12-11T21:40:12.586174+08:00",
+ "registry_endpoint": "https://recherche-entreprises.api.gouv.fr/search",
+ "registry_params": {
+  "tranche_effectif_salarie": "21,22,31",
+  "etat_administratif": "A",
+  "est_association": "false",
+  "departement": "75",
+  "limite_matching_etablissements": 5,
+  "section_activite_principale": "J,K,L,M,N",
+  "categorie_entreprise": "PME"
+ },
+ "registry_count": 1259,
+ "shortlist": [
+  "Qonto",
+  "Alan",
+  "Pennylane",
+  "Pigment",
+  "Swile",
+  "Malt"
+ ],
+ "models": {
+  "search": "gpt-6-sol",
+  "assessment": "gpt-6-luna"
+ },
+ "actual_model_calls": 15,
+ "notes": [
+  "This is a real capture using app.registry, app.brand_draft and app.lead_ai, not hand-authored research.",
+  "Public business roles are source-backed leads, not proof of current employment or purchasing authority.",
+  "Four registry companies are demonstration exclusions; no existing customer relationship is claimed.",
+  "Tiers and positive/negative signals are original model judgements. Unknown suppliers remain unknown.",
+  "Templates are illustrative authored drafts. No messages have been sent."
+ ]
+}

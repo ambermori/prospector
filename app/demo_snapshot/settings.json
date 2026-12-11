@@ -1,0 +1,36 @@
+{
+ "size_codes": [
+  "21",
+  "22",
+  "31"
+ ],
+ "include_groups": false,
+ "target": 6,
+ "max_tries": 40,
+ "batch_size": 30,
+ "linkedin_max_pages": 100,
+ "find_mode": "target",
+ "done_columns": [
+  "size",
+  "address",
+  "industry",
+  "source"
+ ],
+ "roles": [],
+ "departments": [
+  "75"
+ ],
+ "sections": [
+  "J",
+  "K",
+  "L",
+  "M",
+  "N"
+ ],
+ "excluded_divisions": [
+  "75",
+  "78",
+  "80",
+  "81"
+ ]
+}

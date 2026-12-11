@@ -1,0 +1,65 @@
+{
+ "name": "Manutan - public research demo",
+ "website": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan",
+ "is_sample": true,
+ "offer": "a European distributor of professional equipment and procurement services for businesses and public organisations",
+ "facts": [
+  {
+   "id": "S1",
+   "text": "Manutan describes its location as Europe and its target audience as companies, SMEs, large organisations, local governments and public sector entities.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  },
+  {
+   "id": "S2",
+   "text": "Its range covers furniture, tools, industrial supplies, storage, packaging, safety, hygiene, food service, outdoor equipment and solutions for communal spaces.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  },
+  {
+   "id": "S3",
+   "text": "It offers equipment for workshops, warehouses and logistics facilities, including packaging and material-handling equipment.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  },
+  {
+   "id": "S4",
+   "text": "Its e-procurement solutions let customers centralise orders, organise catalogues, manage spending and integrate internal tools.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  },
+  {
+   "id": "S5",
+   "text": "Listed services include customised catalogues, quotes, procurement support, project services, trade-ins for certain equipment and facility design consulting.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  },
+  {
+   "id": "S6",
+   "text": "Manutan offers furniture and supplies for offices, shared spaces and hybrid work environments, as well as solutions for personal safety and workplace safety.",
+   "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+  }
+ ],
+ "segments": [
+  {
+   "name": "Company",
+   "unit": "employees"
+  }
+ ],
+ "vendor_label": "office equipment supplier",
+ "setup_label": "workplace equipment setup",
+ "setup_examples": "office furniture vendor, equipment leasing partner or facilities provider",
+ "events": "office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date",
+ "source_hints": "official company sites, official registers and dated company press releases",
+ "identity_ignore": "accents and legal suffixes",
+ "decision_topic": "office furniture and workplace equipment procurement",
+ "decision_roles": "For companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.",
+ "dim_rules": "1. Commercial potential - likely deal size from the lead's size and type. Companies with a stronger need or more\n   users = Strong; a plausible but modest need = Moderate; too small or a poor match for the offer = Weak.\n2. Switching opportunity - does the current solution give us a concrete reason to talk?\n   Strong = no solution or a clearly weaker one (clear upgrade room). Weak = a strong competitor or a likely long\n   contract (a barrier). Unknown current solution is a GAP, not a negative: assessment Unknown.\n3. Buying timing - an event that could make them review suppliers now.\n   Strong = a dated event in the last 12 months that directly changes their need. Moderate = growth without a date, or\n   an indirect event. Weak = evidence against (downsizing, closure, a supplier just chosen). No known event = Unknown,\n   not Weak.\n   Dates: judge every date against today's date (given above), using the \"date check\" attached to the fact - do not\n   work dates out yourself. An event that has already happened is not an upcoming window: they may already have chosen\n   a supplier at that time, so say so as a risk or gap. \"In the last 12 months\" means the date check says \"within the\n   last 12 months\"; a date that is only partly within (e.g. a bare year) is Moderate at most. \"Recently\" without a date\n   is undated, so Moderate at most.\n4. ICP fit - why the offer suits this business. Strong = same type as a client we can cite, or a stated need we\n   address; Moderate = a plausible link you can explain; Weak = evidence of a poor link. Do not assume fit from the\n   industry label alone; explain the link.\nOffice-equipment example: office-based organisations with substantial shared workspaces have stronger commercial potential. A recent completed headquarters move can mean the supplier has already been chosen; do not treat it as proof of open procurement. Unknown vendor or contract status is an information gap, not a switching advantage. Public company size can be global, not the Paris office count.",
+ "tier_rules": "A - High priority: strong commercial rationale supported by credible evidence, with a plausible entry point or a\n    timely buying signal, and no major identified barrier.\nB - Medium priority: reasonable fit, but the opportunity, timing or key evidence is incomplete or less compelling.\nC - Low priority: weak commercial rationale, poor fit, or a material barrier that makes outreach now less attractive.",
+ "report_notes": [
+  "Public-source research example, not affiliated with or endorsed by Manutan or any target company.",
+  "Company facts were actually searched by Prospector. Tiers are model judgements, not evidence of buying intent. Unknown suppliers and unverified contact roles remain gaps.",
+  "No existing customer relationship is claimed for any company in this example. Outreach templates are illustrative drafts and have never been sent."
+ ],
+ "search_location": {
+  "country": "FR"
+ },
+ "id": "manutan-public-research",
+ "is_demo": true,
+ "public_snapshot": true
+}

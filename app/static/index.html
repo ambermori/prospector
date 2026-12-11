@@ -54,11 +54,12 @@
 </nav>
 
 <section id="demo-banner" class="demo-banner" hidden>
-  <div class="demo-heading"><strong>Offline demo</strong><span>Fictional data. AI and LinkedIn actions replay local scenarios. No API key, login or usage charges.</span></div>
+  <div class="demo-heading"><strong>Public research snapshot</strong><span>Real collected results, not a live search. New AI research needs your API key; LinkedIn searches need your login. No company affiliation is implied.</span></div>
+  <div id="demo-captured" class="small muted"></div>
   <div id="demo-context" class="demo-context"></div>
   <div class="demo-actions">
     <button id="demo-next" type="button" class="primary">Continue</button>
-    <button id="demo-reset" type="button" class="ghost">Reset demo</button>
+    <button id="demo-reset" type="button" class="ghost">Restore collected snapshot</button>
     <button id="demo-leave" type="button" class="ghost">Use my own data</button>
   </div>
 </section>
@@ -120,7 +121,7 @@
     </details>
 
     <details class="card disclosure">
-      <summary>Existing clients (excluded) <span id="cl-count" class="count"></span></summary>
+      <summary><span id="clients-heading">Existing clients (excluded)</span> <span id="cl-count" class="count"></span></summary>
       <div class="inline">
         <button id="cl-import" type="button" class="ghost">Import list file…</button>
 

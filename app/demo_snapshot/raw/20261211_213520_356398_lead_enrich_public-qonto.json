@@ -1,0 +1,945 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Public research example, a workplace equipment supplier serving office-based companies; this is a prospecting example, not a claim of a commercial relationship.\n\nLead, from the list we were given (unverified):\n- Name: Qonto\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify Qonto using its official website qonto.com. Prefer primary sources. Do not infer its current equipment vendor.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, expansion, equipment refresh, hiring -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0c41bddf0202eba3006b1bfc0778c487d18a7c17a96a8f5c83",
+  "object": "response",
+  "created_at": 1796996103,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996119,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 1709,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 113758,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc080a8487d19ed440d1b0536ea0",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wY8SAgYB1R7PvtPPyE03j9UJ2FkM5LNwTq6p7NgS7xVfGAtBfZc5frVYJmAClNc5wfeRyTFnA_LXhjCthpdj3by65ghofjiIZqGmGJpBDIFtbIBJb7hGqU8DaiMnVRKQoKLCseVFfgbSXcDwfq7PMYpxi36nNwKDzYhc92dDt_CUttQyLEcdiGw6mQYuiRq6IRhNzt5Pn1lQAgnfY0KrI0QTzSdAe8TtcWw_KzxNpTMBEwP3dmxqk_fbDfIYH_WjFlgDIaUyAz9lzRoKjq78QMcVCsWfbi5pyq0hnRJoQwrultwv5UGBfG8rZdvWir-QyNRi4EY053yHty8kqJRt1TtCN_RctyMzOkflXDI0Y98xVTHo70I__Q3zwBfZlw0ZGSwmYtThykaIVaF4DR5ur1AAFbW83UolVnnJwVuRDK8qg8KV9_SfGf48kpH82k7jIlzub_0ZiJ4KqoCoU_4kOqAdLPBQ0lOJvLSqR-vk7u_BeN3o8WdNP2Vdm-K3e3i9lL75E_7R3OB8OLxdZzwY2zw-RgEMWRE7XOa46dNqv5A81098xDxhTbbAARcpgedZABo8bKrTi8OmkRDUXlZ8egXVNEojp6R__nWV4X3EyL_j5ST0styzcYzgzWFL_uCf-JcBgfQ7MU9dzQ2Czugody05sVv-kt9eAmieoQGrjq-BZQ7u6JkO9Afejd1lYvh4GqxyciGQ2giBXipXWNcxw13dn6OLLXqKicuFkHNw_2XwzBNnte-ClfGscHdjlbXgSUcLnUIvTkCbVDjW_5pmmHbJrAY3xt_J65HYlMCB2bEj7OGKm2xdIZJxS-S0IQGSi_n8ZF2miMnjvq74rvIP26dyknf7w9E7RVdItQuCXizyo3y0NQFO5tg_pnUkCBHT7CtwCELqXASnO63tI8hReLh6erlLapoG4nIFL2QMb_-vRZfutPNTtkEjteDsAyrIQmuoL3aPiRcgh9M_LDe05o58MxG8-Ba12BF1AgDYfB5X2RzSQcMONau0ZENOyyKV8B36wV1X--GX_2UxqVyHGG_E5Ux9a9NL74e_saIM1Jfu55Q1MnKyP6K4LMsp_N01b7GQZwh-F-GtOf9-BVAADuR324BuUhK1NMQ9RAZtYULjKmtZoyGxWny25nDNH8e5soxKxv9m-LFnVgvHel9Odm6HiggRBpZpzNidv4cBNelHrMT05fiO6nOwvdYzXzPYAZM4RQvnS7iKqNMGM1WjEW32GANLjtYG4thKllsqAExQZp6quZ5CFEmK_9hfiQJXqAxnX6MhJrisdzIt8ZNTh6BLH7hC2dSJ8OAwIOqRHv-Yt70Sjl8pkeDy4Bix7RuvCoUbAD5GiMpl4c04rBUvXHVA9O7g4qkU-r6fsH-a-d5aFGk7yaOyLj4a0_12MY9jpS2VxDOmmKVgjJaXysZzE_zEx6ZNnmehY3Re0im10E3Vw2jTKi-GEpmPBQjdlauwCDZp2_5OJ73OpfliVyKKO0kg0saV3qZmuBRCSHVTfpr1hZUZCIuS_a-CWdApZfiEq-QKdfV0tybqVYg0Ngxb2pEzgmlNF3iYImvfQYC7skfpc6laeaL0fdlFkQVudpQJLOTpLh-GTh8S0r1X8-62HpUw==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc084d3c87d1b0362a06ebc91fe9",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:qonto.com Qonto Paris headquarters employees businesses pricing",
+      "site:linkedin.com/company/qonto Qonto Paris employees",
+      "site:qonto.com Qonto 2025 2026 office headquarters expansion hiring"
+     ],
+     "query": "site:qonto.com Qonto Paris headquarters employees businesses pricing",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/about"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/about"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/press"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr-be/about"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers/corporate-middle-office"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/press"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-de/imprint"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers/paris"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/pricing"
+      },
+      {
+       "type": "url",
+       "url": "https://community.qonto.com/fr/clubqonto/articles/qonto-s-implante-en-autriche-en-belgique-aux-pays-bas-et-au-portugal-65f59bf3-1369-44d9-8097-2ce2d968844b"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/pricing"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/careers/corporate-middle-office"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/careers/paris"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press/archives"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/product-tour"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr-be/pricing"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/blog/tendances/nouveautes/etre-international-chez-qonto"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc0ab4e487d1aecd86a488092406",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wYFvlY9uM_aibPrQkiV_z_4A1a5uwX17VA0fBZjgwX4qa6pjndDB3waL45bXXhIf5k2fgZQFuBRTZMIe6yKqcurGiUCv9zlwy4qzQJ_5h_2_iyQJJNUSDf5ysb0cQdJyMF22-T91wXk0xtr2Coq2VP-WtE-lML-WU66-1-v9zIUlCUDeedcPMm057bk0dYToha81CF6veUNOQwUR2N7DlZSiaaC_qMYXIG8OxoPIOPRPyBagIWumdKr6vQHgMaUzuW80Zs5m5-UfCx6BRkuBiMIH9eXcJr_lzAQpNckAJ5l0pGFZzm-d1iiYck-D7fSc3Ji0IjfQTTGcZGK-UUspUxVczupgIRg743E8kHghIw-kaIVap_9o1SmMEQbTWQHc7Q-vs62EQNyXmpxrt_bqkGxQoYlI3aNFCgUn6LJIbT_FS7MMM0BGvSz1QgvgjKF9fjKQX1GDybQjpDEWAt_ltzoWNbyTJsgLZUTBXUt-0eq6gR1nFx1ZBBHutC572HsVCA8_nBekQOmL6GJf3UjLnc6Zxv1zNQGfNy66DZYIyNwVlPT0vzksD7-rpwMoB4iieKnyTlV5ojwxfLuUsFYSJkNN1ulvFsPKfzqgQsr2VHm3VnnOJLQXOQF0p9yDOOaEAcLn4MWkhF0BJyWPK75NQw9Ei0116mxisFWfPLonhJNRV5cqkMAfefjDl_VVsgHk4_si8jcMzFw4_nSZ-dHGLHL1Kderx4uaG48XMR80GrCWOdYoxigMjmvjjQfDrlqIiXG8aomLmod7hosEyWWKSc0LigAleLX-QBBgdeCrsjAeYGSAAluSrbljG2P-0JemjxTC5IzVLI0Vm7NNlHB5H6ZpXYYj98UDZy7hkMceK2DIymq7QcRj8LwclM8GF-1XIogd5Q9jaa4r69wbjzOdsEF3jbXRb1DAkeCm10ia4Enl_gn6yh6gIL2bCCaJZPxn77fARJRyMhpii5Iyal_knk5mxgaD3gZBFjf-1Dcl4ImJzOMJH3TD6tVbZUi3HqkA09uci4zQvDmjI50FSLu8Nc4Z4aH4fxridr0VTC7SXrmOivtycQ1ynDcrunpekoxeHYbFdXJ7OAuMmDTCYzqVvxP2uht5FjUWO6ZH1VI_G3r6lLFcAIEd06w1aM7bGYlTNGmvDp6T3WFr3JYXFlHoGS_MmFNnPfm0TvwKpQkJ8lqO2HdxB3ZyhcdtI86UAyT_CA1ZPUQlyVHoN4izN7ml9lNxBAzVbwVCtwSiZQl43EyFdu9ZpYdtwEyOsfkl6kf8tIqwgi3tFZLycig4ITmyJlQUkizhct6Ta_UPNErwvhj3oyYsEWTvA8ClIOuks2ENdZKU1HrQIy9fP5z_DeHeGSKLBP0O1XHlUbejXG11bJJ5icwBAuCjOShfGtPZaGIx0hELjVjZDyfMsaqbR-rCCnN9Sra2Uvt4qEpZ8wWHHGigkvfiu9N-3AcQGYF6WdpJ1enVe3BkGFsA8VKlBLHjhdH9GzHfu_94G0ivBu_Sk433cUY93bjAnWCUaNX_MVCw4r",
+    "summary": []
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc0acc1087d192181fcb05d1576d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/qonto/ Qonto employees Paris",
+      "site:qonto.com \"Qonto opens new 11,000\"",
+      "site:qonto.com \"employees\" \"2026\" \"headquarters\" Qonto",
+      "Qonto new european headquarters September 24 2026 furniture provider WeWork"
+     ],
+     "query": "site:linkedin.com/company/qonto/ Qonto employees Paris",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ilsole24ore.com/art/qonto-inaugura-nuova-sede-parigi-AJFj0VNB"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/press"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/press"
+      },
+      {
+       "type": "url",
+       "url": "https://tech.eu/2026/09/24/french-neobank-qonto-unveils-milestone-new-central-paris-hq/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/open-an-account/freelancers"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-de/about"
+      },
+      {
+       "type": "url",
+       "url": "https://en.ilsole24ore.com/art/qonto-opens-new-offices-in-paris-AJFj0VNB"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/careers/paris"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers/corporate-middle-office"
+      },
+      {
+       "type": "url",
+       "url": "https://docs.publicnow.com/viewDoc?filename=238699%5CEXT%5CEA6372D8EC46744B011BE76E19E93BB346C7505F_D7BAFFE61A62340AAFC446AE879B7CB59209E602.PDF"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press/archives"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/blog/portrait-du-mois"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ondernemersbelang.nl/nieuws/bonne-nouvelle-qonto-opent-nieuw-europees-hoofdkantoor-in-parijs/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/blog/authors/l-equipe-qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://beinsure.com/news/fintech-qonto-opens-paris-headquarters-for-european-growth/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/about"
+      },
+      {
+       "type": "url",
+       "url": "https://schoesslers.com/en/news/qonto-eroeffnet-neue-11-000-quadratmeter-grosse-europazentrale-in-paris-fuer-die-naechste-wachstumsphase/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/blog/trend-news/qonto-news"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/careers/data"
+      },
+      {
+       "type": "url",
+       "url": "https://cumbernauld-media.com/qonto-bonne-nouvelle-paris-headquarters-bank-license/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/about"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/insights/explained/eu-smbs-outspend-freelancers-on-ai"
+      }
+     ]
+    }
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc0db5e887d19d8ec1fd9c852b34",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Qonto LinkedIn company page linkedin.com/company/qonto",
+      "Qonto 2026 1800 employees site:qonto.com",
+      "Qonto 2026 employees site:linkedin.com/company",
+      "site:qonto.com/en/press \"Qonto opens new\" \"11,000\""
+     ],
+     "query": "Qonto LinkedIn company page linkedin.com/company/qonto",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.eduprobiz.com/structure/qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press"
+      },
+      {
+       "type": "url",
+       "url": "https://revonect.com/business/Qonto/id/2f95350846"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/press"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press/archives"
+      },
+      {
+       "type": "url",
+       "url": "https://usearch.com/company/qonto/overview"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/about"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press/kit"
+      },
+      {
+       "type": "url",
+       "url": "https://leadbay.ai/company/qonto.com"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/about"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/product-drop-q3-2026"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc0ff94487d19b88488c2403eae2",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wYIij5rjIaNYa2zswexu2Dz7530wGvj5D328bTtBZ5LoDtI_VCQKxWu2DeAwmIP73X40hG8F75Tq2-Xlwiq_Ams7QyWAdKmKljqHdzVxMZhokgFYEBnBDaDqVfq6GYKynzdZOM2o4hQ5hNm03i8On7YwfGeNc43uUX2lp1sTnWlzypkvpPWY_jDG3pJCqH_AvTeY1XO1daUyNSgMDBqISKkGQkk_niZrA1_O2nGiwkk24-iak3vQr_jOZdc1hgpcVvyCk1bxkAAK1y5vzqVS5d1lXT2-Jc4-YOAWvyxKMYWc8kRv9-uXRVeLrtKNtlvLE6C_IluPrPmO0bgVVgkH5tYwUOXM0lkLN0b77gN2xkJPWZvjMiybwE-gq2kvPaZxX_PkoELgjnn8NqH6jifcphe7bkbKf2plz05byCgDorwiWB7zjaCedVTzBKFeRqelzafAHXPuMgvAze3umA20tT-LPVQWbPu215aY952Su1CSFeMR7WamevTuccUJicPDzt13UD9b9WSvkzRoyqkq9hNa33TM6Jmh9bbMq-KETbb_ho5aCb9IYYCks2taWVvaMgdSmTl-fPC4RVUANhx--nXC9B0gJtTq-ASaJjI_LGu3XtsxAsNQfIF5-vqN-O4IFImYJuDzt8VeolKIaH21e_Pv5SWPWpgeCqhRczn6UGE6Onw8eX-x8RLFfvnY7jPdjGT93_zmBAO781zsCO3EiuzA7ovqlNqzwzc2Lqac4xbxVOGzn2FQNtAvTJTKsFJtcnKDqlEHw0RDBadLbVKXm0I1wyWkDEs1-Xk-26OK8-4UDhSMcRCqhiraxVWD2P3M6qcA2GAOMucArMzl8TBKBMsG1JJR80XEfv8s-ZXRtf0E03K71BRWM0VqX7wkoaQT4GxK-HbyQlpUHfh4H_lFDpVd0nJb5LmUziIpG8BMrH6sbI_fOBjUygaOIeu9rldlEVU6P6xruAZpMqCSArjQM_CfLrjrvyMhTtskJj_Odl2YVzE4pIABnR7N_JeAVe9K6gR05PbfNIHkE82WmVn5OeFU79BNLAjYgRCeCqx6W7sdzVHig9I-KzLhWKMp0hrnbmG8htM73IgjAyUI9HOFXbhRY_ttHcM6V2YfRDjwEalqg9mMUNmr5WAJL4Tk0YFJ6EEaUkCjL1zHi_-wZHO6abf514l1aITsPxCffr21P9pGh78W0_EonEJZ41vXRB0P8yHCZHdAc8zRg0nYJJ6ll4lVSF7OPr3_X854gHRWHfgHqfPP0R_73NThldN9y5UKF0lskqm3yy2xr0ZX23H_07Sejs7xtVvOniHu1Ku2QVliWqbXhMygRs84L5lDh8V_ymSdFrLj2diJ-eCf-RIZTcbOAfbeeo92Jc6ECPsNBLSE2uSrZ3723q64CinzoSQqI7WiKVpsLZTVW5KoL3sqc9hdKAPIPgVdrtPbz2e5GGObZ5HSl3LmtL-JWmsNHYhi-OvrHKMblhehzHmv86CHnboEtFbS1OAKK24HspqxE0UoGAkpualzFttXdxTEnYsLT-3raDs9YxFu-sHIS6Fq0vdJKb4s3EDy1NXezW-WM50Fc=",
+    "summary": []
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc104bc487d1a22418daacadccb1",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://qonto.com/en/press"
+    }
+   },
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc11d70887d1b0360d240a1ecccd",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wYkwGySUIjcvuRoBWtd75zhH4tbZJAswwAdMw90NSsN5irXFEznpMLrxbxVehlTOoM-NID-2nWjnhQCXidON3aFxaymaz050FLAQnCoCjxQmQY2pU_mfOKmDJqF9QjJeE3Oj7EcSgua8HerZC2FLlMHsIpIftDsr7TOBHbZPiot4CYwYp_xGyj7R1l3cvcxTNxlijR7g35eoDdyeiAP2BA0y2bRCwHNMa3mQfR73cQQXofT8Ak6UQv-VPcxTNtz738jjAu7VhRUOn03-D0cjdmn4NKTWoFCEZKG2I3CGU3ihECoMlTkPwr2cjrqaeF9gI--t9R1snWxUMQjJ6tBJb053-f_YNRVMH-hfMeyZvbNjd1hJ23RCxEA213TX4qGeW3ghJN95nS8UKY9XXY7OdwIXPz-UwvDyOiVyXGmAaZD60eAUvBZVJkJbjpuBGoW5juFJ9xuHyQSwOafdEiLp-UkVLFn7iDywc_Up97Xa9bxB1xQ-8eS4XVbwbp2-IveshvFuClbex4OCTsvAeREbfTs9Ptge84T5wWI40Q9fINfua2umGUZ0CRxyJRldmhQsKvKag2kdg--W97DiXqDVjF5pqtzItbznpfcU7fyRQfH0qG7V2pXpx9PvJgFqJzyaJvSkpHJmdYtcvnBLRMYxN0IDHdahyHwt0nhAQ842Td1PAMxIEG2_klXrZisu9VC6hgG_edMKli2rDRRszobPxMgvw3g47tNnR_OJOHs4-sOXg9n3XlNhAVXSbfMpTvH0uE_Z7Hd8rYYb7kJQHidrKqlffMiCUxPrJcHzUPV2FukbP7eJuxZeAS-3k33bY6CD0dQ6yH1BCT70JNO8V-0_6euRw7X93WPeSTEhiOlR99UM-49D9drODDAIxNt5ugNq6o_i49E4fPkE-ilfTE8oGuzGFGwGpMoRKbL09EmFSdx7St5xKWca8x-Pz-jBONhIa6hsz40hcuezv_AGz4eYwZVvuZmZmNwx-cBEncswlySDLkszU91SZ3Ow2NpAt2oq0_wnh8BgDH-DApXK9lAqp1aBT32XdcCvAQBWKxI1WKsGY00xlHUtulw4sBfQUUtjaoSieY0S2B5-Tl77C68djqORK2T1VEKMA2dhGkQmZzLOjqryrMiOHy3SvznyAtUP52oLpiQKWzqf1VinWVURsgt2dezONvXMyZ9kEwnh-5SYzlmfNHEXakhS5PB7usSwKPF04uUN5VAjpEI2sZtV0vA9Ja74v7fYfz3XtC21PZ5CRSgHrdhbbopJtMnLidDYnWfuW_KA3qOD3c593SH0eWmMgRBYX7yWhSW8tq0zCT0MkSljWkw5AkGtRK7NVKLpG7s8Cn5RGi4dZcbmHn9VxkHRwsO6nyTIgHMCPLUH3XHo5xOioQjYxZ0icaGq_r3Xh7_kkd5_GyIqX9aixq1JoThDqqm7H_xKlOmqJTSFn9zqfUiceFrRp3detTN8LDFmQqI2ANmBw2lBkBstm_irkscLfLPHiJCOjsb3x6MMlejJFQTYKctCc9rVQqxHmDomk6RWr0ra_EAX40OtVz8zFl0bPjcAO_iegXZjXkvCpNmTw=",
+    "summary": []
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc1201dc87d1828a3269a8f4abcd",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Qonto site:linkedin.com/company/qonto/ \"Paris\"",
+      "Qonto linkedin company Paris France qonto.com",
+      "site:qonto.com \"linkedin.com/company\" \"qonto\""
+     ],
+     "query": "Qonto site:linkedin.com/company/qonto/ \"Paris\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://siliconvalleyinvestclub.com/fr/companies/qonto/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/accountants/events"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/about"
+      },
+      {
+       "type": "url",
+       "url": "https://leadbay.ai/company/qonto.com"
+      },
+      {
+       "type": "url",
+       "url": "https://community.qonto.com/fr/strong-her/articles/influence/replay-masterclass-strongher-par-qonto-dirigeantes-comment-demultiplier-son-impact-sur-linkedin-grace-a-l-ia-generative"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/careers/paris"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/team"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/81948962600054-qonto/"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press"
+      },
+      {
+       "type": "url",
+       "url": "https://www.thecompanycheck.com/company/b/qonto/654fhw422qmkm11dx"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://usearch.com/company/qonto/overview"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/press/archives"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc14434487d1be0222fd638feec3",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wYf5OsozYzrS64gkaX3BTkauYC1D0Sqq_i8NgID98zJCu3vFTzB5LJ8Mv_YCiAazRW5yfpEwukrzdrRK8HNyL1uzHgEa6fQSQPBijEwTyDoCHHnF0BkqON973ISfNV2qciS4UW2gIJrgAd6VX6pXv5kViLWFqQZC6SvkMiXpIi-bxsfpIUpTLj7LyiEPF3viauw4rJ9ZX4bne6Ymc75TlRqoEd9d6mXm7F3CtA3fYJsjt5o1nd1tNfbucycjwwat-QLK-isClV30Mn6U138VyZASr55G2BYk4wA2ORra0kftP9We3YpvdnOxdpM0HspJ1ixsdo1vuKn5CoSyIo0yjbn-X-Jr54Y9tCJRdHVrnYkKvc4Yq8GyhGI2ZsX5i63D4qxVTZWByNhnvmwOzmh4p3q3QwiAkDMRHvz8mDOkUV0ULydePyLrLWpEXZXqye85-P7E9hX2SFKtB5U2vn4HichMb9dUmdjTNxmuuf9KnMpmRg99IKZ6WYxrPhWWbEK07Jt-xIpBhUiAg40qplbVfoKYf-9_7xabeD7tw9ON9LzR4O061w3u64faT7MyywIcYGnOeml_FAYju3GIxPLuRJflLWhuYlNI2MoKq-t8bIL4hSanMYzzc3QJyvO5K0u10Y7Vy58bEBXkcnEoDgO7mv5fNZe70Rttk2a9QjTeXtREx6jIowpQRTFk4pMWoWhgo12ec5-7eZRPkY2I7AXKdQw6SBU5cf9wmrWa57ai2q2DB08E2Hf6_087the0kbDRn0ZuewHaG1OTvKrAy5pwxuy53_CtseV2KXLk2tuTm7qNQG5N3QPxHZeoqVi22mf-28heK4osM8JYtPbZIQIYqKN1nRVE778qo_S6wu53GItZyPBOUtp4w4MHofwWnpRJfFLafDl_FZAOj1Lee2dDmGe4_QuLorevKqJ2Cil3TejQqmmOP2dD0Wz3oDJ5NzoTGxdIk4FgckP8YHXmmuMPMwWbmDdIpIfcg5KY3WnnAHG5C3r8PnmBoUkPLtmMB9PyBOBcre3fud8v9f4tPJNBQyiKAkAF33elKRudxpQ3CF8LZeBqNtcBFuQjJggrc_0d1lXfrCOQM_1UintYHJKUWyXmWSc-2vu82oBfbVhZ-lvaR0pWBXBNM3ZaYRwHnow9DNan1HQVbVQT3QiOMokMiR_xuK52PynOKo_4C29TYP5R1ub9xOZmnADMMQNwDSKnaYAdRmN-NEEkWyun_J_-OQYmM0w3c1V4nNFI6F5tibkrJTfXepWOiWDwki7a_N27DsPME2zsUhW1XNemoKYDAorbzfGJQzqZoKIUrih3_ukaBbjH-PqMNlFpH5Qo2UZuqm1XdE57Tr1U4HB3aQTy6bu83xQZhFLknhkkzs8qYT8THjvO_r3WZ76rWuY8BzvGdZ1dL42WgJmwXb9T99wngJlFYFKKscJRlx34Q11-haXaUNBjAs4e67nVYrGZvQLo1sqJXg7EIToLunAaOA13pxQu2wdsaLbSDM4pa3Az0NVa-bdVHsp7KOUPHHsS2p8dHmchvssC4mh9PoZLtkaCnd86SAoug3GKBTXSBuyjXw7z7hFsDo4MCn3r_02oH3jRvmxVQkNlbJ_p15jB3pM1u08Gs9A4xwJa4jkyhcZuJYsjA=",
+    "summary": []
+   },
+   {
+    "id": "ws_0c41bddf0202eba3006b1bfc14729c87d1baaafc19ba398841",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://qonto.com/fr/accountants/events"
+    }
+   },
+   {
+    "id": "rs_0c41bddf0202eba3006b1bfc15871c87d1af61c7903252fa0f",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_wYBrCMjbCBXyyBtSd2zN9q5vK4lgUC5l-zJxkN9UydQ0qhYNjKWoTqsGhc41cdehx0L-EXqYWQLn2NDP515SMcCXHzQoyfS8KctHw21rVniaeT5CdgH4VTQ6cvRs4OC9T-iPRN6ycIqT0xp58t5ZGm3K2nECrUSWElnuOWnP60SCoYj-M6Jdp1jZCGBOPQdYrDfvfKVcYdQ9CO1xlUeGhwdJ846OJ0gtAB6mnTu8cnQkFC_3jSknOHxTMJdBkeOoG4pkmM4H2QgR61IUXWuIRgkMm18bsZFNdJvcaG6gvtbxfUhCfX29UDxysGuo9GcfpAQi6yIEjZZtCeLWf11UTnbIs1hMRmfTujeYLwsH6oJ0cUw0uIr04mrxaw8IdSOfOvYs5VhDABN_nH0MU8nS-adfX4HbQxXER0nXFkiFfHAUhLMgrW23mCouz9F30p2jie4cxGthbyOdHW9tu7UGFCkLJ-oxIhHMbeiSrb1MmMUUKaTBmq3ZynKKhPPB7Cf4DHGiran95QJ7Y7DuXNVzLN_xY9VQQ9tE763znox3S69P5jbBREenOaYjFULMpZ8Wy-iwMAFO2uvB_lESOqVK2cYu4saz7kdhl6EFAzU4nhn2f7xFxx8_yiMRaBlNUJMrm9MPZEfSxM23AIECxaZJrYJ71Sic-YVmVSKHGF3VT5biIUUV8g46kbBPIRDdD4rn6qF_fGSSSs8sFHWHCiXDWlxdHNliLcOdhwobTVYVau1SKaxC9dbqb5EegGD-RggVmUcLsiRFTionmmdElHynVIput8J-O_jwq-CVb660oXfp7bXqFi7pr9iAHRTsIWqP17Kles3zIWIv34EvlDgMAMKxC3QLJbQvxXLFaA-7QdIj4ODVT970tlJO9Ps-B-5jq0ICsWsACHwcpvuPIaS83Y8Rn7s01EyVjtE8tjuzAd5O60WVWvGKf4lwzfWk_Pp9zoCfg_gx6SAhSGOiFxK87W7MaijliMEHWvg6cRV6HxMOTR-4k_lLK1GqmveZIWOSMxfy9ebgZBf4OHawMXEDj2xeM1GEW5X2Atgh9H2cNiX-mxsUKd5FR2iM3D4_AkuZYXbFcc0HvaRFv9NEzLNmMEtnpZfK1sOAHSOmDX9m-CiRXvcij_6FDTwoniqaVyt01uQq9LcJFEgbxbv-SbjF9Zt4a3RgHQvm_BLB1TLuXaUxCM-pfPHyhIZURR3ZZ0t51Z9x-rWFJeUqPnHXdpXVVoIJQMwxkQaUcZnL2OgsNCNMX-gSNlmypzYjIS76ewz1iDjzn0jjSi0UO7n7nDkU5oAqQctbSg0Y4yA6AtsmSOTcJM-1oGFgZZo_eAcn9rFCwUSTLXPghmrft5LAdvpxHs2PBrN3___DqdjSZagowWd-co1vPc09HHMdsdSJjxYv8f9YKEAaKqi_MVgimwu020tJ5EvyEalmTbto0woqxamwy5u-QgqbX0BrlLT7CpyQzRD5r_uVQypy5eW82Y6rV3h5YZUXjM-NwmmIX8MknmYuqyIlXe9nZ5sgg7tAMLdtUKHCAtIcHF8-kLSLhvumT9bcfJxaugds3KDF16dB-ryM30kmwLc0YeFHgzAXBCJGZZevq4xl2LId4VJFX2MKKKAsm_Qh1RxYVJ_bE1mUYhFxSg1iGPcFHTUjhjoFmCM-LuEnixGAb07vZlOnlO2Q_Ktk7nk2MNjPfp7S0hEJaOXQkqcVKZ-mV-R1xSquBTdCfsYzyzbEsnoil1VKGKRV2ShC5d_NCOKLp-D-xbPUXqx1dqMNicMPk1UJG7O8VnTulK5Ceqf48yg54YOMhLyEx0pWnQ96Pd9kz3WlJW1vVykG-p1pl3NsWZtURfMg3RqD5f0gQC1cNVNQne5hNlsjwdUvA-5POj-sZ1VQYxkTd4tphCBJzgDdv-1n3f4B68G_NWFxVtYW2RBcSkD1qn1XvzIcGs3UtaSq9z_tPEN1IKwv7NuO1nwIlkvAiY8MGyl7KNCVa72sZSshclGVKaq-GBKrNIYGBZP_iVeV5OYDG5UPYLS97NppeA1pRp-MSnsXD7gd2ZnokrCVaulZOyfsXZbpnhji3l2xVZbbKxj3amgUNmkFGe7UiFp1xyPN_018Fh1e_sEvJrUSZT59lRz8O8on-nvYX0hg43xsTee8Fx0l30VGnU10VRNz6zHyDttB8v5ALTpMZD4APbK4FmqpEY0mtkoWeddfYckWozZpA6Yu3WKR5UVRNBs1ZWuRcwHgDipw3SvNx-6ySeU1RnJwHktFaIucnE89kHV8DmWzQynkVigxAc6YwWfVwZ10dCP6xkv6GMJmBFUGxVC5qQ71cUAt4HZNf4G1QZKTjs3RYiG6M=",
+    "summary": []
+   },
+   {
+    "id": "msg_0c41bddf0202eba3006b1bfc16503c87d1bb538cec4c2f2345",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 161,
+        "start_index": 126,
+        "title": "Manage all your finances from your Qonto business account",
+        "url": "https://qonto.com/en"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 676,
+        "start_index": 635,
+        "title": "Newsroom",
+        "url": "https://qonto.com/en/press"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 888,
+        "start_index": 847,
+        "title": "Newsroom",
+        "url": "https://qonto.com/en/press"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Qonto identifies itself on its official website as headquartered in Paris, France. ([qonto.com](https://qonto.com/en))\",\n  \"match_source_url\": \"https://qonto.com/en\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://qonto.com/en\",\n  \"website_source_url\": \"https://qonto.com/en\",\n  \"linkedin_url\": null,\n  \"size_value\": 1700,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://qonto.com/en/press\",\n  \"positioning\": \"Qonto provides business banking and financial-management tools for SMEs and freelancers, with a Basic plan starting at €9 per month excluding VAT when billed annually. ([qonto.com](https://qonto.com/en/press))\",\n  \"positioning_source_url\": \"https://qonto.com/en/pricing\",\n  \"events\": [\n    {\n      \"what\": \"Opened a new 11,000-square-metre European headquarters in central Paris. ([qonto.com](https://qonto.com/en/press))\",\n      \"date\": \"2026-09-24\",\n      \"source_url\": \"https://qonto.com/en/press\"\n    }\n  ],\n  \"current_setup\": null,\n  \"current_setup_source_url\": null\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 14
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 32524,
+   "input_tokens_details": {
+    "cache_write_tokens": 4862,
+    "cached_tokens": 0
+   },
+   "output_tokens": 918,
+   "output_tokens_details": {
+    "reasoning_tokens": 609
+   },
+   "total_tokens": 33442
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

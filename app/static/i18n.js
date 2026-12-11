@@ -2,6 +2,19 @@
 // Translate only UI-owned text. Company names, research and template bodies stay intact.
 const I18n = (() => {
   const zh = {
+    "Public research snapshot": "真实采集快照",
+    "Real collected results, not a live search. New AI research needs your API key; LinkedIn searches need your login. No company affiliation is implied.": "这里展示实际采集的历史结果。重新使用 AI 研究需要自己的密钥，LinkedIn 搜索需要登录。本演示与相关公司无隶属或合作关系。",
+    "Restore collected snapshot": "恢复采集快照",
+    "Restore the original collected results? Edits to this research example will be replaced; your other brands will be kept.": "恢复原始采集结果？本演示中的修改会被替换，其他品牌的数据会保留。",
+    "Review the brand facts collected from Manutan's public website. This independent product example does not represent Manutan or claim customer relationships.": "查看从 Manutan 官网实际采集的品牌事实。这是独立功能展示，不代表该品牌，也不声称与名单中的公司存在客户关系。",
+    "Filter the actual French registry results by industry, size and district. The researched shortlist is also included. Pull company pool performs a new registry query, not a replay.": "按行业、员工数和巴黎各区筛选真实企业登记结果，名单也包含已重点研究的公司。点击拉取会重新查询官方登记。",
+    "These business roles were found through public web research. Source links open the actual pages; they were not verified through a logged-in LinkedIn session. Missing roles remain unresolved.": "这些职位通过实际公开网页搜索找到，来源链接可打开原始页面。尚未通过登录 LinkedIn 核实当前在职情况，未找到的角色会保留为信息缺口。",
+    "Open a company to inspect sourced facts, information gaps, actual search records and model judgements. Assessment was run on the collected evidence. A new assessment requires your API key.": "展开公司查看有来源的事实、信息缺口、实际搜索记录和模型判断。评估已使用查到的证据执行；重新评估需要配置自己的 API key。",
+    "Review illustrative outreach drafts filled with collected company and contact details. Templates are examples, not company statements, and no messages have been sent. Exports retain source links and the snapshot notice.": "查看以实际公司和联系人资料填入的外联草稿。模板是示例，不是公司的对外声明，也没有发送过消息。导出会保留来源链接和快照说明。",
+    "Illustrative exclusions (no customer claim)": "排除名单示例（不代表已有客户）",
+    "Public role source; LinkedIn not checked": "公开职位来源；尚未核实 LinkedIn",
+    "These are saved research results. To run a new search or assessment, configure your own AI API key. Nothing has been refreshed.": "当前显示的是已保存的研究结果。重新搜索或评估前，请配置自己的 AI API key；本次没有刷新数据。",
+
     "Try demo": "体验 Demo",
     "Offline demo": "离线 Demo",
     "Reset demo": "重置 Demo",
@@ -46,6 +59,7 @@ const I18n = (() => {
     if (language !== "zh") return s;
     if (zh[s]) return zh[s];
     const patterns = [
+      [/^Collected: (.*)$/, "原始快照采集于：$1"],
       [/^With a contact (.*)$/, "已有联系人 $1"], [/^AI cost ≈ (.*)$/, "AI 费用 ≈ $1"],
       [/^Last update (.*?) · (.*?) companies(.*)$/, "更新于 $1 · $2 家公司$3"],
       [/^(.*?) on the list · (.*?) in this pool$/, "名单 $1 家 · 当前池中 $2 家"],

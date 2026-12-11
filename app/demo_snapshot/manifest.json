@@ -1,0 +1,32 @@
+{
+ "snapshot_id": "public-2026-12-11",
+ "brand_name": "Manutan - public research demo",
+ "captured_at": "2026-12-11T21:40:12.586174+08:00",
+ "registry_count": 1259,
+ "company_count": 1265,
+ "shortlist_count": 6,
+ "files": {
+  "brand.json": "36d4af2f726859dcca9a83074bcfc8cca471b47457ee863b6fab9804684a5099",
+  "existing_clients.json": "fe8275f38fdfda25507230cfd5d9ddd678fd3940de68fa220346f704d420e8db",
+  "leads.json": "050aee5f02a562b9c1047aefb92549c66129596133b58354828bf07df98c58cd",
+  "provenance.json": "997c9c3c534b5f3e966dc0cb629f36e6f86d81c6dc0a0318fb4ec15ed38dad4e",
+  "settings.json": "4d46745b0cf23b374fa67475b95cd97404f295036ff536e10dd1ab1a179455b2",
+  "templates.json": "3ce8e1115490f8cacb72b2355a9628eb0878c244f41397fa406ee404718d0fe6",
+  "campaigns/20261211_214012.json": "3495f350f125a0472aabf4968c67c93df061ab17e0d0e04061792a637e233e55",
+  "raw/20261211_213520_356398_lead_enrich_public-qonto.json": "a5d7dbb2494969c7e6b05bf0f4c038725bc201ed215d2479b89b656678f3bc26",
+  "raw/20261211_213656_364354_brand_draft.json": "f99fd668cc6b07bab09fefaf704c46206d563d3ce3fcffb86c36916556d7f28a",
+  "raw/20261211_213720_359163_lead_enrich_public-alan.json": "d639e87668ec433fb80def26bd580d43202f0d97974060a37734e7249a5a05a1",
+  "raw/20261211_213725_297411_lead_contacts_public-qonto.json": "de552e7b5b94bb74675cd9081aecb19981a686f10a88fd602050474273644d78",
+  "raw/20261211_213747_369609_lead_contacts_public-alan.json": "0c14ef3c57a8c0b93381fd3fb01829def84fc886ecff8a71e59b99accd2a6fae",
+  "raw/20261211_213753_955914_lead_enrich_public-pennylane.json": "da336eb8c2085f667ef39cee7450a7a1d54dbcb79be6fdccb73302fe252602c0",
+  "raw/20261211_213807_791495_lead_enrich_public-pigment.json": "72b421d08c7c91bb4fa90706eb2eceec0f50b9717cd5827821745a61fa1927d6",
+  "raw/20261211_213817_120616_lead_contacts_public-pennylane.json": "1f053d6a24f9a39ec8044062cedfd1ea7d342fcac57cf9b646578e794d3f1223",
+  "raw/20261211_213817_946290_lead_enrich_public-swile.json": "1616f23e2597d6e2f675c7d16ae4b7a95c6e74f74bbd025105f55d3472241799",
+  "raw/20261211_213829_659462_lead_contacts_public-pigment.json": "31522cd11b8e2af8bf4139b2dc44428fcc5215540214561128f728f6957cd272",
+  "raw/20261211_213834_511639_lead_contacts_public-swile.json": "bd5fe4085638e2a1b6dc39bb899ee07476847297a1993e24d773d65e2df37c6d",
+  "raw/20261211_213842_722806_lead_enrich_public-malt.json": "50c01388c5573dc735b2a6348dcfc17e63ba989a430bd3c1977fcfa70b9c805e",
+  "raw/20261211_213909_806996_lead_contacts_public-malt.json": "bcb91d05bafbaf05185190d3fedbdc13d223a36bffcb5e3148706511f4e208f4",
+  "raw/20261211_213955_098356_lead_assess_public_demo.json": "9296048e4402157b985ba914234cb1a4ddc6b1f8e72f7a5ca248488a73a19db3",
+  "raw/20261211_214012_582602_lead_prioritize_public_demo.json": "7963c570cd0b68faa2a5a8422823ee03db15c2dd0dc6db22e5858d16d5821882"
+ }
+}

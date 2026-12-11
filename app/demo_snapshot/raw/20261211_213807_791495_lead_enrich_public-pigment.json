@@ -1,0 +1,956 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Manutan - public research example, a European distributor of professional equipment and procurement services for businesses and public organisations.\n\nLead, from the list we were given (unverified):\n- Name: Pigment\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify the company using its official website pigment.com. Prefer primary sources; do not infer a vendor or buying intent.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0b257215ce448255006b1bfcacc76c87d19e2e29026a08d1d7",
+  "object": "response",
+  "created_at": 1796996268,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996287,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 1751,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 144839,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0b257215ce448255006b1bfcadebf487d18ac3dcf166ca45cb",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y_5R9zz72imlz9T3DvRGCBmmkDURv4qaknyvTyOdVedna_uKRyyXlTo3s4aCiShfDCaOXstu-9b_x7xHd5YiALtecyDEqdr5Wb9nUzlrt6nt1NYeZVQXwXqFCXSRTXQRvQ50p1vBmp-ThZnZzdqptZ1NudPLW1TpzU_5WjH5qcfnI6PfHWibglmL9jykwww3I3lkk6-jTjhBI7LE0FHvyCUOm4qn1NtetN_qvL7nwMEVM6NMkVoLEw7_GgXZnZOAvP_2GoKjDunQ6eMTxT9knXj3hLPm9MacHyBHTtvuM7xPztwN_vyNhMSjQTG7rUKse2HQrmSZekKzUsALPHl399y0hwyDAHRSeuDbxE4f3vpKxeBu7A24f0qGLoDw_xW2b5IHezmq2wT8iQgZMcSLq5BYHzst8g9ed44SUcGtkUfHcwgKBfGd9qLmeOAXh4CpqHWwpcVX6HZsg7lMa07AaJoxVSMTbqnHe8W-F_M0fo2SDLXDzgMvn__Rk9WktcmTk1aps2uzfSb8m2QFJ4UIVhWtOkrZXlqugMgL4Fa7753MGN_NjYobDAYjguEdSR-KT9PB0njSQ6bo76yioUnxSJaXQdkQLXwh-zNTulZadGLUejdc5SsaCrOhzV7HiqaJvTs0COhXlZqsz4uhwOEXqRMBDb5EMAi5QLlfzW-buxC3agww_SpcNGVVnzIUQE3NvfeQU7eAAr2zlvzdwvofi2vXEZZ6UjMiWyFOrelG8HibSX9LPnzgkRJNcHyaUbxrt6fF7zvforcewczM_eDOliSDStV3eH4IruatliIfmQlaSk3pouDyI_D9LGkGyR7zZVoseAtDVgxUhrQ6Jyn4wWNrbnJllOyuK9qR9ypHqcg6Kb1NjVsSGpQx9OtFl9jrKJnfErKSjhLOIJ5G-7MJQpPHcYKoe6CI2dhYqPK4b5T51ZifNjpYC4nrVeCLXD3Ux7lvDC4COsj940fSyyPxDAu5ZR1UG5wGTq3f5t50FRa0RX28GSt5HyuFdqCNmYkejVPQpk2RQ68lcSFfHoF0kWEUBqXLbJ84IIMgES1TTJJfsTDNCAa0uVUzoVBlAB0Oz5H0ANpB8eCQLfOdXVuGRxTm2Joy1pHeGugRURCEmTRXSKZSSANGogkyLdA9LSpfGIxIwcMYrfkMfLgLf9SPY2-Tu3ndMZflye7REEHNPQpCHeyR50dgpK1kNKQieR6pojKiNdlaFSgX0fK_vhLYtD8AHbEXzho_Fa3FG7wb_jIsXnPkcXsO9gf7Wf2nOyjI63lkC4g2RV5GV7Oly-Ydget80lweGy3VmAZi3fqCSK6d_DIF0U7bexl7H7aaLhL_8-7Zs7p9ZFbCpwrFv5bLed_4HfqLutkNPi0HZHyom-L1iWzIvU_yHXPMD6ipMtjOqbn3bDZuC6fwxq4WsCSVlvSJTSNY5DfL6RYgkLLez7l4xLXNjUCTr0dX6muLTZxyH1",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcae12c487d19eb22beedf954f7f",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:pigment.com Paris France Pigment office employees business planning",
+      "site:linkedin.com/company/pigment Paris employees Pigment planning",
+      "Pigment Paris office expansion new headquarters 2025 2026 employees"
+     ],
+     "query": "site:pigment.com Paris France Pigment office employees business planning",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.reveliolabs.com/companies/pigment/employees"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/a-propos"
+      },
+      {
+       "type": "url",
+       "url": "https://ai.lounge.ai/arr/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/carrieres"
+      },
+      {
+       "type": "url",
+       "url": "https://pitchbook.com/profiles/company/435866-68"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://fourweekmba.com/fr/multinationales/pigment/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://ia-actualite.fr/article/pigment-leve-250-millions-dollars-planification-ia/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/blog/pigment-for-pigment-planification-effectifs-avec-benjmain-lillitos"
+      },
+      {
+       "type": "url",
+       "url": "https://yusmpgroup.com/fr/news/pigment-levee-250-millions-planification-ia"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/use-case/planification-des-effectifs"
+      },
+      {
+       "type": "url",
+       "url": "https://tracxn.com/d/companies/pigment/__Do3dDb83FAcTg_lrafns4NYEq2scw5DFVhOztF-JlSc"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/use-case/rh"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leadbay.ai/company/pigment.com"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/plateforme"
+      },
+      {
+       "type": "url",
+       "url": "https://alion.io/company/pigment/offices"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/newsroom/lancement-agent-analyste"
+      },
+      {
+       "type": "url",
+       "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85278591400072"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/use-case/hr-and-workforce"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/actualite/levees-de-fonds/pigment-leve-fonds-250m/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0b257215ce448255006b1bfcb078e887d188f1f9cb6f48ec58",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y_mx2kfdZ1B_Sng-_9-nSRE2cUsXATifv42dWrtk2_lKK-bnnI1D5AMxmDw7Zf4vjVtcJZi7OH4tkPAmSCKRYx9bpAUBtfuGtiwG5aA7scOjeE4VYaZf9QKaT206F5hvTA9QoSf9cjohO6Z50Pg7Fe6zLAUL99x5Y1Z8J3_I3XiWFX7ZZrH_GemVTx9SMz9P0JDiEsmLDsu_paXCxrmX2V0oKNuvIkSgrr9JAC_ZePiKoWzn8JQ0e07PH4PlwrWDnmMnYzzYj0U3_8znXicjfFwT1QV20bqU8v9Pmnsxm2xEHK9R3MiPGYDvzwOstbkyAZ-nXnVolvLYlDzRdHKchL9GH4BOws13mPj_UVY_E94ZAJrXTlcID97l2OSF6iiyufqPmG8kMf2L0PljCOrWelKIQCi9ou7oeC2cADTLz60uCtoVV71NGsjfgMfqoOY4k1Q9gzYwotYHVuhaqaimcRHNRZg83KdwUJhyPo3LR_BcuLAA7oC_aecp75tAMX5XGAQ_w6ZNttQnxejKTegal9dw4BKQGwqJy4l7g1apAi_1wl8mSaUjyy0XC82ymuPFLs2KLWoqfS8GHG6xl9woSfGtJNRNY2JCGZ9Z7lCNnDumAaDFfOvXGZg5pUfR1iFa-jojMbglnpm2msrQklmnQE-NHCoMNj6i5J_GE-MuNmoLbB0zVAWUp1U72_tpqhEyZg8AKhrZvx4MRNwVujo89q2BxvpXwYbwuQ_3_6KJLFIn7HLg9Kabliz-wSwVOcxu9UXfOjwIXkV1EE-sW-1Ge3vBG9u4GeFo6yIsLGS4dkW6aMUVlQIuvZ3yvLJiWzgrUIFb4nWyXlvoDDHmUsrx6GTycY7h3i9IbYb2tK-zMC3JYjVsmjpcOq1Pqnzoi7bYtczdT389JnlLp40TCIRe8IozS1-VPYC3ESlIe6_EtNfSKPCxmVVbBDqjQ8FM0F9f7kgor0zFbThVw2PepuzE7yR2UzREPkruhvQGaxYfeKLKIbTSm3Zrf36ruWk94KyUPEzfE84US7Xqinsq8-lCNH-mKuLg_vjjfzGgBJmLKx83BnwuYV7uJBMo-1xQRfn9xZJN-O8EYp42BWmkSUQkhsJQsKz4v8-akKMyT0DHdwsaEqhuFuKqryfbWkM37IXmVVkRDhce-OQ7x3e4SJVh1dzuwb72d-iB2_QpV5Tb9nCwlGu1Dsk4JhU-updc65_GJVUCyrHi3EjXU7EYOLiuuQdG2K9DuFMH_YOjvg3eevIbr9hotDXW3EMlcza_yF3eimEYcPbdOwu0XhzNt7KT0yTDKoJtSsa2gluWEQQ9fQ3b4xtZlc5Fcy9tWgiqr6fyM_apC60Dxg0Iyf575dC0R6YM_5MpbKU9myJlFmsTAjKY5Ru_w752ywNEioSrhHKiLEPhwvG2gDFdoUXPGNt1lpnei52HCk05s2Szyga6KKIlK7tRWy0mQsDmchq6Y3B21JutduQx4R7j13lZ9D4HCoDyfBxUIydstWCl3LqsgzchOQ8nOfBWoEMSohcCrbLgX5vJmxvTSjVfxms4BNb8UpDWquaMCgLk-hTkBijnpq8UN-sWJYJYkFIYw1dpXJMc5l2tent6vSbs1ezZK2AL9B-snQ9BK8orQqBzOzX2Iq2kp4nSYhsyYRMUn05WlQyEdN99YW5GW-EH5dcitRYoviXHjlBM1DZYSJpZeNvr6cdxEaMLtgxamlzyyPE30qTTtqEDZMPBSluTPSWxQsKKfiDGAGhXFYRyjSvcE6B0DNi95MpGZ7q7bGmN7vQfAEznXsyL9ExIcHUN4ynb0t-HkxGUEKRNjDrRBR9H2Oy2OC1GgcWrsKfonQv4-0paJEj9EtgWRa3HHO589-AKnYktTMfM4qrkeUcj6fJi2LSEvTWV4=",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcb1071887d1ab90ec89770b5836",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/ \"Pigment\" \"Paris\" \"pigment.com\"",
+      "site:pigment.com/newsroom 2025 2026 \"employees\" \"office\"",
+      "site:pigment.com \"employees\" \"2026\" Pigment",
+      "Pigment Paris new office moved 2025 2026 Sainte Cecile"
+     ],
+     "query": "site:linkedin.com/company/ \"Pigment\" \"Paris\" \"pigment.com\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/office-of-the-cfo-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85278591400072"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-strengthens-presence-in-dach"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/roadshow/pigment-catalyst-paris-livestream"
+      },
+      {
+       "type": "url",
+       "url": "https://annonces-legales.lefigaro.fr/annonces-legales/pigment-gallery-paris-modification-modification-siege-social/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/drei-osterreich-selects-pigment-for-modern-agile-data-driven-planning"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pigment.com/events/build-a-workforce-planning-model-with-pigment-ai-agents-and-mcp-161"
+      },
+      {
+       "type": "url",
+       "url": "https://actulegales.fr/recherche/siren/852785914"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/ai-agents-announcement"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pigment.com/events/autonomous-workforce-planning-with-ai-agents-125"
+      },
+      {
+       "type": "url",
+       "url": "https://www.northdata.com/Pigment%20SAS%2C%20Paris/Siren%20852785914"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/goodwin-selects-pigment-to-optimize-financial-planning-and-drive-transformation"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/customer-stories/thm-media"
+      },
+      {
+       "type": "url",
+       "url": "https://france.welipro.com/entreprise/pigment-852785914"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-announces-2026-annual-partner-awards"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/blog/pigment-for-pigment-planification-effectifs-avec-benjmain-lillitos"
+      },
+      {
+       "type": "url",
+       "url": "https://pitchbook.com/profiles/company/435866-68"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-expands-global-partner-ecosystem"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.com/Location/All-Pigment-Paris-A8-Office-Locations-EI_IE5907351.4%2C11_IL.12%2C20_IC2881970.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/careers"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0b257215ce448255006b1bfcb43c4087d1b4c5869a2a93f55d",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y_tyWMhvOTN9Kem1rF0Ctmb8lZa4jMCpIYCWYQL55y1PiUgjPtBhOm_CWMF0q84FvK9yG89kZhRjQLpZUZF8dzX2iiYSSo8IHTEpsFtVCluEEfVSyky7j2A3C__7S09dm_rgvBgM5CykFGBfF2swY6WLeQ8QQ9gz74sVmJqtoqgfP5N4pKEOLKjsji-QimDe77xI1sk8g7VtAgicJYlDG9AeSfYWdQn311Mo8JvMvIwIgo9Dp9YFDtRiWAaDQb8oGhDEAW8oLoexxZdhG7tl1DkgKMGEmH9LVePHJ_fOZJRuIA5ZDA470giDeHfVPq9-gAYQfKqNhMAKr6qiey-4ETN7m_jrXrxCQhWOuhNITIcFmurtNcfMDZR6GRh9QTShf6Y6ZX0Pd5pq0i0j6ZTeDcbhnthcKTugFEnR6QuQKAOLT0CG1Fi_e35PYY3CY-eMpGC2epZkbjr42Hc1uAvBAXDHVmpKV1aNZVXGn0jAV6oGaCq1TVq08tmi5n5u5eN0_KB6i6Fx2ZhCj7AeKiTVumBayP9QSZgr4hfC_S6EVtHXISmdjjg5Mkkhfcs2pyjX7-IP6vvW8BXOlybejzZr03UMobMG0t-t8kmelX23LEljIh_Qa-_uxDM2c38xkJvnwf8U4HvvtmxX5sI1Z37ttLmTMcuwLsxyZXwkaaPifi7mfPgPsF-aZMmG3QnLeQ9u0ihUaXEa2I0UDAV3pOeiJRG7SrZyL93BPP1q_1pPXFVFfV-WuF9zvqVpjITQLsddzNTzSQ5SimmJd-ITZj7hJrigoWHxWs92sR7l5qs-1fUBY0PnkwwqF4TrkGNiZQ8l5PMqoFS6XRx61YSoaT_RdLjczJv_qnIMj-gte8L8lHElvf3Pj1HtvClW6AKJqI1MODLIdilHyicN1FGI9dZ3g7ipeEsVb7QtxPZxzp2MN-rzMB0yPbONU9f4bm64220UUPt3Kev9wjTVi5QdHd1LqpIC7fUE-a7VJtMdCBuPS2ANWe_ZBjoFW1lkxBR5hV7nzbmv0t_QQ-GBKBq1wmfptxrFADK-WxdJlCG4zEuojry336bI8j6VqTM3IHC7pYY_mT1XuUaSBTqchbVVh4wUqEJkCc9Nk8eePs9u9nNzvnu9AmJAw1ALRtTGsZug5YpKJvb3ZGMmst1ZE8iZnu6k_3agEgTDCpyY2tQlI8XpUaBgmsGKJ46of9h23ZksDYnR6S7mf9l3YhiZjOMWso9kZZGlrU_Cs19TCV234xvH1ZeAJGxGHjSCX6R4TlyON19Ll8kHb9MzBhBbp1TVQ_QhPah9e_cRs36K5vDi__M2PXHd90WTaTtHQUMrWy-p6QBdvHFX68H-bRdjvqWUcE60H84ZPGVsV04kUvW3PMH0k6D0qJ21X6xw6guSZ3u51C1jXvw0Ud1wbrYKSKELgkMpgljGk9CfyPhXfxQ2x942DKH1ZPWdF3e1taRZu3lDqthN-Cj0aF0QE1qFRQdzIMSzqtlBtLTbscDYNobbhDCjE153Q=",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcb4530087d1828661f1cc083f2b",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pigment business planning linkedin company Paris pigment.com linkedin.com/company/",
+      "site:pigment.com \"linkedin.com/company/\"",
+      "site:pigment.com/newsroom \"office\" \"2026\" Pigment",
+      "site:pigment.com/newsroom \"office\" \"2025\" Pigment"
+     ],
+     "query": "Pigment business planning linkedin company Paris pigment.com linkedin.com/company/",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://partner.pigment.com/partner/cloudspot-gmbh"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-announces-2026-annual-partner-awards"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/office-of-the-cfo-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://siliconvalleyinvestclub.com/companies/pigment-com/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-joins-industry-leaders-to-launch-current-ai"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-introduces-frames"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-strengthens-presence-in-dach"
+      },
+      {
+       "type": "url",
+       "url": "https://siliconvalleyinvestclub.com/id/companies/pigment/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/tp-and-pigment-partner-to-power-enterprise-wide-finance-transformation"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/ai-agents-announcement"
+      },
+      {
+       "type": "url",
+       "url": "https://commercial.ai/vendor/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/newsroom/pigment-s-associe-aux-leaders-du-marche-pour-lancer-current-ai"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-expands-global-partner-ecosystem"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/goodwin-selects-pigment-to-optimize-financial-planning-and-drive-transformation"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/about-us"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0b257215ce448255006b1bfcb6cf7087d1920a6b6c310def4f",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y__Z60AgwO1JFU74vI0067T119lcjPnBCZqlBZDepeQYOqTuVuq80yK-iPvp5zna34NAzdMTWZdMW8uV0TcZ8Ia8CYM_yV-qZy2JmKg476mf2uLy2l7O4chYdvUWNjARoWEWEzCpUePywbvv3y7C-pD_2yQs_5MTfxuozIcpxInkbhxyY78N6SloUQhULrDdhO3f-PQ5UijvK7gR3QXdJX_OtFBA5Fggjwbs2QB1FT6gUmvWegZN_oUKj7w5v8F0Bb-1yAxEQPSw9bTvfoy3DY2hNraqCPpS9X7Wkxw36_71AwPZ2JlUgRALOPlCbMZUMFUSDl8DBdwcamNuv0Po-Qr-sbl_WJQqlv4Lkz8rKErKvADkqIP79E8pTGcI4hoE47VLg3It4JI5Y9WJT7Bl-_-92_iKYvdUrj6ty-jVsxoYY0eGSWXYwENTYadVCUMX-8rnLSOtynomH3XeAr_1LnBxl35gSF_hfMAy97fuvkUEZWoRMft5bFSt_GRkmZxGGVnCNpXeIZk3x_IER8vdLj-CjhHERyOHA7f_yUzNC0POis8rQjxs3Q6KZLNyz9ii66n452FJkwNOE2kxqpJWhtscIsZvgTpIi2CPD6zL9hY4FRLihSM7wMuiafkSS2E4OPbxYt31-H8hK-WhP9NUHaKmUDy6gvEJWOsU9B20l8LwZ_Y9-Geaz1hTLlMKKL0nqtkU8EhBlNJ--zrWHYqxYSfd5Q0Z7d85HTcP_BeLXI_TLuFuPe7hkih9166Ka3QWsCn07J19_utVNDZK7lDUOPSEANaGYXj9SONhHS6tp9MMT5npYZuULDOJt4MmX-cqg53m9pWrCwvSSCznTcT3UKke6qJVdKL2B2Gp7QmC-ss8piVDD5whcvnKBV3bX44I7sHFVYUnOmCc3zEC5MLVsI6FTFZG1xUWgi6ryWdTYVXhFCwWz8vIr9nLtk8A19HA16MKp2nUfPz3g900b9KZEY7Kl-0JZWwtkoAsCTaqp3TCbE0or02KimcJJZwAKKN9cSSzTwjf1hNQ0AdA-A9MfrtGfK-0U3XRoiV2k4V48cYC-l2G43zxiZrK6lRSPVs8XEmcuqWFuS-i8EkPBJmQAWhI8n76e2qqW18IRhOOzHqjguTY0LJxoF8LBZLen_ZjzfBFhv8Niah3wi3CxxQBJoxQmOAOFpOWlXDhEXx9xPRU-MHDhYD7cI5nerlkSZoDi3WsUdRFhKM-VvdTPvDaCAD_4AHXW80Y72zLDwid6j1QqYB-kfHOa0FuJ0aJjyhg_NsyNbSEsR8cAsmYcEJoL4mM4aPvWV-56aPvTzcpS1MD8dDQUasLL5ktw-qvF6yt4fsBHqsK0po65DTTa9KFOjTppMSHbsSlDWKrMJoCvr67PNXeH8tr8gYCWd1CSuBJzPvkaQ547Ez2pdsOjwdYt4ke_7Q5i5KKINrXqkvhosloBZUHSykhBO9-GoDfB7_toMPGfI0rSPgxLM_pGVbHyXbA==",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcb706cc87d1a90b3aaefccf2dfe",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.pigment.com/ai-info-about-pigment"
+    }
+   },
+   {
+    "id": "rs_0b257215ce448255006b1bfcb86fcc87d1a5021d7c40c10262",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y_bA9T9YpklNGdX7vWa5y1B4UUYjuJDFJ2Yrn4jGjHLY3rb83Au-7kZO_v2s7pnzDHqbcliUFQp4HbsqsFpGytTVQTtJm_k9VtIIx706rmVZeEk_yjuwOp9LA6Ka4JDACt51u-07t63d9XslhDVAXifXpTpkUewHgQ1kBKkz9rGdDLVt6-U26Rzg9Qu1E7IwQ2xpHo10WSUkJruQyCVuwT1QJw_HlUQnAxPhvTizopvzZzN110qq_KAuRrfpJQaxid8BILrUuhaRNCFwes9qJhWOt617C6jkYUMH_bxQOvQAiSvmn3rsB0vz53pIUHgu1D7ZiYh4OZmXyGkN389A0XJRKTfWmPDtsmb8qn2YjYfF5kXZOTgB3B1_EqTdqqnJ6OQ-PbRmZvh4qiQRErX4uTeKZrRcUsQmwnPU1FCZQ1OT_UwvaAAi_K4x_n_1zczT-y8Q4PbGSB9q5vRxCB_A34gZy-D0Np8ba-v2LccXdIJGBnAOLuA7dqRcYBSjaZ_tYO9cY_ddX-dJFOoxCWYGtXE_o0-tW1KagSbalFfx1evQ6wWGw1_fEK2ifTAUCnaQOnj2tgHNe0jUMtOgWtpVrakdr08Sw_byRwIN8EGO3zVmuKJZL9ZzO5PDr8jUX93OmiDfbq00A1LpcvydmaTGBf_NlF28IvVyhn8w-x5MG6wS-h9gIOwjTpLr6xQx9M6elYe4YvskLW711RXuR-OAurpaqRJonypETDyu8tI_0gllntXs29WndcnJB24leQuRS_4xONNw5iyU7TocsbVgjH5gIceen0J3HLWpsUCYzpkIIcfjzbuAQfXfNWsXUDUFH4BSt9ZVdAlJ__ehbB8GWLA1JYHmUlfHIuhTteDh2jaqbSlnDjbdncqFF5jLBrmPw6UNIgdcgWuB-NPIEGqBLHEYF8c_9-QpL3MHFvxXW3d6ayAWSkzqtltB9BLfnpP4crLhCMawHLx0YGzBUQ5DE0hTcTw5ywGoa37JU6hxtBsYWmGiTyZOfvZ3EobyZtgMxp09ETSNEkgh6aM1Mdle3T25AZtG3H50djJ1k_OCroajuV5dY5Sg8NGP6YE9iLNQy7ugTocCFbzHrEN89BxQ1Bdjm5CqmYqGi8GtEp7Me0tVx3__5MmPYfDlkLXTj91ySUwGLH-YVtxceSM_w6w0zynsVamP9x5gzsspr6VPIE3qGBPrHeFOuCEjVxt-r0G67Dx-EAxtFMQihdujr6_Mv6IcYBiDn1mt3CNsF_PcE5JgGpmSbNDJRpTMvXmDIODEwTGx_pkL5iLf6nwiyI9F4sL9SR5LGJOQsJrO0EiXajMMXKiVj3fwmRT7HV_bFSKTI4CiwwL59eqlJfURjd3sJe5_ougpsEvQvgKx25J3tlFBvGg8cxyQ3Q0DR_VWWLskWFoxyHmrMk5DzDpnULBlIaOU9kkyS0VgdC5UwbJ8l7qqEn3PdhbGLW6I_6TOOAyObrXLK9vRCY9N3eGFPVT0mZNWgxSut0yG9pesvTRzG3IFSBzIyYUq6DfXwMe69D8cKsEuwhjODhu5e14ft3acdeNecsO_FR52TaXhdWftEqngd-bAylN-7fUJ-CdgNgW4bAb11gdCWMmAr4wYjWHO_ymuYE4j_Z0xQcGx6d_O5t1NhWH0dPm_NCVlYchgAXgS8z",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcb8c25087d19a788745d14cfe78",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "linkedin Pigment AI business planning Paris company linkedin.com/company/pigment",
+      "Pigment LinkedIn company pigment planning Paris site:linkedin.com/company/pigment"
+     ],
+     "query": "linkedin Pigment AI business planning Paris company linkedin.com/company/pigment",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/ai-info-about-pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://siliconvalleyinvestclub.com/companies/pigment/"
+      },
+      {
+       "type": "url",
+       "url": "https://commercial.ai/vendor/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/a-propos"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ai-market-watch.com/company/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://app.fundz.net/companies/pigment-663152"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://tracxn.com/d/companies/pigment/__Do3dDb83FAcTg_lrafns4NYEq2scw5DFVhOztF-JlSc"
+      },
+      {
+       "type": "url",
+       "url": "https://femwealth.org/companies/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/platform"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0b257215ce448255006b1bfcbaefe887d19c97d4b862906202",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_y_lvcGd8rMDuJyCxrk-hyDeCmSIBYC3l4_Rok0VawTx1V78xyD-62HmKs1V3TWdJy155_WT3ENdnDTsgeT6vD3mFz-e0I0BBQo5LOzCC-zeNmvuaiIXE_Bqs0sTQUqYVNUpJ2btMzgZfqJpA5wkBVdIK16Nm89UcVk22ObCsiT4odfqb5K9WO2y8ie-iXm5W673m1FfM2Tp8P0nZpnZMe_2xLvu7RV6BmjEeU9jFjPjgmuspcAZaJJHdoDPo4iVe--qohVD0nGOEzs3S-PofP5QywmnpcfjKcczEU3uzjTfiycO0RMsn8tTRMxOUWx0y7ukk8GznluBdL8KKQVwvSmYcw2q8hRcEHDH5iNe9CYaFZa1XNEs5FJoxYYU-829LBfaOdW89wcvKF7EJMnZf3sldJy7FlZ_TwgtHODEp4Thq02idGJ9G1sjdm4HJkfBinsZNP5MkdD1r9ZKFJTb18Bgokp7hjt0GUBFlcN0FHTvcnj0tC7XJjOGpsPFVOUwRVxX5X9LNQWUSY689zw8qYdNs1KfKT_cwtqLXSTUi6J9dkcSrrcmK8WLDzsCOo3_Pd8jEDf3_2z0HsJXIvhdVd47O8tIA37IcLCDAKuY6K7FRGPy_FSYg2Ui8iYqJZVIkkCrCva8gOi3o8RKxVDtVVTlqUEmynwA2l6qACbM8boUmZX7d3YrlHBae8SBpx121a4Tgl6N-nuZHf5IvpVAjvtSR0RD9uz5jFhFgjkaVs-4xw3sWESzLYcL83iPbeV7CRR3YyUJYIEx8Mfv_XOot8f21IwAl1SajgAPCkcUhQl4FzvZC_PDTmviJKlwuyp92NUOLozBKO236vgOThcY6FWZh2faHtxSc-QzFKeg0zFdrOZ5GZ1Z1ICxhN4C0dTiXWcqLTeAzrVzQHIn7Ex2BoF6AJcPqlp5yy2dIw9xwYqJ9FCAQZzsyyJnIOuctpBI6cVqPBWlGICmkzpqSHhGK5SO1n7NOhG9po2PKymGRdwrfrVs2HIPUEB34IRf8vmVuURCEbMPBB1qj-0s09BVKXDzt_eN8sfIYxHcIz_VY9Joxt6iJ3jzd35y42811raxByg_zDa-TdIWUzrGVIj4dcdHu663uxrdpeoKrr6-1Gkh0NbkJbsSI-NK-6QMK2up6hQOVsTGK8bF6cFazofH9YVz47uRSWTcgO6HJPO31ejkRO3G8A_8UrSe_BVjGmUR5kdxIrS6-qw8MY6HHPFf_r1MQXtKYjSzKB-EzBwcC4-4JIuCPjj7CcQwvutiTPPdcBVba7LgQ63T0LPSKORnH01infTIjFUN4n7QZ0QNquatpwkr4UuyQZb77A-VIV9_0d-VkM_3-dU5rHDjbzeso2xt4xZtGmjDACVAG5V1YbfhGrxtm5iLMe7eVljcH4kV3cSKek6nmMFGrto7BTq_WQw9CD7lznb5RWNJwHAwbXRE17Cn7VQv6LeqNMs3bpvbq4HuC9tX7IgU0hn4LocByLwOST1VZvi8FtwhmpBeblUswN4E9n_N44QoiS7Tf99_NWqdQcDESRbW0WrrAWfRi0RXK_SwzHqN8JZ1Ny8ClETVEpS3Cq6ALppT0KTodVHl_GK4560NsMLoLrzx2yKQifJp7Z5BkiKqvzcwAPgUEa3GA2bXAXWhS5HvAbgizXjllfCUYoEYBCj10JYAaSHlGvjmQR2rc9kL6DjMX0yPt0Qkry7RRqMdcHAJrjnMeNFtunXM4zBS6iHHMj5wHkkzGMrbiB6h8scJnj8rVlq4pS2C6idDiwhR1FDIOvWw7IsydODXGIDizmTkuRCnSidCed1y1A7O3udXcqyIQH0ZHW_dnRgAEj1D4xb5x9SsEeOWLTCPNft0v0wyrkn1i9SDzzvbozRzXhPBpbht0D4kIq1QTNFKH_pIqLRuDoEmkBleqStEdgOTwSADLmJFcmaai0Gvuz6PpbCzwITIqgiP6IH4s421GRDSUzBWI2kqB6YNhQaflGpMYyP5_Jiqmcy9g0uBkl1mSx4JWYwOg29zC4IenByHSy-z8kqhBhP3S1n9oHPRM6ynj-FMywlbxycV0t9HtjUNncmLxlCc-AK2Iyh-amUG_u2zJL8Wf6ShdgYnwogt3lCx4Cdi4-HHmoCJpAtDXRBv9EGWlmJZS5uINH02E4zRTWC8ANHJeFDWuf0L--m1DJ3SXRTLXBIy5wYQh1Wng9hQ9ZCGdls11xoWHAzerVLl-DIDkudRpApEVtGVSoHg4kb47Ayt8MBhbWKZLifRwSfm7EjxlaymQFw9FZ4_A8eEpOfR108i0JN9lnhM3FqAkibSf5tgR98SNMAKt1bIcwRRpuAabLNijyCXK0qaXU=",
+    "summary": []
+   },
+   {
+    "id": "ws_0b257215ce448255006b1bfcbba72487d1bd46a3d8a7df6ad2",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://commercial.ai/vendor/pigment"
+    }
+   },
+   {
+    "id": "msg_0b257215ce448255006b1bfcbd19d087d1b598130aa37e96e6",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 250,
+        "start_index": 188,
+        "title": "Pigment AI Info Page | Official Company & Product Overview",
+        "url": "https://www.pigment.com/ai-info-about-pigment"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 962,
+        "start_index": 900,
+        "title": "Pigment AI Info Page | Official Company & Product Overview",
+        "url": "https://www.pigment.com/ai-info-about-pigment"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1375,
+        "start_index": 1266,
+        "title": "Siège social - PIGMENT à 75009 PARIS - SIRET 852 785 914 00072 | L’Annuaire des Entreprises",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85278591400072"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Pigment identifies itself as headquartered in Paris, France; the French public register lists PIGMENT's active registered headquarters in Paris. ([pigment.com](https://www.pigment.com/ai-info-about-pigment))\",\n  \"match_source_url\": \"https://www.pigment.com/ai-info-about-pigment\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://www.pigment.com/\",\n  \"website_source_url\": \"https://www.pigment.com/ai-info-about-pigment\",\n  \"linkedin_url\": \"https://www.linkedin.com/company/pigment/\",\n  \"size_value\": 500,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://www.pigment.com/ai-info-about-pigment\",\n  \"positioning\": \"Pigment provides an AI-powered business-planning and performance-management platform for mid-market and large enterprises; its published offer includes a free trial and demo, but the cited page does not establish a paid price level. ([pigment.com](https://www.pigment.com/ai-info-about-pigment))\",\n  \"positioning_source_url\": \"https://www.pigment.com/ai-info-about-pigment\",\n  \"events\": [\n    {\n      \"what\": \"The French public register records the creation of Pigment's current Paris registered-headquarters establishment. This does not, by itself, establish an office move or workspace expansion. ([annuaire-entreprises.data.gouv.fr](https://annuaire-entreprises.data.gouv.fr/etablissement/85278591400072))\",\n      \"date\": \"2025-05-13\",\n      \"source_url\": \"https://annuaire-entreprises.data.gouv.fr/etablissement/85278591400072\"\n    }\n  ],\n  \"current_setup\": null,\n  \"current_setup_source_url\": null\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 13
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 38732,
+   "input_tokens_details": {
+    "cache_write_tokens": 371,
+    "cached_tokens": 4491
+   },
+   "output_tokens": 1035,
+   "output_tokens_details": {
+    "reasoning_tokens": 639
+   },
+   "total_tokens": 39767
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

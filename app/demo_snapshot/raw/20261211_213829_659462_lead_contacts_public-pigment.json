@@ -1,0 +1,954 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Pigment (Company, Paris, France, website https://www.pigment.com/).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0f33788deee2e29b006b1bfcc082f087d1b72e01147f71524d",
+  "object": "response",
+  "created_at": 1796996288,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996309,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 19914,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 118481,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0f33788deee2e29b006b1bfcc1a48487d1b4ff155a1000d654",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zVG-dlA8eLeQJ7skTHUwptZRa3Bp59wEE7ypd4FwjLFK6kq1dReZYb_BisTXlu0xI2SKkoWKNnPOUovnuuTYvk5ppz13LMzZZvYquznPMiPRmOFUqjc02GxRYt1qeTh5cwu5HogMZN-czpzCaySi-9dk-Wd_3TPE1359YxWEwW-59i3E_tx50HKZX4sPqbME-lWwI8LI7Tc0IpJ0UFoOI0PQzqKYLfdWXNYN943or-R9QnpL2pm8LRdbDcpup2gmWBP2VZBHQp5ySaz3WZqE7OpbgfpNaz9W3XxmLaj3kf0ASVP1HgBOzF4gfTiySv5b2c7FgRAsaaNq27AQ_eXb3ZjBO98C_gOWARj5p1ZlXALPv3NQ4mVqviZj1xAMfS3yokzUaHBldvhVe_hD0FuMMbT0Wp6wOtk4mPN4Zhd0Rr8yzWzS9XF3T4B3G3T36JQVm0AxLG6eV9DbPndsCvpAfEyjhWJtd1KGjs4GnKfD84V5i96y8IszYQDS-vwekywCtu9Pg-W44kkOd7WL090yTp5SQvHxgFge3yt4hpP_-Vg-Kroao9BZHgFMC3d8dS7o9Xs17J7BXRhfL2SZLg1s-nI4sZWnDA0F6YzTr0oByZJCTnC28cSem_lXapV74tJVkSm5nOXbLIbj7R89KDbFQnk3fCX2F4qlqv9fgbpiiRyZq6UvUwZmhLat4eJYJy3gWUrGnUD-g-bDZbLM2JBQvnEtsPvCCRi-rzMfG7GsxeqOXN7F2yT2rKEcwlKRm3jQ8DIBBuQpGJXAlWYyE2Fk2V2rsL2YjRXuDi6BAQ-Sodq0aWe6ySNg54-gjwCO4zV2kuvX1oT7ausN6kZpIwW3k29jI1_CqoY7d6FtMOLAr58YNNHHe8YfdbG3nzf2IryIT1bjSERDkdTP3PqTt7vF6NqpylG_22Y_AjwxjXn-9BAIeuFv1haQOFfdqeW2ZpNyfTGFT2oVENDlc2dS87l_PlSsfi9MPFDD__XOGjrx0B1Oux_FU682iHQClRUwP2JCzNUZzLP13eHeIRXS6p21djqP8nEYpjxNMUd4MfQbY5bgxEG9Ra-EsAACGNQvAOvq4yJCT-nPzzNCOErwyxlECv-0QQxLWYADHdOZsB__hnoWGf5t1soXJH-dYe-6tOxIhjVytb0t8fE6OHDvvPa9bXquA1GbBhXyvbELw5U0Q0nwjEjtd-JNs1ibrXTHIcs500n976RN_lx6xFP8PNq7K3XqME7z_c9ZzmRwy_mI95A44REvBpGMQNOuznSb0dZE0oHREKk0JACBwPYvVB_pd5JqP3XuAn3ZIKV9dXiZOdO-Nk26VKtOeJQZ50WNxTfDUsvVZllalJ4-J4XJM89o8XURCQ4HXH15Q9bHB2VlictwvzF-st2TfbHoQXkNTuDD_3YwVUluIVQvVPXoKlgOnCew==",
+    "summary": []
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcc1e20087d1b2ca08ce8982baff",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ Pigment \"workplace\" \"Paris\" office manager",
+      "Pigment Paris office manager workplace facilities procurement people",
+      "site:pigment.com \"office manager\" OR \"workplace\""
+     ],
+     "query": "site:linkedin.com/in/ Pigment \"workplace\" \"Paris\" office manager",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-pigment-sVbdsV3m"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3394-66d895f7ede20bdd1b07de1a1fd4402b"
+      },
+      {
+       "type": "url",
+       "url": "https://kb.pigment.com/docs/manage-pigment-roles"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies/pigment/jobs/people-operations-partner-paris-based_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/use-case/rh"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-operations-partner-paris-based/12756727"
+      },
+      {
+       "type": "url",
+       "url": "https://kb.pigment.com/docs/pigment-workspace-navigation"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/822d5091-348a-406d-afe8-ff89dcd963eb"
+      },
+      {
+       "type": "url",
+       "url": "https://kb.pigment.com/docs/switch-admin-account-type"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pigment%2A-l-paris-%2875%29-emplois.html?vjk=e863a2531730608a"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/customer-stories/employment-hero"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/people-operations-partner-paris-based"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/blog/pigment-for-pigment-workforce-planning-with-benjamin-lillitos"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/cmp/Pigment/jobs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/integrations/powerbi"
+      }
+     ]
+    }
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcc39b6487d19ece621922fb7dc6",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Pigment\" \"workplace manager\" Paris linkedin",
+      "\"Pigment\" \"office manager\" \"LinkedIn\" Paris",
+      "\"Pigment\" \"procurement manager\" linkedin",
+      "site:pigment.com contact email phone Paris Pigment"
+     ],
+     "query": "\"Pigment\" \"workplace manager\" Paris linkedin",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/1c25f518-02b8-4629-b925-5129f410dd77/apply"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-pigment-sVbdsV3m"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/822d5091-348a-406d-afe8-ff89dcd963eb/apply?lever-origin=applied&lever-source%5B%5D=BuiltinNationwide"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/mentions-legales"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/onboarding-people-programs-manager/8977133"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3394-66d895f7ede20bdd1b07de1a1fd4402b"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/procurement-manager"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/legal-notices"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/senior-customer-success-operations-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/1c25f518-02b8-4629-b925-5129f410dd77?lever-source=Otta"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/procurement-manager/3649127"
+      },
+      {
+       "type": "url",
+       "url": "https://engineering.pigment.com/legal-notices/"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.ineos.com/jobs/procurement-manager_18284/details"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-operations-partner-paris-based/12756727"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/customer-success-operations-manager/11029383"
+      },
+      {
+       "type": "url",
+       "url": "https://contactout.com/vincent-salvoni-88518"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/people-operations-partner-paris-based"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.com/job-listing/north-america-procurement-manager-louisiana-pigment-company-kronos-worldwide-inc-JV_IC1149944_KO0%2C33_KE34%2C80.htm?jl=1009703974361"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/b697cb5c-8320-4fb1-8951-76e5def8eb15/apply"
+      },
+      {
+       "type": "url",
+       "url": "https://www.eurotoptech.com/jobs/preview/senior-customer-success-operations-manager-pigment-paris-2505625"
+      },
+      {
+       "type": "url",
+       "url": "https://www.metaintro.com/job/procurement-manager-at-ineos-pigments-usa-8f8cac68-caa4-5d76-876d-ef22afe4b0bd"
+      },
+      {
+       "type": "url",
+       "url": "https://kb.pigment.com/docs/pigment-support"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f33788deee2e29b006b1bfcc61a0887d1a198c6850121d7fb",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zV3ZnfYSvpA6oZKgGVeGCfmR3rltCMoHWmDOC079tYPUTNJyS8FqavyWRtEbDpYrU8JAIxp-rNL0TkfcldAF2hf2IC8ZHxylzj8vlNXVjTYCCS23sDlktnGvos2UTeTeRBFmk0pGiF7xu1OqfAiQhJAjMV5uxsFbemCIRHI8RAMQg9cnBgngIfSqstgx7bnvwtUXKS99ZISnQbW0A-V2TiB1F3_Vn2Fb4p2MlQPLicyb5pA3TC_C7SuNp-Bf01mQmVfioX0hhdHeH_0zi8g_sw4KScG7oflZ2zi1hG1MZ_w9e2_fdI6EN4gps4r0UMl9w9YbhIL5QpRmWNgLc8DN4sRl_fo_S1yDVwUycn99-7AsiQAU8Dg9qGdWtkVCUmuLaaXNhU5olDgVerLzDar48Ghdvt47J_J5lpyY-7_mq230rKSJ2fMMjQYkQ2ZNKcdWVswMUuTqbfbPKOG0Il0L3mBP4l1A_Tmf7xNBeP2M06jw5YZwAD6O6j0_6sTp2uwIY8uOpPe3JcJagUOKQ0EIjyHNEm_SGHU2vH5T2wns6CPNtqPcrnrhBpVfm5IcJVKspeqAPsykbxmZ_w5RmBZOFDzD-Jgog0aIim6Ocs-E-snwzGfZHBuUfx-jOWrCL-fjpfwU-RxwX3sfC2DU5vCXu6ycHmoEE8idQzg7-zL06xwCTKvfgnZ4ONtgn-VQF2pY-dG_UaaGojU2mOr64vZOuy1KFB2D3-vpjRwmS9ju_Dbhyf_gYJMzUkz3LwL1M_NQrAq2y9eR63AUW-ELrGg8tzXzHUwwolscajV_IKQqyDOLZYV2vtUtRID84-FGntAJuNzQMFKX_3wQ0M9BiOCmZjFd7DhHJxI_TwF7UAXYfFnN8m_AMVzGhh1mQYJUfBizLyziA2hgtH2Gxo8HM2WTMsLfQwtJ9P5WKsACnA1_zRCdJ4FLTX1ObYYnvO-LpY7RJgrAEGp4NXC1nc4hFF0BAOoUJkp_c6-BCtKUow5RV_R3sruN9fgu59_zlvX91x0Sy8GXRtk4OuJN8W4V8X3kpCy7K1yN3MeJ92zDJIMcXew9Tvc4NNHKqW9Fe6s9JzqnGNqz4MYHGjbFloiViB3rLBRH-cPoAUKEtOqswJfLt6aE1ZrSncFh9-rf0tb78ohl1Kw09x2gjV_1gEv4N_MNyUzJZ578a-x1Cz-3BEzdVcPCrqS28mWZTL01snZchickuq2yT6an7CAgY0H4I3VO5RYzQyUtIS-fXmLX_XIq29g67Gbkq8ke5aJ-HHiGhLkoOBZUSW6plSjVRV_n3Tjeo28wP-mMPamG1jlYXpnr3wUlVMTDB-YHT0AhGofdg7F25sPmsLmzFA-BhZhzFp3dkqE7_ws9RnK-tVWpdmIcCWEZ9P4qSdZpgBmrY0Btq9aF09-Aj2g7CmZA4w0ZGz9dydOTy5gOhFaKyjB1SSiuxiL3c=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcc62b8887d18d7ae99e86d6ba89",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ \"Pigment\" \"Workplace Experience\"",
+      "site:linkedin.com/in/ \"Pigment\" \"Office Manager\" Paris",
+      "site:linkedin.com/in/ \"Pigment\" \"Procurement Manager\" Paris",
+      "site:linkedin.com/in/ \"Pigment\" \"Head of Workplace\""
+     ],
+     "query": "site:linkedin.com/in/ \"Pigment\" \"Workplace Experience\""
+    }
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcc7621c87d18c56fb1662fc9e26",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pigment SaaS Paris \"workplace\" \"manager\" name",
+      "Pigment SaaS \"office manager\" \"Pigment\" Paris",
+      "Pigment \"global workplace experience\" manager name",
+      "Pigment Paris \"head of operations\" employee"
+     ],
+     "query": "Pigment SaaS Paris \"workplace\" \"manager\" name",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3394-66d895f7ede20bdd1b07de1a1fd4402b"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-pigment-sVbdsV3m"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/global-workplace-experience-events-manager/3652508"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/bcf8d601-18da-4fc6-b941-2e5f8affb442?lever-source=Otta"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies/pigment/jobs/senior-customer-success-operations-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/people-operations-partner-paris-based"
+      },
+      {
+       "type": "url",
+       "url": "https://www.privateequityinternational.com/pigment-appoints-one-as-business-head-and-another-as-customer-experience-head/"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/offices/hq"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/business-development-manager_paris_PIGME_aZdqmw6"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/customer-success-operations-manager/11029383"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.firstmark.com/companies/pigment/jobs/94621694-global-employee-onboarding-program-manager"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/b60aa837-7e21-46f2-8c0f-eb26f2834657"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/engagement-manager/11992985"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/senior-customer-success-operations-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/a78fa6da-7b14-4fd5-bf3b-f3cbfa569e58/apply"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/vincent-boucton-email_112574496"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/epm-project-manager-pigment-10138353"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.fr/job-listing/customer-success-operations-manager-pigment-JV_IC2881970_KO0%2C35_KE36%2C43.htm?jl=1010254080454"
+      },
+      {
+       "type": "url",
+       "url": "https://talentprofile.net/job/people-experience-program-manager-qmusdoFEZ"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/78940288.html"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/people-operations-partner-paris-based_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swiftcruit.ai/jobs/global-employee-onboarding-program-manager-535587"
+      },
+      {
+       "type": "url",
+       "url": "https://www.startupjobs.fr/offres/19947-people-operations-partner-paris-based"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f33788deee2e29b006b1bfcca571c87d196a4a740b3bbbbb3",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zVZ-aghdGaUylCTEHzK7knOHJIJ748_pKOvX8SKP_GelyfnhgjjlfOpc9OWX_LZczVPTKwWa_AKSvJXwMkz7F97dZnn8mPjDG544A_uc3Goa4aQjdUsflTEc-28JxT2tJmm6gDkIn3jEMu_1MGO87AAiNNI2AAxeM9BT3PohwNSzv_od_XCvL-EVW5upXa81weiCCBlSJ2Onxym6CIxpgPssi4mNZxDvPHee1GDvEkoJzc4Lx7RmfKavqaqUYB7AI8FZQAE7vAroWIetXkSd0y5gOl5x7_Yd5v_BX8w_g5XLzK4rg6vsItdqkI0bxfT_8iS1WyXukAF2DZOA7oeOhlCm7dNE5WwAL73OtVRCBKWJE-zLG6V4I7ugXMAwpOf5xOouJa5I3sflC8HhI2j-5CEGyTB1XlWgkQ4-eW5YPMaqH5HRQ4YiHPAtwV1l43B4TG0zMYVAKrZjqhZikyIk96hxhuAu9ivaUNvxvGnz5SW2XOC_NC53IeCTujDe30weobrouRqIqQ75TQpqH0Z1Wlu6X-Bmh5W4QyuxOQNJyrQYgY9Z0VhkzO9HqYtIOgwLh616Cw771GxO_iLiNVBJthas6FIoNMoxt91RN8ExRgKJrO60NLUcFzbYeEqmBSowgPSTaISrNYp6v26SAqgt_-cIenj_kb5J_xNiuQEOdU__fARZZd-P7h-D94dUAIYMzfNk7CrSbelN_meyYvDRxGf85vwRIyknLvL1Y9rnSdBengZVdt1iiG7-CetQPFbCedruBRj6Jg5r7ptrj3INgfqUTQ1PYLZW7qfy0SITAHqqtDt8hC8G6q_7xFMr0pX7z9cuCPMofdIi-QL72nKPcdCBqyiFn4yutD4BaS8YixO2mBUwX7RkFUPs6BU2-p2LMlXs9Y0Ee3BWCO3ZajVCXkERJwsfKfyL00OZYB4ewTi6SnJ4JIyQC8kXKkfVCEpEwOWBJFA0jiT-8Ddvm2q47XuvrMSYtmugO4QlhN258zhQ4uUEHy2FjnqKIU9yQNQ6RnDY4BlNGcgW0lYVtx0d8V3WUkbHsEODZyJKSxtAH7ODAotIF_PqJpm3Xj-lpB--8G3lHSIJ2bshuN83MHMKPzK5EDX6Ql3g0TQ4YxgScfthqF_jGNg2Lz9qN-Ky9aDOpxNz_fno0FVonGcvGY2kAPGUrSC7xDbJ5hxohZu7YTPro0q9gNsCRoYjXCjlXlXC58g1TgP5OM7kfj5KM0wApqwU62G8ZSeUZQmjUGsKAnoj5dcdJCpNsJSi5LIBjnNcmbk4g4R7csyIuzFFivoFjDdaxSj99ZsNVib052RKz3uz3w7jJfPLS9Cwv0HF35pplEkVxWu5ktXJJWJGWSs_rDMzpfvnel3g5WvS6SlQI3BH0JWUmtToVGIhhUXttopR6P0ils78i1T1v21zylc5elaSr30Pjh4sk0riuhsTmjbJ2hxnxpsFtEqnnP3DmARK3RHgqhHgMKT3twosQ2RlbiKz4GLe3-z7WfjUd-J35HFWc=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcca77ac87d190f5aa93abd12266",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:theorg.com/org/pigment \"Workplace\"",
+      "site:theorg.com/org/pigment \"Procurement\"",
+      "site:theorg.com/org/pigment \"Office Manager\"",
+      "\"Pigment\" \"workplace experience\" \"manager\" linkedin Paris"
+     ],
+     "query": "site:theorg.com/org/pigment \"Workplace\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/offices/hq"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/0f6b2679-01ed-41ff-91b9-1a69603889d9/apply?lever-origin=applied&lever-source=WTTJ"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/cyril-gaillot-drevon"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3394-66d895f7ede20bdd1b07de1a1fd4402b"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/chaimaa-e"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/caroline-utt"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/onboarding-people-programs-manager/8977133"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/pierre-yves-beny"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/elliot-harris"
+      },
+      {
+       "type": "url",
+       "url": "https://talentprofile.net/job/people-experience-program-manager-qmusdoFEZ"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/pascal-s"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/teams/solutions-architecture"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/engagement-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/saud-pirzadah"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/patrick-caruso"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/engagement-manager/11992985"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/isaac-c"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pigment/org-chart/sacha-e"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f33788deee2e29b006b1bfcccd86487d1b62f913736ad24d2",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zVPYZJaltDx0knM8KLphBlImAmj2CNzNT8SS3R-DugvADuKcTrJt7DoJEvkVdputAHyIdJ7UjNHjXrxaBI0xCdVycp_w0A4ZLewiFE3p61G07RAIiq-Ij3Fe05xVyLfoEL-ckMdVxQGn0fUOKpIN2NtyqJdPpwZK9FkbPm1uY1CbfW_fDi0efWavqIJUHYYBpsA9fcETjcPsfRPmpNPJ8mznoLRn7x8qm1ixzYX6B216wLf4aJ8BXtH7OlpqmW8rGFZHvDEhnfSSgDPcij0Ioebv3QjhF4uoKeKLQ6lxU7rAXANEId2hxm9h3jAaoOB9rbtbw-ubLSNic3Nzc8ZBiBYIlDvLTE2_IRzDacz0kX2oqvJm5weAWLkkpW-aPExm4Zu6DYXNStcTm-N8Vg1dLhNeLEq7e-mXtIRS35ZWpml_tH2U6t6FES0ybinl8Nw9Dq4UBoO-PgGKJ78C8Xtfm6BkV6Cpga_y4JUkfidmFPsNC78z-kK51dNeUQJ7bzRzY1LgedkqYg9afNRgdhA7z9HYPmMQdNDSZsxhxFJl-JW9Wfg42oMIP0pYFAv1p5QzXwKlug0PNR6ebuOGGriEwSrZ_EFfDbwiV38--fBhLEYBE4AzT9Rt8-dyGE5MDKjYnhe4uDQRXCMbOW4-MJYCM2iXYxCTUeJdsa600aV5RVg0gaflArIXbIN1SdQ5l2Wyq3RxMrrukOeZmGZ4qcVIsPcZgE36WPKQXyL9chPofdqykjUKzG3OZaOiPUXfmITCD8dv6vH3rz1IDbFM23Ff62VG_U4PIKd9987__Oeon0yBH1K6okmmOUnalmxfozpqs5Uqvatw5-wqfPyW6f8CB3NEUntwUOeGjXBre0mMej5r8OynGBCmAfbGYks6Yn3MGZtQx_516Ro4Hw0doJMulrr0EbEdy6wA__9MnihEoj4ALPbCRA0iZn3KyoqTK4U-AQ_PUhdXcIFd3Kx3mSEtE4fSmTZxcwO7GdLT16aF5qffzd9BSuvt0JA7vm9iAJoMoE331tl1goEpoEXG7nLyCi3ehkoFUmO06M35CL6riavHMMhBJde_pisVd_yspaEMQv6GI0fofyQKFrJ-Q0Dg6QLUfXQCxqOJwjRJZzI1RzeXR4nHix2-EBCj9xePSCSsErTfD1BsTc_EalZSeqvyhg1c-4mFgsl989FCTAOYC8YdIbbXmroPw-iWhCrguZJtHB-Yp6WOEyelAP3FcqS7R2Hm8heW8VIcKVreMTR4fbl7YyVCEshXztysngp_DsFZhVmTR4IQHabBkf9RE4PVkIVtjisCadvG0YykP1kh51YfEDepNm1u9uEs897Zq359ZUmHo2KMNDK7pyuFHtQxjgQAyrLOhDXJxoKhTAGZcF9g_ET_K2jyiJ7579O-UzTghTBORZFGzsCDvwNpxYWXTRqzSLvugGD33YqhZRFY59EbPajb5A9GniX44iZpHSbbQnPX7krpw3vlBLfsK1amMrycvBjGyT94Y_L9SgNb-vAkQ=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfccd02e487d1a603375fccc0329c",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Pigment\" \"procurement\" \"manager\" \"Paris\" -jobs -hiring",
+      "\"Pigment\" \"workplace\" \"events\" \"manager\" -jobs",
+      "\"Pigment\" \"office manager\" \"Paris\" -jobs -recrute",
+      "\"Pigment\" \"head of finance\" \"procurement\" Paris"
+     ],
+     "query": "\"Pigment\" \"procurement\" \"manager\" \"Paris\" -jobs -hiring",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/822d5091-348a-406d-afe8-ff89dcd963eb"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/7ae5d842-cc10-456a-a6b8-441ccc33777b?gh_src=FirstMark+job+board"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/senior-customer-success-operations-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pigment%2A-l-paris-%2875%29-emplois.html?vjk=e863a2531730608a"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3394-66d895f7ede20bdd1b07de1a1fd4402b"
+      },
+      {
+       "type": "url",
+       "url": "https://broxer.com/jobs/senior-customer-success-operations-manager-qytweb"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/procurement-manager"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/cmp/Pigment/jobs/l-Paris-%2875%29"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/3490358b-f973-467c-a929-ea1189e56ef9"
+      },
+      {
+       "type": "url",
+       "url": "https://www.eurotoptech.com/jobs/preview/senior-customer-success-operations-manager-pigment-paris-2505625"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3811-a39e5d81f1a86bef23bc5093314de18d"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leadnear.com/jobs/domain-principal-supply-chain-paris-1213559"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/engineering-program-manager/11136515"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/customer-success-operations-manager/11029383"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pigment/d1eee715-2225-4fb8-bda2-6243d6eec16f"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f33788deee2e29b006b1bfccfd1d487d18740efcf545a3ef2",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zVdtbayPy-PoRGW2RXA87X4czNaOwDV5WUa0NrnbziR6vkI7z-UUBTegkgzzYHTGDY7uwkhr-WwDxTuNpURq4dq1EFYSLukX_nZGc-jxmTW5R2Mv9BDPuLKscZI7Drev4Vp2FXj6vBkGCCjboYUam3jxZo560upqUt8AEwPHmr58poKYtG_Mog2WxRVC8lfqD0EhJNteH40lfizfACc2LKSUCh4sw4Lr4OnJuznZyvZTpKfxA_zDjipMmQOvJoaRDlaiHl8d_uj2j5chb8LGRrtXbiAfDPXOm3xqijYGTAY3bRcjIzRb4TWNqt95jzu_Vk14_r9O3mrtF02TrR1JipQeAXNf1xN6ul0jeruVRDy4Cb43ZKL9y2T-qnoXaOsuaHklMZTnsH7BZrRZu6dIcOKvpOs-ocpmH-sIx9BE8CwNVKKIZa3_Egvhx1YUYRO73GUuRLZqbkIiS1Y4HNyhrb138uQLurJ7lYsNueEyI_yqc5aazTEncN9aGiIobtSKWE9Sp5HYZMU4KaUjhQIQxiJ4-40RvB7rPYr7AKZu_DICX2Y9Rn363A-1ay_OAfHIM1mn7PTKEmfbDP8jI37eFmVSXemlKfEmmMBYGGbHZnepYxoAuGxbNqFCgErua4LBlO0bkMAWfDf98YkI8kyfrjhJ6qxL3_d6_8NRD98C4iFH2utghq4a55zKBEcEnqShvULXCiMzN_H5L84i0BzLclOVUxayI8KIVQiAVGXM0Wej3yTCTH-8b7bB2T_UC_WynaeOwUvkyfsCMGPVBVC62ZSQfGmfwr9dTgO-A2T-6lHI5o1e_Ae7EdGdQipUCRG27R3mXFd1hQESjoqegXuexJIt2ZqwjtBSXZEHhKvClpTy58ZYNo8aZZ2WTSWHNk5hQlUPm1qHI1-geDlboXF09qeXVvJduu9wa3vEIoVDnIO5ZStRUmhdkEX8nuNJtmfIcqVUHsMfUl3WWv5dedMDVAhJi3FtdHEPunK7x_fbCED6BGMitSgEgkQkjT8wtYrS9KijFUhVgYj2baCGqnF_wv_W8XhZELqPHFAwqhugv0inU0QNVYeljVlBXlfOIeU6S-RBK6ouHxseEbmazRmvp5RoqwlGs3-X3Eo3Q4edW-eCTvBEOO0TfRrcEMF5yqOEXZg4CnkXf77ZN1-xyngASjZUqXHR151sh6vARSm8IX5DAgh--R8gp3Z4nQDqfqB3UT2Tjz-r9t2pQNDMu4oAG-EZaDJ7WUbKzlRfZhmAwJwLurkbgKWGEG6nzNWDNIbHtnD1tnPi6KCYGQ5lBVmVlXuxMEmxkJOqeoX2oAFOZzuKFWsEMPR8KvKvJLxHV1nbcFhwe5FW3gcOCX-uroSDmZ6Netv8M2SHccpMDKKqMHW5qaEJeKZrukRafWZgolQ0kp29f7wusA8ybKIoxV6EjLEypAkmGx9cwsNN0EQ0JbBrByhiGqcvh9P6PeT9II1IK0hrSiwlKFgcr1wwtm0sZkbe4CYmXjR3iIf6iYAP0njA6hzI7wulJP751vvFqaiczJGFldJBrOJVT4zzC7BoFjJZtK7Uwmm2srRMAeL1QIFLwAI0A-j9sW8-neDC9cvsJ29ocBApR89Fo1m_pFLv-ETSqCOXsRIkTBqk2-mOUerjunOJdbwTwsIjekplod3wO0PooqTvpFaEsCjNbC3c2dhuu3netDzf0YRR91yT5cZbwSVRVwa1VtRa34jJK5ZSApQpKAmSa12v_EdEFvI_gUU5JDBkqoeHQ1D26QSQrOSai7z68N1mreFCfSW5JWM8vsvT9_e1EV9u55Ricz8q33a5FrwxpZM2eqR-XGSZ2_JXVKwKVcuSMBfiEn6aAnCZ1m",
+    "summary": []
+   },
+   {
+    "id": "ws_0f33788deee2e29b006b1bfcd03aec87d1adc71d995340e4f4",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:pigment.com \"Romain Niccoli\" \"CEO\" 2026",
+      "site:pigment.com \"Eléonore Crespo\" \"CEO\" 2026",
+      "\"Pigment\" \"workplace manager\" \"Paris\" \"LinkedIn\""
+     ],
+     "query": "site:pigment.com \"Romain Niccoli\" \"CEO\" 2026",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/blog/pigment-announces-250m-series-e-funding"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies/pigment/jobs/senior-customer-success-operations-manager_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/webinaires/catalyst-paris-april-2026-en-ligne"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/blog/pigment-annonce-levee-de-fonds-250-millions-serie-e"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-operations-partner-paris-based/12756727"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/blog/la-nouvelle-ere-de-la-planification-comment-pigment-transforme-la-prise-de-decision-avec-lia-agentique"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/tp-and-pigment-partner-to-power-enterprise-wide-finance-transformation"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/jobs/pigment/people-operations-partner-paris-based"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/roadshow/pigment-catalyst-paris-livestream"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/fr/blog/5-lessons-from-5-conversations-about-ai-fr"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/onboarding-people-programs-manager/8977133"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/modeler-agent-launch"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/senior-sales-operations-manager-emea_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/newsroom/pigment-becomes-first-epm-platform-available-on-premi3ns-s3ns"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pigment.com/blog/series-d-announcement"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies/pigment/jobs/people-operations-partner-paris-based_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/global-workplace-experience-events-manager/3652508"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f33788deee2e29b006b1bfcd2f01087d1960d7c8e863e479e",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zVnQoBsIHtPFRfymlUoQcHez9K0Wkq1Ms_n_mXms3KQonE1teLdejMJJaUMqgLBBGoeoCNLiaLfgZOhnTuPsp38uYquTNUxt5BDQYes_EqRf0QlPaH69-b05GzZ9kRfp_K6_209RrKSph8lrJl0OD9TbLUBScO3cpqaTD_nsYQmPq682mRtlgIYLwLlLRE82NcHGeVC2nW8-reLZcYMa-ovUj98YW-GNJIjArGmxR7aJjld016-pQRRZq0VSNsuQ7UOmRzL9iXjjU8-utIbycbhcYXxipmaSkiExZM6JyDj8wT6nhYLaFyfgLm3n-hicGGZEAZqY8NnIT3bRWLiZM6b-Q1WS_D_aUNfgqxANdr8PN6H1Z00OXoSSQi69kLNVF67RlgRxy7d7FBunYOcIOBxackN6lgas9LTrjmwTBS8MTKxEN8BFrhBQdm9CIfbEUFyMeRw66pxFg-cq5SGlbsrLStBvCv4V4kTf7Q2OdOZcXBu8GMPPjT9IKMNo8hBZ06tsXgSe3HnYZfdoBo0SsBA9YnTpeCSmA-gjR0DxOqBoClzs8i5bw79Zdfl4sghn3CKda3QXNkaHeFUtkwhxSMLFt2jJ6czucrsqk0FG-a1ECxK8UFqJrcizn_x2n8oOG7SygO9DVN7i_-UJ5DcmccYysp7HTcNsLdonjL5gpq7QR3SrH7JYXIW6bvZhtof_IOhOzZ0X2zspLyB40zipweipmIPcfouGs26CgdeXNd6hGHAbGJTVbN1GHZhJq8v1fJ9R4dMwaekutQYL9vrEy0M5zaWKBW93jz1MwQa-9vdTOVV5rTPSR3NN420DyBUIaidV-g6yzbfFoTEipa1lBQZN7PYPKMzfAqJ29CGvQLUs4MM5b46NkUxdgdhiuWu8F5TpKyAaF5cKTFfKhOSYRexe660jRxg2ICpsJkOQq18htvm5QuPIv0EJQGwkjG9AshxCrZUkPpLAbuqbPswQyukGrjghdLB1Utu93wH9uOM9x17VO5z8qrXutY5ieggJb97kLEIjawAjRTdwdOro-PjJfP8IDi9LFUtKa2ymJIkVS6USst1gqUWIGS9jv9_QfXreWu-vk_QYCde3FXYGroRxvmEHAza7MaxbZgerGSGszmoAnpvqPq4l0jbMtDySTvJuVPfavY_Rxznb_0O92ZhbgpybSncvt4jkGIxLVa3bxG1AllfmOVEE2lexf_et9seUkwzosaZ442dy7iONfZFmSBDy7Tl8kByBR-UUA52QXOG6HI7ZYYsfLKQCW-7oLQ5Ar2EZsOB2hSWvbm8b6fDK1MKqECqYQC3mi4FG-qqmTFCqpmZJPSbD5praU0klqnevTqG4AAR2i5m_q4Ht2X8lEtYoWVmD96STbROU_ckDrDn5SxJysSoZrNiv4v0dqJypqUMlLaf8oWKux7-w642I7tTR6dbLuPmhZm7tCgaKiUayX5UvIb--EazaKL21UMFneUxmG7MBYo3UGc02c2ygve2jjyFQFBeVsq9nTQuq25NE0JkcFIuwjIKoV8oH0Gjb5NiaSZqMVO52mUlydqEF2NSgmASes3uFEmy07lOPmwyXX9AmeLUxRWmf6fG8B9q1FjRUkMtgTooagxiXwRr4Qs8qMwxv2owmH0DTIJt_Vil4r6BQm5t32rLlKZ9BJxmpkKfbRcibxd83iK15llx6furJDWLZCPW3z5I7C8S1foqs9yCyXLZQC-sSi-qXdL",
+    "summary": []
+   },
+   {
+    "id": "msg_0f33788deee2e29b006b1bfcd3622c87d18eb26c9e185241be",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 881,
+        "start_index": 790,
+        "title": "Global Workplace Experience & Events Manager - Pigment | Built In",
+        "url": "https://builtin.com/job/global-workplace-experience-events-manager/3652508"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Romain Niccoli\",\n      \"title\": \"Co-CEO and Co-Founder\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://www.pigment.com/fr/blog/pigment-annonce-levee-de-fonds-250-millions-serie-e\"\n    }\n  ],\n  \"generic_email\": \"contact@gopigment.com\",\n  \"generic_phone\": null,\n  \"generic_source_url\": \"https://www.pigment.com/legal-notices\",\n  \"notes\": \"Pigment has advertised workplace and procurement roles in Paris, but I could not verify a named current holder of either role. Romain Niccoli is listed only as the fallback contact, not as a verified furniture or equipment purchasing contact. Pigment identifies him as Co-CEO and Co-Founder, and publishes the general contact email in its legal notices. ([builtin.com](https://builtin.com/job/global-workplace-experience-events-manager/3652508))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 26
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 33950,
+   "input_tokens_details": {
+    "cache_write_tokens": 170,
+    "cached_tokens": 4339
+   },
+   "output_tokens": 940,
+   "output_tokens_details": {
+    "reasoning_tokens": 692
+   },
+   "total_tokens": 34890
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

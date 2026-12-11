@@ -49,3 +49,11 @@ and a configurable AI provider. Their services, websites, data, and branding are
 not licensed by this repository. The repository does not imply endorsement by
 these services. Local customer data, account credentials, browser profiles, and
 historical business exports are excluded from the source distribution.
+
+The bundled `app/demo_snapshot/` contains an independently collected public
+research example. Company records are attributed to the French company-search
+API; research summaries, public business roles and model records retain their
+source links and collection date. See `docs/public-demo-sources.md` for scope,
+provenance and reproduction. This bundle does not imply customer relationships
+or company endorsement, and the project's MIT license does not relicense
+third-party website material or branding.

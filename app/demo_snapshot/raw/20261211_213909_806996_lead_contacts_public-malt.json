@@ -1,0 +1,1000 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Malt (Company, Paris, France, website https://www.malt.com/).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0fa2cac6ed2837c8006b1bfce3799887d184193a07d45f8d9d",
+  "object": "response",
+  "created_at": 1796996323,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996348,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 825,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 130613,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfce3fd8087d1a969d73c6315098f",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9FF5lvd66ziHzZzMakD4aHSLVnF2mM91xiepP2OzNira_oeBY9ur12JFA-A4fHEBvLi0d2HYnV_ArvtqJVluekWQ5HH1EGeXTrjDW_KlJ9bD8jwK_hip21I9T9Envfl3cMWogSJVpuV8ynxy0Y_ITYad8HAEsrgwGedcRiG8UhAFWafMSMnj4N_zz2nKXMtU3fuALykoplLF1xQ1IjxO4n-zUYgCdeVoUZj2DAG1wXmqT0d0JUbwCRAvOW8fal-SFlYcMC78ps_l5p-ANfq2N-sT7qIeHNxz3KekHPpZNKOU1Mjc8B2Z0LP_VxsLEi851U__rhwIFU1YgC1P-tgBPFhakQHzni4jcDRTQlXkih_Yzk0_rPeExijwwQfZA2Bh4JWGVk_A1c8YALSTzmjQLMMHwQRGvpLy49ovjxMApBO63svqqrsZsW_xuBhlDqMLWTP7Jnb9ctxThG_yHSPRHTIXD1bnUMh9EvUhO63odtm0l3h7wgfkkNgRXDALaXTPuDzwXkpcKdzYWDYJ47pvDR25wsqf63RV4AaZEgUDjQXeGy-LN0a9AiAlwlQutpRuvWrYTJCPGfnxSE_iiUBWjajt2xkTTwMmJ4P_pC8ygWfpjIIb2snGhFYqcgtK9fnsV823L9i7aiUMVyI0IOHwkPmvJFZLWJq5naHRgzabyreWvZ19Hc5Ge_RvcEnDmkt-BzuXI_cdMxMIQye8yShEU6XLxvH-JukYX-QmqzBDIq1-afBtjApNCY3iTXUcZ9wPSRnUa6OcKxV3a6azjBO5Y_grndi9ap4F_LzVFQe_1jc_IzU4-nlBbT6ey3vY05FsA54XNopQ_auM9mqyn8uS2FDVgD9AGUGi_rk7lcRXOmVrNSJC6zNX57QjI_eUQ4dd_Nn3WFuPdgKSXFGQf4RoPZX7yTCDA_v3w5QLt45tUlneE_WbCAVaaPG9NK3tvQz57waVYDBz67wNDV1kEFDJA0h49G1GTjIyLUrJfrsoYTGcUygEMsA1rn-cywDKF2BgCb-ltiXIOPeiPmPuD5flrTFb8-9urUS7EfSo2SC7IcihBzkUmJr4DzZwyGMoa4EvKJ4_-YmscNKVkLHQa_x13IwTTZ7jnjoIzDaXREdcdKgXFo7Nu5Tt6ihb1LSFuAWFdo0LBPRzLCEcqt6pZ00IVgY7eS9oZI6GaiwHSj0JVuqGVZDxCd0tSkk0eN9utME9sj2BWS7QZm1cwfjNBD2ENn7X1tRvZuy11EvwM5OJYGntP3koSsYmKjs36hHC6WuqThvmj5EMHFJrd-1-ImlOm9_3NYuFX2oMaCL-cS9U3GF6KLk6konV_JinxZvtTlgzH89En6BlYPF5Tl0PzvRcuRosJxfnpnnR_6llPXVIIfHZKmwjB38AwaD4T9h6PZPdOIKw7iNF5Qs8IgmrwKj_j6g==",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfce4154887d19389d1c9844c8410",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ \"Malt\" \"Workplace Manager\" Paris",
+      "Malt Paris office facilities manager procurement operations workplace",
+      "site:malt.com contact email phone Paris Malt"
+     ],
+     "query": "site:linkedin.com/in/ \"Malt\" \"Workplace Manager\" Paris",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/procurement-expert/9079386"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/fr/articles/33946197803794-Comment-contacter-le-support-Malt-en-tant-que-client"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/73871236.html"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/en-150/articles/33946214093714-How-do-I-contact-Malt-support-as-a-freelancer"
+      },
+      {
+       "type": "url",
+       "url": "https://www.decision-achats.fr/Thematique/strategie-achats-1236/veille-2259/Breves/-Workplace-Malt-inaugure-son-nouveau-siege-parisien-400154.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-de/impressum"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.com/Location/Malt-Par%C3%ADs-Francia-Location-EI_IE1998345.0%2C4_IL.5%2C18_IC2881970.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/es/articles/33946214093714--C%C3%B3mo-contacto-con-el-soporte-de-Malt-como-freelance"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/malt/85104d8b-7cd8-48d4-bdfa-eebaf2e3b99f"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/c/about-us1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/cecilefabre"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/about/privacy/policy/2024-09-26"
+      },
+      {
+       "type": "url",
+       "url": "https://thebench.jobs/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/de/articles/33946214093714-Wie-kontaktiere-ich-den-Malt-Support-als-Freelancer"
+      },
+      {
+       "type": "url",
+       "url": "https://officesnapshots.com/2024/08/22/malt-offices-paris/"
+      },
+      {
+       "type": "url",
+       "url": "https://sign.malt.com/fr-customer-care"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/clarametayer"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfce6078c87d1b1afc7ff97111ebb",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9z-kf82mDYSEtbuN3YEZzVX1ZP0m5-janENAjP49rTEqduKmrHzQ1J9N8lpP9syhs3Kta9Y_B1P77UW9QC3wGmXtUdJi1Fb-8Sx4lwGvER2bvyn_Cn3H6nqXnVKe88r9h6e_p7NgyBUD9wbdij3OFSlYDCMPxxvQZqqVCxGtVZyB2MkuwgBqB73wGho_9TwEh629qO6DVpaD80XghC2Yi5PfqPXBZiuQRpjVAHaUgOcviS5lhJZe2dN3G2dcm5qQBY5Us7pQ_NNUjgs8Z0lH9x-bl9iVbGmWtrvhEdo95XVnc-cfTdavJ_zCJlwNNMp_MPQ-ANDS1R97l9Clqhl20kPOVX_pcS8SmUjN_sPXblcrXxYcb9wTUIkI2TdGYuM2m6ipIaMKhfqMdsVNF9YfnlMAUkM4rJuJHIaHJTuLxvCbjoZ7wS3xga1DjEtrVYL--ww60Ah4lyz_QlP9TisM94MbHv8gxFZeyUZhZlswzodjlxzlLuetQPzavdk6WPtz6n0TlNSqNcoH-_DbN66mFgM4biRsvvHPEN24sC2LHGmztXJQIObgWkQhuKMkyZ-asuMGLMBPIpateLlXcYGcguRT8bK6l2AR8k84oTbqeU2A43EIVRgppYKq2CChquycJVj3Rlv37k-U-nnjMgn7MjcZTYNSgIsuFQQpeVUYlW9VNVv2PIBX1JUgffv41xutxZ2tMT-7nqW-VS-KzFMh2J0Eyc43yQQARbNw1Pol0kO0OCCDpbEo2-rShvX7DhHYYuycc2WdvX1kojm7gdtgoNBhk30fN-r_WZolsrbKmSCwVwk9kXMlbZzGbPNaU1IOF8Gu1ayiw-YESMglV0CnMl8SjB_CAbYimimretBQ52kfE6710IPlTbuyV8rmhsMJCOcLekGFvV0OdLFjykIBNeE8Qm5Uuo-TylCllyVczWqP6MZKTGDJw7soMapp3Tzd-b7hUiZ3Xr0-xKVCPzDWiyaACaDn8tPnZiZIW4cy5P0mCxMJitJvBt2altA6XH-Dr2mHMEcZIA_b5_zw9iWERYGbApn3xTvR-NHh0LMi7vH2mXTsUy-O5N_Z2vfPD36xUHB3ei6aMX-bg12Q56CZGz99By2II6AAPWsuIUTGE-RCm_onSRlHT8vFAkE1wV_W1c4Q4LlOpbNcTgmKkPXrVwz4E5u3po69SxW9EXAvyi_j6dTDS9dDibce6KlFu54d0a8GiAkudpe5jJFWXjh96cEhc4HripszBiRbxXg7CWJKFLaG0523X1vemJ54hlvsR5KweYAJnfQlOtkI5rcCMaG6u4jtfNe06V3aAzcDS1ACS6A9IDVc8TzaDHf32s0gXlqt7QleJKwxXWIQASUm-VCWtgvfPQ-FwgpJcNX12oHp6Lj-s9oMZ9-71ya83sLpV0iHrSLrjc63Lf796cMQ7tTheWtX2-V5ajbFP2Vt5MnVNacRT9TNkfDipaRzesP6H",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfce6183887d1937a50ef8e31bb00",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Malt\" \"workplace manager\" \"Paris\" linkedin malt.com",
+      "\"Malt\" \"office manager\" \"Malt\" linkedin Paris employee",
+      "\"Malt\" \"head of workplace\" Paris",
+      "\"Malt\" \"facilities manager\" Paris linkedin"
+     ],
+     "query": "\"Malt\" \"workplace manager\" \"Paris\" linkedin malt.com",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/sabinejuin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/dominiqueassamois"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ziprecruiter.fr/jobs/642269240-head-of-account-management-a-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/alialame"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.fr/profile/marionpalm"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/paulineblanc2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/82520642.html"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/vincentgabriele"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/magb"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/marioncohen"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.jooble.org/jdp/7810523584948322691"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/alialame"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies/malt/jobs/manager-customer-success-public-sector_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/deborahdaube"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/malt-chief-of-staff-to-the-cto-cpo-8bb584fa/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/tarekseridi"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/francoismarot2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/cecilefabre"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/80295783.html"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/clarametayer"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-admin-operations/12316042"
+      },
+      {
+       "type": "url",
+       "url": "https://letmestart.fr/offre/malt-chief-of-staff-chro-internship-or-apprenticeship-january-2027"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/martin-prince"
+      },
+      {
+       "type": "url",
+       "url": "https://thebench.jobs/companies/malt"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfce8b37887d19fb482013623476b",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9NWUmsvik59wiD-JehhVIMywWQNbbi8A2sfFSrh6uNx_oVXjCOPfux674baCefd-WU5UTrHwpAcDJQhwPfkTnWdIZra89ZbLA_7mgXMfLSpmtK_NCQ2DZwx8TtvsovRukDkHaSQVIeya12PxIII2bxZ69zhAIEDCz2bOBUQXw7ilYsrJg6C5qm3KLaiZSeYiBFLi0i2YDRh3CQf0QtQ_GWSFkqe-aGbY2p8FgwZEYuiWFoqLLQ4FU6kjsblfwm3rru9OCVZCr8vHzxjxBknkEA9Kozriw_kWaE1C3ey8Pjni6xwWNAUxlM15QTQ_tMCoFYASY-H74E1H3PdRfU18KY503dIqrv5T5yvdSLJARHsNoZah4BudhYKDleRItSxlm1ggfHgUu7or--rWfKFIH8o473C4AJLSAnA7yFfp0YczvD6I7PudxfuSypR14IKzyClm5WB4Fkmqk5RPRacjqKrBnCBkmwYbBX--BcVoNnuZF-hEzJB3pA5Vz_QWIvzo0vwPxKVqpy1qjFUdnpF_qRpNzUPSjXB6EIeXmUU2aFvtmL0vJKRL_bp5kCWbOF5VN1053D6YjNO26EzpkJ9tGI7dcqQegJCpiE_EkxND49KsER-kVIjKCL-oW9Qwde5Z-gj6pKOrGA5pgVVLhzDM3C7adYp9IyVsvQ2nBgykODHHBmJkOBJiwvNanPdlslwmxZ-Mr644UvPfQrRIdkyqLkiZL9xIT3SFR2q_Xsa0-ojLDX_yym1BDj36dk-WTAvJ6tyRc3Fj0xa3IEkhm0F1551-v8C72AFpAodHI2aYtuTJ58sp_bVoU_-iSnmeuZeEcErSkAAdw7MfuWok6HaoOYiEGqVyHejrZtLIdXJtvwExgdVb5SAyc-Sqhr4BVgYbJwhO-Oom78hzE_HwxjPpTjR_oFNHFHpXcTUVkZVgpurA54A4S29ygOITZlPV0wDzg6PkZYWYN-ddV-JPd2jHwXdhkzYkDqCRGqTcwE4PWexnNJVAnQPlY7ADMKWo5MvWETfIKX0ENSYCes0NR-1ymNyyoEYWbOHUJ8sWlh0P6TUk618U7BT5xi9jhh519MVgegCVNyrQpSmyKoeUdQBBmn8y7Tg5KMMP5eCjTzPyuF116h3GLTM_IY8hVf3a8Hb8XlvZEW4_8mkxsgzFhFM-bFEaN8JM53FV85VNddGSf-GDnOsa73jK1H0kR79_47BKdNmRuokMcvBW8UDQi94ie12ArHXm1rpSxqdEA38Id-4J7rRW4KDiR7B2KUYykGpSgtROamm4riaXKetoerM_i7rHXKk1JimUGzN5IY2s2FmdfF77d4XbCgn-8KZlEitexyxHhUaaME78kK2xCW-21evRt6s-aFpDKNho2IDkk4NptTxanoHgZCubXqAR0rBzwltjL0kKMqMmksdwjUAq5u4JR03WuzneMdJsbBONoQvuIAHoWuRAXZtkn5ME3bUn0",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfce8caf087d1bf5e2f852a06fb0a",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Malt\" \"workplace\" \"manager\" site:linkedin.com/in",
+      "\"Malt\" \"office manager\" site:linkedin.com/in/ -freelance",
+      "\"Malt\" \"head of procurement\" site:linkedin.com/in/",
+      "\"Malt\" \"head of operations\" site:linkedin.com/in/ Paris"
+     ],
+     "query": "\"Malt\" \"workplace\" \"manager\" site:linkedin.com/in"
+    }
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfcea866c87d1b0bf5e4e4fab9940",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Malt company workplace manager employee name",
+      "Malt company office manager employee Paris name",
+      "Malt company chief operating officer name 2026",
+      "Malt company procurement director employee name"
+     ],
+     "query": "Malt company workplace manager employee name",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://en.malt.fr/profile/marionpalm"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/marioncohen"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/de-de/profile/dirkvolmer"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/mlb"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/paulineblanc2"
+      },
+      {
+       "type": "url",
+       "url": "https://xhuman.com/people/perrine-ferrault"
+      },
+      {
+       "type": "url",
+       "url": "https://crispmalt.com/team-members/rebecca-gee/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zoominfo.com/pic/malt/507356608"
+      },
+      {
+       "type": "url",
+       "url": "https://seedtable.com/people/perrine-ferrault"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/owen-southwood-248g3"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/richardyarsley1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/patriciakalla"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/quentindebavelaere1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/de-de/profile/michaelnatscher"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies-v1/malt/team"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/celienecha"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/newsroom-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/david-porte-g8g24"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/organigramme/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/narjissesiba"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/malt-profile_b596be04f6bf5133"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/elisabeth-beccaro-email_76939418"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfcedc94487d1978d4cca1e52025d",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9wqJL1pxba9mJof0OPB0sQKv76QgUJd_4CSg1T9nHd0oJkCTdsRMImjF2ivwLLmq5o-GqVUzls7D_ycmNMV5syu3wzqMHlUygHDS9dxdzKDHj7p1Xx3U2KqUxjcFkfaGR7Py3SuFPQoEomZp_xsn0OSm7Tt9iNWZ_OAgiy-mYz5A89N--ePO3AvR1NNlem74KUnFauCt5XoHE_2a3Yi1SGp3KxmU1HF6Pbt5ochdH6sSTni2bNPqooeHIXh3c-pJhtAoW931-x3h_KogPCghNZvonXw0wSj2BfBJwom4Jciju0S_TxYzWRv2hfsl57BljWdLVKxFbRduZhhOEgyPjeqh0N0Xem_sv4UCqaEkKcGGlqVKQYZGvdBsSKfSAzRDzf8XwDO1K26rWtacn5Ntw6XbHgRBpj-2Hhie01jBZo4jR52WGJEyYd2LKnD5R8kECj8FFTboX6yYXRDOZV-L2eOIl5SzjkkTFcWFjb8_RYVr-1wrhKP6_b_8TPIO3qQaXAKgOhuMfIN5hKgXMBhbWFa9LgxdkE6fZQMmK0Ka24ZBokbPjHtgWludwzCIH7GFcx8Wr6SrYiQyeMoWjXGi9L7PnsJ0oKAPtQoxT26YKIrRYt3AuTi1diUit5_lCNU9ueXcRCzNG5zHRyW9WEaoM0PtxP7Ud7tPrhjcpDKsGdeX83pOpgP78PHilE7dPs3l925SGm9IXRSNJFfnio9W_1IJSceyvI6nNLht7zfDH_FRVY9Wf0qN03TpbbQINhRBIkkLtm7MhreI8jhyQiwiMkrIMSF8WYXQDYWmkhd27Vy99YNOSuUoGtPuZuzf7eRwIjnX1GCGnGr1jCKGDY50YuZytAfh73yxiSplHwNT0ySDTqQD-MChRndgv-Ae2RLylrGNScOBn5AMROQNwj6lz2ubzJTIRp2Ns4igIfjUnUg4DQj8T0pGV_zpfR28Ch1mZaL6Hu6az7wAKslYV1T2Yd3dHEjKHyDw8gpWtZGyL4ZcPl3a0Pjc6hKFlITthi-z_b6xFCU1qbqDWUQ2JhOothgS441CkyUQ26yBWbMfDPC1jfZG-Px6MIjams8Fq-JZJ7BW8jNFg4M3lgNfi35k3UnFexKstyJUCYbmJ2LIGYAgahPdkpCYtZxu4gui11qInWNM9qmRVhy0RjJN6pT_hu_sLxSTytyr9-bM6Gv9CDA0cMVB082npKGmGlTP5C8Pftvg_Y1TpgTWK8JjadtoOjrwYp9x3gUrSIYNuFOapuWTP8TDVny8tsbj_a8LPdIT7bpCl0DnmJxojEAugJcl4IjM09fLxjCDaVX3UgX5sLpa_hzUNDMQQs6t8W63FyXfVQLM7htkRSEvSGI5MLUoqwlxXiCi6GKwhLcopeA9llQUfv1ac_lTMO_qpEbtG7jdmSwwJsJsbAnl5nZmlI24tHuax_FWySpNfUcAV-cP0O5A49Zssx_vVG3cWQw3gWYHE",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfcedda1c87d18b908f1676669716",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.theofficialboard.fr/organigramme/malt"
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfceeb6c087d1a1565d68754141aa",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9MQfZ_7--9O6a9RaRS_leo78BxgvisqdQqOMPCCu4VvPXyFa6jIHx-dwgHOw4PYC-q84B5NFDrjLdFw9K6MZdkhDa92C8Fp0PqsXQ3Z0NDjtaksxxrXZ4Bcz-UHA6CVgnAiiemj_STpelKit_MsLlohT7hWCyigwIfDg18jtWK-weZH9xaCBCJ-iktU7nNI1AFHann1P_QpTIbWs5LriRDQmNYvKpCbCIm_EniA_-5LlED074N28c4jL-oyOT1w-Q1v1NwfB3viRo9stm0-f61gx9yetzoSS6sfIW2Ef2kTO3bgNQ9yW-Q1S7enfZXTWHnO3Ehg_BtZ0SJHD55GcTJUisZ1mWYtVL2iTVz5GES7K2oo3no52V_6JfxNYbmMWIN0oWON_To884TQ4g4AOZftFVF8awGXmGiNI0ViB7Qnz-9teXUj2apgsszl66md5vy6NbmHHf8VTvodZRBvdRKnSgZuBjN1NRfZKSUDUADcOV2KpsEIKh7FTWxQOAauGlHHM0U5RTxJ1Qfe86v5Kz2QKYNafyzc4eC152JRh_q0bagNWvcMyJ8bI9zjRIuGuPxvuF6GxT-B5hzhzDzzdpLu-FbBqi6xCpOBOIZaq3qqqluXBp___tJ-_AvIeJgUwLhJl4vHt9sB85fiofSbuQW9Iv5SZpnc1UniBQ_1Xz9lI8Wx_MRU7daPrX2JJCg-oHdeTeuD8pvIpSYTXxW_l54gysWbcMa-KgW8fIXxaViiMFVWH-Pvm5PHGHHvzEXLLEc8-38HZPNvsFO01Y9hWs8mVE_F-sMzzjPCBWGGVaEdopxcuvY3OJX8SV5_s2u8tx7AHALKqp-SKiyLWdVCDkUqb90uLLrj27EFrsVkU98SUzW1E41BJdRrnZ7tVGo7ZPCT7sBoPFbypmj-iak2jSB9WDqo1qielT_Vb8cxLkONsHNcIk974Z9648EBHJ1VSkKJ5UudgxCpIOZpKURK5As6liftV9qJ_UrbPFRERykZ2-ua1IOyuCnEPwLtuH8dX6oE3LfS-cFhdi1ZpF9up8_2kJHdy8_o8abtYbBzpkzCSAOqHMPYXQgP2aAB0tDF72e4lg-WRBled1L1-hayv8c32Ykr_qhNr0YYy-NcrpAbrlKY6slqqe2tBElRi3tt24LPFgLS_22A_Eo5gmdYqKVpcjEJfMf3Z_F77q5DsELMaFIQzkqA_x5lXWX_5Sgb-_MF4mbebIIzK9Hk3vkpeseCnNBQ0Qgyxh9EYamZiDXQCuY7RPjaekjR9wTWsDmJ-dY7J2GePX79iUj1XGPJ3lAGszHr0u_W2OsjfyPVvhaoDTm9g2daigwKKStIhUVmT5sHjgkkuV5z7mYo7LvDqCZ1hbGiVLAq_c7jkzNkq555LS_nP0c5RoIfV4s-m_t81IJzE5TSpCu-CuNRfv5SIOpRwoR87D7uWO2OgbxhVMtxaUgIi0HetscVqFdl166n8fuNv0Cd6LWVOZKeBo90i_08YeOIlb5K3v_LNDA7dwuWqTacy6j5pmm5U-kTU9wMDLngV1jFsCRqWkCnAv9JlfdrG96WGRxReVLC5vRMPC2B61324Gi-U3wETrlRry0_elI_2H5QCknQgsVibdfOaMTw==",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfceee73087d1b1bae5ad4f4bbd8f",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Malt\" \"workplace experience manager\" employee",
+      "\"Malt\" \"office & workplace\" manager employee",
+      "\"Malt\" \"responsable services généraux\"",
+      "\"Malt\" \"office management\" \"team\" Paris employees"
+     ],
+     "query": "\"Malt\" \"workplace experience manager\" employee",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/malt/6da3cc62-228a-4c8b-88a6-45622ac0386f"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/melanieguilbaud"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/malt/85104d8b-7cd8-48d4-bdfa-eebaf2e3b99f"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/malt/996ca10f-a51f-4050-8e8f-b8a1f0a1c931"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/mathieulemaire1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/dominiqueassamois"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/malt/0ecdb954-3712-4117-b1a4-2e28dbcf231e"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/linatattevin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/audreyraphael"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-admin-operations/12316042"
+      },
+      {
+       "type": "url",
+       "url": "https://www.souffletmalt.com/employee-testimonials/"
+      },
+      {
+       "type": "url",
+       "url": "https://empllo.com/jobs/view/workplace-manager-international-45622ac0386f"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/secretariatservice"
+      },
+      {
+       "type": "url",
+       "url": "https://thebench.jobs/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.fr/profile/marionpalm"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.fr/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/martinmontanari"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfcf3101487d1a6a1f9bcf63b814a",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9iXVZUTn9SapCUyCm4K61OnBa-gb8eCIzrgYKDHGw4TvElx-nJuLq954J3qaOaMp7SU5Mwpm-FqTaT7l-VHfXI-IWPa3mIwM8ytpCFlTRgT3YNUm8QcbtOPByr4R8CbOIBk4_uYZlYXMvxkxjiKiiB5UrqZAveTTSLwsbgbH2Or055DTWkxsXaN3_LG6GU2CiaOwmrL_aLrICEu1RgTsmTJox4sYeTet6-5Xj66oeeyeitnqsjkmE_vipS7oUH756LfeIXoPukS_xFtvghouRYqxQIbwF9LsAK74d-qtngsoath-EBDa6cerJhrJzQi3V8g9CysyR6wuQpxyv-Rx4aDCP42nMlc7q6q4gkX3zWZ7_vC7fa-jN5OSFTBcpgVqfcUM5fH8n7tyIcVQuIMpaIJYXWzAU_eZRnMz-ZrYPZc1AqvyfaJPC19NUDLitXhc_RlLQ4-des45o8quCdvTXSdu3S6_uMtTlUD7fiiL0DYx42GZvZcHtqlrsOH17oiuDNRVOwRqFKxCPhFAAFDxkodMMfhB3z0bte84HGURSHWB7tpgp-AyASIWIC13KbVyX5Thd_nI2oVRThXOpGXoUIQtitA9h62BTPfQlVy2fnwbgcq6SbmgrEqCNjmoK-25s4515fzsukWyQXQ9mRPh_58BELcDdIvb9-a2rlNLBK22RFGiR3KYop4YvXXZLtgvvDjoxMz4j1wPqlb34Duy84RN5T9efONVuAdlfjq3YTYqq-bT9sjhs-MK91sRLz_wfRsXAMO6SiVCaSrM-oIH87OCzean1vdHCk9bfDOAoidaYUr1-WY8dNTaNVnTXDIKer5CAAu8a1S8bpqKyYOvAjeWcSh0G0lP_QCAM9YhssICUdUzeRUO9uurPgiyS4ykoOYgmByZuFOUcpCz4fNQvaNdtW0Oitb1vuBGXm3uXOWfpa6xR1ihvbXXsRVQTB56wywtDhVXd2C2a7WMFk16FScaE_3zXnUso4dzI935wo6Yv_g5FZuFmiGTeWoAxQXRnzh_qqibm4GSLJHh-cf6vj21nnb-s05YPqekjc1gWqXWJCBDDw5bNGb8KWjMOL4Z2uVRDoSypfJ8JlmFnyaG8bUuXOmlvds5Qh6q8zMKy9Nihx0jk4LxSUTvZRgM--Bi_zSZj6qz1Z0VSMnGwLkokOoK55561YD0zr8lgBevxLLPjnnxuYPNl3umHp7-RQJZyXkHmr4p9PXnIjTV0QpOoQ-bBai2XVqwIj0Dba1dQkF0Tb_eNQrlSaMkn5AZZd4_1sanHg9SqnQM3sedUG1uYJlYNxMS53LUM4ZWh3V9Kh0qQPSeVow5esaPzQEX_KIK14hp5he2IB6wsG76bIEaJZMsM4tKe1hi-joT3ZUvqWrjSFZ8VVP2TT35snvYjWftpqZElUxXKombdJx7qvxaLUA==",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfcf3204487d18e1e5e8565330a8d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Jacques Barthes\" \"Malt\" workplace linkedin",
+      "\"Jacques Barthes\" \"Malt\" workplace manager France 2026",
+      "site:malt.com \"Jacques Barthes\" workplace"
+     ],
+     "query": "\"Jacques Barthes\" \"Malt\" workplace linkedin",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.slean.com/episodes-podcast/69---salesforce-google-malt-trois-visions-du-workplace-racontees-de-linterieur-avec-jacques-barthes"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/freelancing-and-management--rethinking-time-and-the-workplace"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/jacques-barthes-email_838144906"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/the-end-of-loyalty"
+      },
+      {
+       "type": "url",
+       "url": "https://wiza.co/d/cbre-gws-emea/5cee/jacques-barthes"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-barthes-jacques-24c3d54b"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/the-future-of-work-is-here-"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/pierrejacquesbarthe"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/malt-manager-customer-success-public-sector-cba7b151/"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/our-commitments"
+      },
+      {
+       "type": "url",
+       "url": "https://www.marketscreener.com/insider/JACQUES-BARTHES-A1C0SN/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zeliq.com/company/france/technology-information-and-media/technology-information-and-internet/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/c/csr"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/malt-customer-success-public-sector-dcf525fd/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/guides/1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/jacquesend"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/malt-workplace-manager-international-6da3cc62/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/success-stories"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/lilipupu"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-malt-l-paris-%2875%29-emplois.html?vjk=45595b8d8bfb8ea2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/?ref=failory"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-barth-jacques-a7a61fc8"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfcf7e34c87d1a72a2fd0f8db94e6",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9OplrLzKdr3rLRgUiUhqxwL2q_Ft62HwFn23asGRJXUa4L_OKCvr_yjyROqABaxe3qQ9uZxVRGQge6jptgAWQ6bhWF8IB6lEfOmi1YcJ2Mw372CC1WRs6AW1MATuAH4zoFiYoEQLQ0cxtJHAgIcRVvir8AeQIKJBo6hIxKBCQPVPlm1GHvrjreOoHc756Db1pRFVUB0CKxgm0QUgfMc6PANBfm4PuszWwDAkFI4Qd_ubpOzpYNSfNrklwO6jKRPxp1wyW2BB6SvBnc7BMdgxMgW3ccqz8D82DEbI8TVb3emU1Rceiw8sHooBi4z4_XTBYeNTFTHZm-y4ReMFDFy2Wo6eTStaVoX_htzBvB-wb-FJXGFe4KRSwr4hvJjmv-fk0Mn2ro6XAzK8gdj3CDX0ZFBbTZuruknQwJh-wcWwRh7tZG0PGWs6Z0_J-YzmOLqd_rK1Cb_apVPxMh9kGkj2PmJn-xld6DgPNsphLhINP16FcQwanB2btpRlCVVSI8egnXfYKPJvuT2UCIbDvNjAXOZjyK6AYw2N77FoyZz5YMlxqVlXTPWFbUfdh7b-LD_Kl8Zge5skehim-Jkpu-eLCwPaiyVwNa2xgJJeUbG5sIJYOeStHHFp5Kv4YHhG93Jzioz0HsIr_Hxe6CwpFXDk52q6UCkSqf4SN1L48TpJt2VxwVsA5pRhfAIZ_52SLEsCjWnRoqREf-XKk9DaGHCaBBTKK2WLc6sZytN6Nk09E_9vH2X9XPGdYxpNoUlXci0BVEbJP6--UJGaVzOX7MV2Jx19dU_1Obsm3sIqhdxTLOjU4G2f8XE6xB_2Whz6-BYy4nede7PuDCCsDikptYBpW0TOubTmf15BQtIV6EScxymqn_z62njjEDkJFlp_U7bhNjeSDWtztPHk0zbWqbTKbWy27HvCzLcyZcZLM9poTwyMBiVcJT9HgspNQV9ZMtiikzj065EPaeAWhoZoUBwc2hmYHXGQ3wSG0ECSNYIb8SK3yNfGxh83jbqRVZs-sWyHC_8KL2q-ou6-xqz-LOwJHBHeFx_mU677YYinJlh2Z6bichdUAgK0033lKhz8QBk3-BIIGmC9cF_fxYXNS_lV43Ba2lDVpPLFcxf_KFKPMnCwnls3t613kAdxhemcIKmFCoUSZchwJJLgRidhmBKORHI6T30kRj0mQqeIFNwJ7Jd6Gv0OJo-uGmOT7JVEAzn1_v2Q81tvOYO_yKJ4o3gB1NV6_fOjZjHX1lLMD5C1CdWvwHmviaSnw4CxiPvNia4CMUON4uhudF-6Q7yr2u8xJmD5XhbZ1ffd4pL19JqRKCnywto6vOjHEbrkzbg5yU9yU90V6Gb8UZ1aL3ZUfpEj4RbVJSB62k6peDOXDyHoy2z-LSZeGTwsgTJUuJhg6DakJRofKc5RL56xSktUVJ6NNWG3K_QLFSB9qzwtIueneURAelbTgTjHqf0wBZgessv9Y",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa2cac6ed2837c8006b1bfcf7f61487d1aedec53c2198abeb",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Virginie Derouand\" Malt workplace 2026",
+      "\"Virginie Derouand\" Malt linkedin",
+      "\"Jacques Barthes\" site:linkedin.com/in/ malt"
+     ],
+     "query": "\"Virginie Derouand\" Malt workplace 2026",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://workplacemagazine.fr/index.php/profession/29259/rencontre-avec-virginie-derouand"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiedore"
+      },
+      {
+       "type": "url",
+       "url": "https://www.slean.com/episodes-podcast/69---salesforce-google-malt-trois-visions-du-workplace-racontees-de-linterieur-avec-jacques-barthes"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiedelaubier"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.malt.be/profile/virginies"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiedrillien"
+      },
+      {
+       "type": "url",
+       "url": "https://workplacemagazine.fr/index.php/nos-series/la-flexibilite-favorise-t-elle-vraiment-le-travail/24918/j-irai-travailler-chez-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiedurieux"
+      },
+      {
+       "type": "url",
+       "url": "https://app.livestorm.co/deskare/renforcer-le-sentiment-de-communaute-par-le-lieu-de-travail-lexemple-de-la-scale-up-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiedelrieu"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.fr/profile/virginiedelord"
+      },
+      {
+       "type": "url",
+       "url": "https://emploi.lefigaro.fr/vie-bureau/inauguration-d-un-nouveau-temple-europeen-des-free-lances-en-plein-centre-de-paris-20240122"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/virginiederuelle"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/e/nuit-workplace-032027/speakers"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/profile/virginiefourcart"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa2cac6ed2837c8006b1bfcfa631c87d1aaef2c64fae0458d",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_z9m-cFsnfDuPJxeVJFwYV2KQJ60i5tX4MwesvyK6ApOL9I0dArHzosXHh8plniEFWH8_oV_VHJNvcMX7M1VJd3ZZ5frXR4F_Sk7Kp_JxRPQMaNQCIEyY8vmQTkdriehPg8INskRr5fJojcELeel3Xg6OlnYuXgHoKszYEhtJXCoMsxfPrS9S3cQKPb2RmsFOhid9zpK1a4do1nskkTOKbDaEaYojKz4jxnLYnSm7xwUBWpBHZRxGB7jxPBUHF0YzrlU2DyUJ0qyERGnh4aXFAvFoJVPERqVSE2AQv9NJvUwxLKoxmF8Worsxc1oxOJbtlcYxI6eEOOuNVbtddGGzYfDDHLuyVA6Ifel7qZxA1sncixVEDUAaXBSu_2TvMpC4BJVruBDQKbKwTkPUVcR1WTxU0r36wYKeUQpzJ2-EJHs92d9t9Jzi0kWcVcRJYKdR9sct1qXkjtMzFXLQRIDH9jCqOFSNOvgnLduWWzImeasYF8hT3MZ44tWrLsGfJ20fR-2wzOD1RuA62S6e0yvnsT66StBi3kBL88RpFv_FewyIRtf5L2uR_UkmZNXjlqvGM5SSiokibqKHTAft-00ZjGP9j6-yoPgPPN2OyqG1R8Oe17V8-jL84ErtUJPTVOwSV4zcawbaC2o2eQrqgLzxXtgJnRjstVC2t5t0wsNmpNObqlXOivw3ZyP9E1L8CwZMahmKF7vgQLNOMPYVpvYATvXxRV3DB4pqEn69V0aRO9q27jJWPFEIZUsJdfJ3BkqjxKp-PDdm8dijQfcrqHZd6mYsa6YGarQnCts443TgV7Ua23V5Reg6eRxvwq1dRaMjSylioqHGrhcsOgBPsxr3UKevQMbs-PweeN9RMKpVFC9FUumIeLQLTix7kgBL_kLwDXea_x-objGTZYoVDp1bFdFqbfUrZc3O-LXaplzQZc9DVAzN4-hoONHPOIGC5moX-tmS5PF8K5SgppVzpJMv0xnZUQTIs69j77duKjkS2LyBms_zgb4zGZniRMUO1_Q14Idv2g8HSzq6XFf4xFv4c5rof2Ma8_P_S-DKOEpvIkEZ6WXjRX_koimsO-WsftcR_xpJfvvii_OFEfXlCNkxIlyztWK6Qm2Stam2gK0olpuBwS3WSXkcEDNq4zGRSaie_6pmddKvseRljKqXyMXGsmnPOyxxeVAu6QDwAfFTjF2eNYdJ90_6mdK3HZPd8C5KiU5ZOzJ70B5OYM0nTEu09cm-5r_nJH_-PAc-v6SUH7gIaSqDla344spce8zn5RetzLFY9D14DjsymkuA1-RxGc5L41CFanDUiR0dq23pa-DM1186vYPqCfNRwXHed0yVSVvttznCBRiRCAnV6hDxHqsxdLG8A_0Vx3o_59Nz3ujt56nViovnqRqBSnAuNLR_cOy-lXyawUJWHjeFE89stVX6M-eFyGt7M87qWHW23b419hglB_tYcn7eX0meeqI6W6-aq_tn3HQ4-1jkS05AjmIROASZm44sQwZgMMyvG5D-BsDb9tBxsQOKSXwxsBjH53W47wSqXidZ7V-epODEBcYCrINVSBFNNs_O27IZJUFkofK7UO8QCR1v9xkCXY6dlAIaQic-G6x_q40p_GZDk2CXqk-DQI3SLEvlgV8Sm94KT2v6vO0PjK7YA5VlKYHYixVWDj2-GBcQ92KW6xwk-7Yryx1UueF41bvL702t9I8BuBqRXMRFQaNyzTvmSIHrkUL6qxjhGkayaB5q7SbnKpIdXmUvvKNOi94RXkNF1pC5vFS2XGfYF6M4fuBIumHJkVj9HAIeYqAGhwHYVv4Z0_RQ==",
+    "summary": []
+   },
+   {
+    "id": "msg_0fa2cac6ed2837c8006b1bfcfadd7c87d1a83fcd34e3f56d02",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 1247,
+        "start_index": 1087,
+        "title": "#69 - Salesforce, Google, Malt : trois visions du workplace racontées de l’intérieur avec Jacques Barthes | Afterwork (place) | Ausha",
+        "url": "https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Jacques Barthes\",\n      \"title\": \"Workplace Manager France\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes\"\n    },\n    {\n      \"name\": \"Perrine Ferrault\",\n      \"title\": \"Chief Operating Officer\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://seedtable.com/people/perrine-ferrault\"\n    }\n  ],\n  \"generic_email\": \"support@malt.com\",\n  \"generic_phone\": \"+33 (0) 1 82 83 15 11\",\n  \"generic_source_url\": \"https://www.malt.com/en-de/impressum\",\n  \"notes\": \"Jacques Barthes is the closest publicly documented workplace contact; his Malt title appears in a 2026 interview. Perrine Ferrault is an operations-level alternative. Neither source establishes who approves furniture purchases. The published email is for customer support, not procurement; Malt publishes the phone number on its legal notice. ([podcast.ausha.co](https://podcast.ausha.co/afterworkplace/69-salesforce-google-malt-trois-visions-du-workplace-racontees-de-l-interieur-avec-jacques-barthes))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 25
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 36737,
+   "input_tokens_details": {
+    "cache_write_tokens": 168,
+    "cached_tokens": 4339
+   },
+   "output_tokens": 1003,
+   "output_tokens_details": {
+    "reasoning_tokens": 670
+   },
+   "total_tokens": 37740
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

@@ -1,0 +1,1098 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Manutan - public research example, a European distributor of professional equipment and procurement services for businesses and public organisations.\n\nLead, from the list we were given (unverified):\n- Name: Malt\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify the company using its official website malt.com. Prefer primary sources; do not infer a vendor or buying intent.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_07512095a00f11fc006b1bfcca435887d194dc440165543711",
+  "object": "response",
+  "created_at": 1796996298,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996322,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 1745,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 129595,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_07512095a00f11fc006b1bfccaf6dc87d199ac5907ccff619f",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zi-ryxkFRdlxGLpHakToCI-d4dPtpGRvEEMrueKx4YMVh0WhD5DWcY2w_DHM0NrirGhJx_dPkDDZC5gKsZV1jgzOj12NIUsR025IvikZlmOHC1XWLpfauA0ifuvw1A6bHZrQ9P7daI3jjsKqIqaAf-nZCouHGn0ZiiRj2yDa7iB04R7Fn5xZ5QBTYUa5-s6c-uLhpNXb5XW64YDrxlBn6vite_OLEyttY4ExyFtn25VGVfSKwpL3voM2btUv_0SpopMkJthOsDI6Co8mMP50QX7KyLWfzRtnTUrEqrvZDmDkzO9hRtsJya3y_19H9b38o_DNeGuqbnYsgXJn1CgZeHeijDc81QydaztdJiNY3DFFztcE-ZOXHfw2Xy9NmGZNJkyX9SW8yYqxBK_1mEcEU_iBgzGbvDPvLQrsFn-XGKpFY6zv8DNRi-6f758gs2EhLZRyAOlMEDiP_wxBEXCO7M-SC_mxzeDvjiBYibYS8Sm5lTprGvZl6YH5aeBS1AA4ERl9VLmfSEhthdIQzBurSr4Iq8l-J9j35Fz06i-fzS9m6cwiP-65BT92SWWicXrkn-jTR6XXx0LARYIlZSOH2y6o4JFYoh8IZyR2Y_oWsU1SOFwvYGgy2ajir7lnS-_NUQ8ByS6g9bhN_ZgiL7tnQnB6osy1Xsjz-19hmXN-aZmTvP3v2c4WJsnk6JZZdQdJU6K5_mIOHQv_bDbcWwP6Ovu204ThjSc8_XqCq5oN9Bhw2dk26E6gWA_m_4kxa91I0WGSsB1yvT5200lidCOQdKSnhdK3FSjDaAyeknGquhbO3WnAaSOPCQiDIgm0THCL1eL360E2Oru6CD5gCrJFgkt22M5O91Nv2NDAQfAEefqTC9IqIvMkxNGYI7KqTdr60P2i2q1yDOxvRKmxEA-gKFOuA_ZDwnqmxQ0OUkQRy54VsY_5h65XqczDPF5mkppf6freYYZDNhVDYf5t7IsImPfTGB5S0VRQrX6lk_Z5kGfaSR4CLwtnmPa7UxJfXNSjNrl470UArFlWdYEKBYsKrbeGSWIrRmpTZNVFDK9MPJ2-seitqRBlhq6WF1kLuYkmVJsOZ0f2CiMORx7JXwrpawQwYbX-lOtIwcbxuYGEqRPtCeEEtDst-Sr0FeZ9-XIWBjrlbIRYqT4oRntMwf_huS33-jP4u4iUVyAeQt75uUUUV-iRx_PolbHdzWMC-lXAkEXiShuMnVuwtxXu8L-Rqiay5nSyu-3cGqKQeq-qHpCLQjVxQgBYSdARvjSDXFg9_5X1qq30x987HGynUeRhlB1yJ6NSf3QOovGlcmEp6DkKXgWg_xrlRzqfVc_GSLwY5ol9rRiQ9SMfTwJgAoVuM9TPM5odVW0S-kjK6GPUzmvniRia9VI1Hp-zDleWT5FldtE4jwxZXuSxs9Lmj5VND6ZHyLRjDL8VUXwsjVRkzCkMsUDZue5WDYhnHzQIMLVpeOLC_SqJ1hDkzst7fQOt_MGVASUyorI5XMM8PPdx--C5-CXAdrD03hygY0xL4Nfopuypv8InvhUabWNVtl3k_iIw==",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfccb417c87d1bba8568001b0e85b",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:malt.com Malt Paris headquarters employees freelance platform",
+      "site:linkedin.com/company/malt/ Malt Paris employees",
+      "site:malt.com 2025 2026 office headquarters workspace Paris Malt"
+     ],
+     "query": "site:malt.com Malt Paris headquarters employees freelance platform",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/product-pulse-key-features-in-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/events-celebrating-freelancers-new-year"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/fr-ch/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/fr/articles/29568867949586-Quelles-sont-les-informations-l%C3%A9gales-de-Malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/?source_component=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/discover-the-future-of-ai-through-the-2026-malt-te"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/es-es/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-nl/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?source_component=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/success-story/2026-navigating-the-future"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/de-de/"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/companies"
+      },
+      {
+       "type": "url",
+       "url": "https://landing.malt.com/coworking-space-inscription-paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-es/c/companies"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?componentSource=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/freelancer"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/success-stories/1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/companies/freelancer-management-solution?source_component=content"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/fr-ch/freelancer"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/the-operationalization-era-how-your-company-can-leverage-independent-experts-to-scale-tech-in-2026"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcce96a487d18aee059236accb63",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_ziCiGr-0L7zk-s2SpcvniIYjLTE4mxpXHVVTbYTZeyBNNvQVrP9ZpGRf894RkO6Dp_X3d6-fgmrKQz7o95JV5_NiNwf7vZdB9pj3bdtR6einmaq3LzxNXrDK72pAjrPfotSOUgiUIvnAliLIKLif_UkzgnlxQ2Ght-49viNoOwUOzYXRN_quA59cfgl6OzzH_OIRJvXR4lE1hncX_-XbSTiVPAReVj2FgyvfGNWzvKAAJKve4fF197uPPTK0KCRRGOjPlwCLkegLd2JhE_peJHmslgQMy1X4ptGqRFlLR3S_NJ5uju3nI3dBS5tHVLvTYbjv8QgRCM2Ajazsry2Zwne9SJXc8fD_wgR_aEhltOQxCfJmLGMeDLVVyB809sZbNg4KfLDk7d9Z-swYp6WuhMApYC06DMUHypj0eKDdVss5pcfE7qkzHAtxRmSyZwDEcYJXZmkOISF3mCwYynsv-1wjabSX_PjiN1Jgyn8FyN3Xo1kqXFMgvDx0mfuU-fDEs9fkxJkF-Io5cCvX-d12vEz4K1wwyT8_itZCT15x2xaSu_kAE-fjwl5oqtofA59OhG-L1dY1io16Dl7r_pGEHBo_MofskEw1mUEou0S-XzU0p0_ae9HX05qv7kshviJ4CaZlB3eCVLAXsa2pTxlTF6GygoGG35ihzJtW6vf0gtf24I1H2-3Z37hohVy8BKR_1xAD78uGDvSYoXAfLGzRlsJoyjCEVN7nChRLb1mqLGWGkMVdObA7OIk2OPw_kiZlGkyhAXRLpXBJhJmH3gsaZWBtkFTbT_Vgpal5mlbGa36e6jR1SAIJj3WkrDXkRg5JM168mOQGRquhCqKYMrj5ObQr7BpEm44irwRmL9r3pYahtKgmE8O6hHf6HXs7DJEsI1KJd2JdkdNspAXgllU24tPLVnCaG98QFZDz9uVTF91IIC_MbFBa9QXqguaBxjqFPmsHYRLmRivCDXrJj3sMb6FUtI7vXuKwe5hbOOQ1RYrufWKjo6dAfuj95BH2IOKy9Lxxc2ycvvIB0MINqIiiIMbhAOHl71Z4-uLMpV0sDhkUl8UpsHPpFfyx2HnafNu7wsQR_Osw5HrSzKx5AP0_mJBQwTL5-IPYG8mcfpY4qjlW7fJGZc5m3v94dW2z7IpEO_5GGilZZBKjCjhmdvoBfnqBTQcdzAI5cVtilxoqHLffnVkuR-ETBNhAaqrco5UmBj3Fb9FbxpCXphs1Z24QfduqTm--eLWYM4V2psIjqr2mCHDI8Hen13TKN2qYMQM15Lh-NW5tCJXRHp4NnLCr2EFVbvYFMnkeT9tEJIlZtcELZz86rIQBxuMaikZOinFqCAssuCUGBRhxrfLuY1knm6evJ5bgaz_pqVjWJU1f4bfxFVYHrNgF8xy1vrzoiYW6a1Y-6eKJIelWWwE0MwPoAF2x0CBIR1069rlEWk4x7FKvp_YqOH7_XZJ80G68gw_Gas",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfcceda7487d1af17d134337a67fe",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/malt/ \"Paris\" \"employees\" Malt",
+      "site:malt.com \"employees\" \"2025\" Malt",
+      "site:malt.com \"employees\" \"2026\" Malt",
+      "Malt Paris new offices moved headquarters 2025 2026 furniture supplier"
+     ],
+     "query": "site:linkedin.com/company/malt/ \"Paris\" \"employees\" Malt",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/events-celebrating-freelancers-new-year"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/the-operationalization-era-how-your-company-can-leverage-independent-experts-to-scale-tech-in-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/en/projects/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/maltuk-a-year-in-reflection-and-whats-ahead-for-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/c/csr"
+      },
+      {
+       "type": "url",
+       "url": "https://parella-group.fr/en/portfolio/malt/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/product-pulse-key-features-in-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/success-story/2026-navigating-the-future"
+      },
+      {
+       "type": "url",
+       "url": "https://parella-group.fr/portfolio/malt/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/how-malt-uk-started-2025-trends-insights"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/resources/article/discover-the-future-of-ai-through-the-2026-malt-te"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/projects/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/productrecapof2024"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/independent-talent-compliance-europe-procurement"
+      },
+      {
+       "type": "url",
+       "url": "https://www.decision-achats.fr/Thematique/strategie-achats-1236/veille-2259/Breves/-Workplace-Malt-inaugure-son-nouveau-siege-parisien-400154.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?componentSource=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/newsroom-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/en/news/i-will-go-to-work-at-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/collaborativesourcing"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/success-stories/1"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/news/j-irai-travailler-chez-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/freelancer-tech-predictions-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://www.openwork.fr/malt-nouveau-siege-paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-gb/resources/article/insights-from-uk-malt-tech-trends-2025-event"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/en-150/articles/41310506878482-Setting-up-compliance-features"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcd19d8487d1864c483860f4616a",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zi6ZKo7hdy4aEAk2bVGVcKF4i2c904M7YvHUvStTOHnYuhu5M7C0R8gPvkRyutAm72NkXjhsYQfY7e2se9WeZS90L2wM5_9fnxmoorc2iPc0id7iYsyRNe21VjTrFnM1IHMgrrxCkHdSr4O_6wTqSDlx8Xq4nknwUx1a0Ios7Bp-kHDPDXq-fdDO-YFw62mgbnB3Np8dmn_MLyBKB3NrokvgN_PQLME_AgtnjKy6dxN65yvcqxUhBc78O3FqDDgJG-03i_sgNHaPq-2UaG2U3EskkRvQYXJ72ymOZm2J4BMBiALL0VhoC9XAe61RoYX373SDPpu_tJcMjSrsdfTm9oSUktxc4-TVzvcbsu18MRh_adK2HkYqhU2CqVp5eYiONHIq6L9wn2l5zu7bZ6gof76B5B0_dcG86Bk5KLIleUj1K845Xm8TY4mtEPk75kHg4Sm-YfwoRopTzHqT0etdTjeHuN0RBgh8xA7S56HMqFh3NtiiQwVtuenl_9TPHpBlh5J44BnhQeuYr6sw1Ep2HWBze3vy3exRLm97aI5WX5scPjQsXKwcUIWwn7Emsrbs2ze2bXdlgqBZfC-W8SrhqGvhaPPmq-x7KHY-uWJ_S-z5Cl-a-NCIQwUCQ68YlKVl9VZJ83cbiY5j4aquqfvAr6fUCljIsUdEojwE-jp0yxaYEY4ALYHFUPzAb1ANYYtXxbVgavp9xknZ5XBRuyLLHqbNI_P9VaMc64gGXO4Xs3wNI-MucFLRkp0W4sUvw--pKte6lTK3W4s11be9jLU7K87fUBPvgNvt89tU66jP_P1aUrNmZDtQ0ygi5bcx18eNSC_f8Bz1CI2tBxIEpX7DkhYIgjnX6eMAxiQbW6N6yz_5--_Vfs9Z_aR3EHI3uK0s4ZXwmXftyGhlV-0NFlFa3vv3pVaA5S3D6FMZ79tiMu8jc1pccF7TX27U2ybymAROfUVgNdbJaNYt2lTJT98znu194K4FOFg5WlM0Un134hxqa6oEvEl2mxGFpiomK7ilM6W7JMJ5W7wcsymakXR4ukfhWRHAPCcgwl_EuRb2K5j1R030fw9_KHD604Mi0UWW4B1rczgmelXG2V3bn7Y6rLnHef5KZJoTn1m91OEr3Z_I3EpqQh8AN6FhWpKtKzV47WriQvBkIRokYnG-ALTUabNEXCNoWEg51C9musOPm-NUnMxDfd4Z0Voa4u31ddbuihbLuLQxiGGz5iOh0JyqJhudYypGlH94U2z2tIQwav5Mxetbw9bCiWosiC76qUvsQletxVKdKnsvCAGW5LJmvpr8AbVCAL0P00ceB_isC9r6Yc6dw_52huQ8gdiCkbZEmHUeIAXx1W4GEPKFYgRjEkW_1EpMBwnvgPF72ZpJJRBYRsnh_WdlI8LuEbYw7WRL3b0_23kGxO8V-rnmRHXKNlFj1xv0iPUsENGUh7CK2jFPfUFRC8St4jPyy6sXh0wrcfZubtMcMscVH1JUIrRirU_fDxwd9B-k_NcSmUieW_9GWia3blQRruNFHomqXVOrqi5XZp9uYpMwyi0jIjRxoXMQ==",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfcd1eacc87d1ad510cd580b73b10",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Malt LinkedIn company malt Paris 501-1000 employees",
+      "site:careers.malt.com \"employees\" \"Malt\"",
+      "site:newsroom.malt.com \"employees\" \"2026\""
+     ],
+     "query": "Malt LinkedIn company malt Paris 501-1000 employees",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/en/projects/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://thebench.jobs/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/life-on-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/newsroom-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/maltcommunity"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?componentSource=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/fr?componentSource=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://tracxn.com/d/companies/malt/__rT6uv8EpLLHA9wEaOtMlspJrAheSPlOkzDPtfIg40qA"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?source_component=resources-bloc"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/nl"
+      },
+      {
+       "type": "url",
+       "url": "https://contactout.com/company/Malt-2717"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?trk=public_post_reshare-text"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/es?183381b8_page=2&acf1cb3e_page=1"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/malt/offices/hq"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?trk=public_post-text"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/be"
+      },
+      {
+       "type": "url",
+       "url": "https://parsers.vc/startup/malt.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?trk=organization_guest_main-feed-card-text"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/de"
+      },
+      {
+       "type": "url",
+       "url": "https://app.fundz.net/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?trk=public_post_main-feed-card-text"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/newsroom-uk"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/?source=mylittleteam.com"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://parella-group.fr/en/portfolio/malt/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.malt.com/hc/fr/articles/29568867949586-Quelles-sont-les-informations-l%C3%A9gales-de-Malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/about-us"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcd7221487d18fc8021bff703487",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zilTVtXmMlT6dX0yvRRvwmFLjk9EhYBJB4eV5IX2Q5BZHHTc3xfcbLiwSzXfFX_LiDZ4v0B-o9m5BbAo4aEGAFQb1T9b2CJ4bbPufkotcnT5zPwlhYqpo2gyfAp_zOeCf7f0hlFBn9tyGaUMKLMjuJP5EtcBlHiqkDXJwOBJ6r3zPiA6VOy-l3jb5CQLpW32U35TeoAruLsWP5u1LeFzkuNSRVZAW28vsBKt31jmcWN3osB-e204Oa6P5u1DI6EwPDckiKLvDLv5SWqnC4sb6V8VC-o1W4vznKT4kAcVy2X3TCCf_jirQP8lsTUkTaUMkMlOLU-ssUXfKcISX1Ba0qEchzsMGJQStQJbJammOxq9Ii0A7oyggDkYAXBVB5N7MWfQibU_CuCCdyff2ebln65XmqGTjksIyTlqVqzmwEZRy97sRB6MEWhffvOr2vmlrZpJG0zJZlTZM1QPGQEzOHQxGtgBpKtdDpIARAMuOFsqWPgDtIjFk0TQceVgcNZaXKxBoBxLiaTVPhiIH2Ye8TfxQjhX7sn7crQ2vG8kiKKB2dw8t8it1TCUSakGxceLrVtC5M0GKuTQJZRnSXdDGO8Zj1KPoJxW27-fT-nZtejhHVkCLOQKIkvDLRE1qQQ7abCz3Ll5LwDqIF2GIatOIXAZQ7gwAZk3L6_2wB6BKshz-jAWUPFNwMsmrqC7b9UHxKI7dBm0cFOvxkf6ZDFztWX3lEKg7FZfjAbagxUTccsUTq5vmYClmrEBFB8dMSaHSnXWHfz6VWeTe8n3p1HnC1XjG_E6RrzG9S8Q0I1cHlPFa0P5HYoB1UYu5v97krBGWo2aT6T2TXitEc5YP5ENuNHhAVKUfkYeYXic69KD66QYVflV6kDVNbHZSOj9Rp1JLKyn3vFd6nrXLHXtPmUSOM1h98P472lqYSieBF0roO9lsHkPWIrI7BxJqxmHN-YarcZxWBc1kURJbN2qgLVQ4cUV_fQzBoAsLb5_l6O8MouFtU7fASGFN8_OUugRupDZdkRPTnNWd2_hYA1SbDTGYZOX7ZhwaXvtyBq7gChQ0SUekcMcTVxdeqDNC1dAhZKQB5lQPkclqp7eubocfucTA0x9Wokwk-glypACr6QY-2s0C-HUAWUss6c0ub3F9JAJEhS6xWOEIo_QWUwVf7jm57qbit3-sT3tNDLu0_WQR1rBI97PrPOX4TFrPX0ce0qycAV2JAcl96EimzLjZkobwEgKF2SaIDuoLhE9PNe6lXiyTJUxBkjsSII8OplR6dWv8X5WiPqm6JSajvN2XJHv17d0iAaY0KGPQ5IGyDNONg33nBESlxKlFYYffXAHAn7GNQLbBRR2TMhHTkUvsT467Ev4XEGOZUIVtl4gPg7hrALXibiKw5bru1ngCskG7AiZspYeOh90cwSxeyD70jermthC-JjprIkQDW9SXJlEjm0NAB_vE46I_Lpd_SaH761441IOvt7_PnJCSOhsd4mZcM111aggNW9UgpSGZOJgLG7aA=",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfcd73ac887d1af9ea438309831d8",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Malt freelance linkedin company official linkedin.com/company malt-community",
+      "site:linkedin.com/company/ \"Malt\" \"Paris\" \"malt.com\""
+     ],
+     "query": "Malt freelance linkedin company official linkedin.com/company malt-community",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/nl"
+      },
+      {
+       "type": "url",
+       "url": "https://community.ima-dt.org/france-corporate-innovation-award-2026/partner/b1352860-2ef2-f011-8195-6045bd95462d/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/freelancers/community-and-programs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/en-es/c/freelancers/community-and-programs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/c/freelancers/community-and-programs"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.es/"
+      },
+      {
+       "type": "url",
+       "url": "https://join.com/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/maltcommunity"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.de/c/freelancers/community-und-programme"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/freelancer"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.de/c/companies/freelancer-management-solution"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.de/c/companies/freelancer-marketplace"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/en/news/i-will-go-to-work-at-malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://newsroom.malt.com/es?183381b8_page=2&acf1cb3e_page=1"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcda20a087d181cf578d1aa08368",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_ziLgkcmn_GHcYFhcnVXEsOR42tn95IuP2ZpUhk1sBMxiKCJ1fYL81y4JO2BgPNAwmHopiEEyWW0XJXQGdXNMpI9zLLVI8sCWJ462z1u-lxla6OZtB5xtUy6jhpuz8DbCWNdzHq_xaN768sAu1-XzoEu8cltmDwO95l1vDnTT9GDYwzceQ2dFbKfmZYwEIwiqQhpEzO6BZUUVsh_z27XFndpSqXCht8-vU7mShxtQF8uBMfgTwnwCLN9Kz2ROOTIa1PITck5BUmtzC2-cNM8Mz2KL8YP9-Me88OAZG3ZWPeMQes92iKwNsijFzr9j1W_p3tRSIRS0huFhk-vD86G3HTEb8VBmshAk1_nR7Lg0xRM-cHTn7Y1zhRnTcqrOPd_3Gkjz2RYgTgjt7eQyF3HhQ-10OSVFtUfIMYY-vE3t5RPnn1APHQ7gB7dosH5yntBMh2suIST9i6EBsffrzpJdlHFghz1wgK4mbgI1wZPDQSt5yxKjCUmsiqki1F5vHyk4Iq4eFvqUM1Ag9iH9I0hoKuaxkdFBCCN4qMIILSnlVzj2PNm46-Q9z4k2C2sEpkvf-CQdZaltOgjcmgVEqDWC5HmXlhCiuKcaJCg-OqM4hvmNYOBzEH92qpO-darX2FW9bWJrgYezevardv9ER_HHbpWTq5eZ8jfe031p76SpivLNfrG1fiLWgZDpAULvsLL2AX0weRlhOTdcCgOg4UVAxfOfj-o2NgOiCHsO9O5rNPLpDq3nG6qe39qAayuO1Foe-BofZe3Ch96GJv8bFtrDhx1avepRrEWcWOdDjr5ltbYs-3KjDIEXibLY4fBvXzwJ4eVwnAdZIBOkPTQZukSIJDQhDP7N3pIjrU2rp7vDUX-ocA2CNoJzP0_GaQ9CktKolr7bYptPVeKh4PsM23JIaeH3Z8ZfGN66f6es-aDC6kjDe0P4xLRivVzgERKb-9A5uB3qzE9SBRZwvbA0FriEupPJiV-OD-D8VNE0aRSCv91nPo_CfHk0b1DxVHEk48OKWWEsg0GLreb9QZzXiFa_m0FKB2SNckxKzpq8RthSxW32IJ_wNTP70jLEJ3UBQd-_tsAqIBaCoZIF7OzX6ygwgG2ph2uaBW6ZZskFtpV-ZSv8LRDZmbK7zuC7UX6TV2mvT6HCwFeGTM4eKgWVVlgTXVDdFmiJBXdGh8fedYUbporeO2-YVBkiKmDsmHAfU-Gvn169nmoVPyuVif9JQPVfEW4w6JKHASXCxOhJU3kFV3wQLd6KZCDSR4hTWbf8f3JMQFzeJNtankEvBd-fg22UOnyu2p2bQCN0MWR3cXT6BwMbhhK7RootLOreCO_J_XQeRFG-Ak_gJ3GgqHx0x9P629PjChiEQetoyyhb0a7g9_2-narN7kRssT2-8JpsyGXPrENgiu_eKebrqsK587b6s9oAAdqfJTpn24qyvoU4jAkSh87ODrwqIzpWHh21hgCtdGonpzxywqHmHUng6Dob814O0QizlSvY3loZnFS6pGROUgRdhg-snPUQePcEt6xXZSqUmrSIPhc90Vfz6Z2fupWG73z1XUIglCahw4puh2Zsg=",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfcda4a3087d1bebc9fb12347a0ad",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://parella-group.fr/portfolio/malt/"
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcdcd88487d18a65d3cd907c34ca",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zigZSRy1TmEat2gE8yYTlCNZHcca7dlwJkeLUIpokFDljSa2T_u5YLi2POxMm5vlw-yVfuw9-J0NOln7mh4XmTvz57u8R92UqZj1h0sXOJ68582zLEKeHff5TafqTTbTTL2F5ObP0cZjQMBrlHeLkbFHz7O59UFHd4WVUhxh4vDlgGDmX-lTg29EF5OlxuR79OWplBf9zvIk5LRbglIPSlzrFeNbn0YgnS8Jh4ROwerQQhxO1TfZMsV_xE79amhFNaTz7nDsMoj1Pb024fXDVQMP06aREjQnVQB9IfAG3722Kv3gKfYMo-_OMBzCmhwdW0KehAskLnL3oUaPKKw8CngNKZ5VSLKKQVeCAaF0f7p_0qkTA8a2S53OyJs-KA15fjBpWBp1fCVbw9_Zq_CHte-S-RgFYo-fXDlW5XbYqC4ZJHtuewTSRmTs78QTrorXOIYvtOHufP6w0NRZ0C_0WFJIZUIdKmEz1lSRDqHEQXz4DTYdqnG4n9wBU56CdE8uxGveLQwvbIVynVctLB4ffe7vzrHSgJgjtXlXp1aOvsolmRPuEjaspNlORL7OO7wjIFav250LDIMG4Btus_hxVv7_vw6ustiRJaQfs-NgLyZFoulpasZ1gOml1XXITCCtwnXM9EKZY7j_4YPJR8EXONe6vGkS9gKceMSd8LgDlko6xHPtRfhnuw-H4TJJkIlZY7fOWjuR1wAwu3sJ-v1IVAIjQaZYZzqgsbBmDxtDqDba8Bm_-QgNuYUhAgtxFcHjcOom0tv59OZAxAqopYP6qkjtNG670Iz1EfmuAQcoa0N5db2xoQ8EJe4fizvhKRf3-U975sTq82j1ZQ6L7jgc8bgNt5rrrY6XWi4PER3QLSyECmCgaBAQYj3Jzyq4bLdI_7lwDaeFXTVKSQBZX7uVvCo1DNgXWuZLcefdAb-D7MTiYNWh2PPB2EeMea04ZoDSGoGZXB_BbgfQmF4VWfd6t7A-zsYSJsx4Ab2hz9Ru8TvGaKZxeajJxfEVOXQEYGyEmOXde2KtbrUdhZiB78VIFOLjHf_y2K6cfKEj0XcczaUL-ljYnW5qNc6lUN6vHaGex1mjiYe16K3P5U-pJOgQLOSIQV0Q1ZWVuwgGIZ-IsNbPJu-Yi21ajUQvyWvr0hPHW_vjQQzDvJRZCNYFf6v4dy1OoObX4FdSSgHsqgIhCF1CcKSp7Rrh1Y-afpMriooa9iCsQvLLT9BI6BoGwnq1BAGZYSsbg0PgHxZqErpT9cbxBu7tBRf94EJnJ0aCv1GMbHZa0arpx5Aifjh2wUtEFQdjUUk4F11TBIoUTpcV_OriM2LOvI_urxrTp58ZY_jmeBlkEK6QOSdfiY2ilcUc0flycrXtUTViPaw1uDAifCvWKt6Q4KCe3GXXWgTwZuweKfHgrarNRTmH6jaEVOj-0dzNIYjiHjqbbbO_Yb7eFgE8Om67md4bC7D8uMPqRs4f5uATXgT5BBEIgk2-573ULncQ9kLmhZCYPtZP4xagqt_3ogRsmwZj4VP1ZZEBVr7h3dxFMAu5mtZSVUtHMAPKFtHG_B23c1yWqMdhceIcIcuWcPF4prFTR7mWqsJC9DVwN12wImcDXOkkgidudFFX1lu740w8_FehffqhaRwfcpajSbBMLPTCYjjlm25deeW52_EpLThWLRj4oGHtPzc5Q-vIAcLEMTxWafQ4sN1TNAgZ3nfcdawMkg8jelmHP0BnCgx-zmLhsMJhFrCjUpGt_Q4MU74WZDbYuAQC2nJJuxcukEq_g04MEmiJnDG_lMipWMyP2AwisgHzfkX4codOmAgsxX22FRye7ufwhNwDNyGVmQ8h5p5wPsFiA-XlFEVpMBGWKdHHNnAdJmasFmVDSFJx124taglrPo5GMllpVAK-w4JfSYGbiYLsPqB4pAsb7ChfmqEiu5fJAwO29uMqDoWf8ULVnfC-TKhBW1Xh2gXHpRpUBeTzfnABGBHM-ydcZIcBz38aV7WBGl6sehA_g1UQ==",
+    "summary": []
+   },
+   {
+    "id": "ws_07512095a00f11fc006b1bfcdd86e087d1b2c8321a3e632a37",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "https://www.linkedin.com/company/maltcommunity/ Malt",
+      "site:linkedin.com/company/maltcommunity/ \"Malt\" Paris",
+      "site:factory.fr/projects/malt aménagement mobilier Malt"
+     ],
+     "query": "https://www.linkedin.com/company/maltcommunity/ Malt",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://community.ima-dt.org/france-corporate-innovation-award-2026/partner/b1352860-2ef2-f011-8195-6045bd95462d/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.factory.fr/projects/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.de/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://join.com/companies/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/maltcommunity"
+      },
+      {
+       "type": "url",
+       "url": "https://adoptai.artefact.com/partner/38deafb8-da81-f111-b337-6045bd95467a/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://careers.malt.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/79135487100083-malt-community/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.mca.org.uk/associates/malt"
+      },
+      {
+       "type": "url",
+       "url": "https://contactout.com/company/Malt-2717"
+      },
+      {
+       "type": "url",
+       "url": "https://join.com/companies/malt/14337189-talent-acquisition-partner-f-m-d-dach-and-benelux"
+      },
+      {
+       "type": "url",
+       "url": "https://trends.malt.com/fr/about"
+      },
+      {
+       "type": "url",
+       "url": "https://en.malt.de/c/freelancers/community-and-programs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/c/about-us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.com/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_07512095a00f11fc006b1bfcdfcaf087d1af39342862a36586",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zixGyHwh4eV8FLGI7-6i4xbsMbEp_DQJ-5MkAU8tQv5IZINbFVRivPr4MBygLNPZoKKaOTMjqTf9OjXxgV2srwE1z_D85PDtSaYRbhEGSsmSGLbgjaLopaY2Eas8ofxSqC6eAje3JYNN4j2XqehNFLyA1ifIMPQrNq9aDzeKpgZFoWaCmcZttVWRscRV0FzolHKoZkKiK7v7peJYwM8vgOBxt7U5X3a1Cy1vx135XKw9lBQKIN2c_Xn-Ud7vVoKrLwhq90M1z-9m_eKMwJV_sISiZc5JYxHuaRfAmoXL-pvbxeCC-Qp6UCwR7v1I09cxok6jch5CM52bpH7S4czKl86D0aV3lpFmX-Tjp1_pDMJ_BqA8o8ZnSp1M1oXheqjoXZPhF-Pq9zG0xJWtK4dUdm3kGf1stM8E6ycmg3CR7WFuA2j1JHUnvdJ4SZ9LOsS39fZ3pNafy9CTnkpPLenQ4F6d_L6dtoCTSS9A3RYO-BEGgW3_PY-iocI08e14-FXTfku4Hg9isjbaJyEKhTRIoaZCbh8-le_wxVad_S-rvnNiUM42I55tozFUs_L3-bk0W0i8XcGHu-VtbOCxCvaudyanmm05b7GDnUCYeFWluIVaXEhRdfiFLfLRyxo_CgrUY4a0xTr72sAXsR7CKn9jiGx9eENDEz4zJj1vCMPzbHeg45DCMrBzXBmS5J6159QbN5wvw5A7qOeFrYwtZxetDcD8em7s8rjqrx6rsxPAtJ6Kexqe-MTB1-uq0Ela3x5tBr_AappJ60frXupXqRvfhq658FKeuofJG_x5AOhBp5yAnktQxEu9MDfQ2weSiMi1A0-_N-RCebk4mP4JVe8nqGj2DJnihWN4H3O6-bB5GL1FZlQ7RFpOEDDAwsiLCesz9CI85rnDOBteF0YejOyJBgO2vji2vnU82eVO6Bv2562-9DqmKRseqFSQGCtrX6KeQzDZsKrodYyryboIrfVigipTlNhe4mfK-QPC_o5FjjnIg1Od49i_aEKkhEUdMe6G5Q3Irtu0kQ0EuLPhKNsPNu5kS7WdoUE_5l-YHS4s-HW6hsfVmm947cegQ3h0M5D7r4hH_4glOxyAukQd6Z0Z-H9RExD_iku3fjyizB_vQUCTauZm7r1PuXxlOQgYbzpavh4FDsIiW-d5bL48FJcno2IWPK0hLzISjbgzuJL6x23-EiIhSXYNxh4_LCEF0eMDDHfWqDZon5LzDY5yWqFUHqdDsNmhojCh03N5aDcJbt4zDxMDqdoJJezTjDNwq34aqPqFk-C0qXYm6BqPwcekXJYq6sS2gPmS2Bpu2MMpcJ7vc9_i8IO1C2LMn-zrzdR7XU6BWJuhpwKlul16bvDID7M7lkZawiFvlXmEN4vnvjgEkVUYTzO9vuOOJ0vDB9p-yUVfc19_zAmPp-meKcbKhCD3MZxlALEmHNtR3KCsbWPLiz6QgjRzQerbEvf0Idf-NCcez1WPtk0SOtdFNfADnelRCb8dxbOsPVzN4cVXBhBH3nBckCfTKl9vF5Q4Caxfw-uGaEorhpTE8Czt7_gzmb3kuNr_6OwYvrf2kWrrunQF8W7wPDu7jumXxToelPAEGcvRUsnlCHBDdMHjpTs4iZngShd4oiu9HV2byd4n8sjM7jZqW-qBaHbAK1C3vFL-3xIT5IZfhmId3OlYuOx1mkrk4lHgUOrWxzqwe6hM_-rAIfizsb48rqCIKQsHAZrJ4_IbitXebJoUBwqNe8SEH0fiTYVzJUlnXaDLZnH-h5Dg6qIrGWY7Hvd8G4u2respxoG4wdUmm1dk6RPPCQtRL2Fdfi6iF2z9w1FdFGq39eevrBSWKuyjDjiIy3V7Wh4geV4yci75ckpGQ7IeMRYEZw23S9b7yTRVsy_YW9A4h0kGdRBQF2NZYkn4JW8iC3tzLrEYhBHPP2EbS40wzyF8f3ALnlr-nsgePDZkPtahoabHNw7vo1FVo0IEJ6fcG8JKnrQQSPEjF2MraaGIFRqnZ7w1mia_LpvaTZ9sZ5YWq0mHjOL97LJo75tVLi5a0GILJ00hTHYnNdFlvcNhwteCqxvxQe9matf0IR2vylrL5XmEpi8ZLm2P08dkuO-3D9zJKQdY0VFJC9P-5PZNCxxgMfpHg5K29IHlG3QilRsaTnQutbTp66F1nOsHlYbLG7Yv9BaO-JV38R_D9o6dUDo80T2Ox51jCsJLM3oDK7J9wLSpF77d3JyU7v-l7p8-xbmc2BQk7M3ZQC4iEzOpxzwMkXDrXiMhlP_zEXo5LOybuM3jf1kPEBH9vJNN7kUw0G-Oizg11OnfwDNdkwJJn_dxT-cA==",
+    "summary": []
+   },
+   {
+    "id": "msg_07512095a00f11fc006b1bfce08ed087d185c5ae4b3b295560",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 228,
+        "start_index": 183,
+        "title": "About Malt | Home of Independent Work",
+        "url": "https://www.malt.com/c/about-us"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 870,
+        "start_index": 835,
+        "title": "Freelance Management System (FMS) Platform | Malt",
+        "url": "https://www.malt.com/"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Malt’s official site identifies the business as Malt, and its legal-information page places Malt Community’s headquarters in Paris, France. ([malt.com](https://www.malt.com/c/about-us))\",\n  \"match_source_url\": \"https://help.malt.com/hc/fr/articles/29568867949586-Quelles-sont-les-informations-l%C3%A9gales-de-Malt\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://www.malt.com/\",\n  \"website_source_url\": \"https://www.malt.com/\",\n  \"linkedin_url\": \"https://www.linkedin.com/company/maltcommunity/\",\n  \"size_value\": 700,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://newsroom.malt.com/es?183381b8_page=2&acf1cb3e_page=1\",\n  \"positioning\": \"Malt is a freelance management system for businesses to find and manage independent talent; a price level is not stated on the cited page. ([malt.com](https://www.malt.com/))\",\n  \"positioning_source_url\": \"https://www.malt.com/\",\n  \"events\": [],\n  \"current_setup\": null,\n  \"current_setup_source_url\": null\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 15
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 36091,
+   "input_tokens_details": {
+    "cache_write_tokens": 370,
+    "cached_tokens": 4491
+   },
+   "output_tokens": 958,
+   "output_tokens_details": {
+    "reasoning_tokens": 659
+   },
+   "total_tokens": 37049
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

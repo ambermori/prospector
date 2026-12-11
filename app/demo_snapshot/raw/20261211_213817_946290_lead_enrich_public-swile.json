@@ -1,0 +1,918 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Manutan - public research example, a European distributor of professional equipment and procurement services for businesses and public organisations.\n\nLead, from the list we were given (unverified):\n- Name: Swile\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify the company using its official website swile.co. Prefer primary sources; do not infer a vendor or buying intent.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_024260893e4ed8b7006b1bfcb6c05487d187986d7e75060978",
+  "object": "response",
+  "created_at": 1796996278,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996297,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 1746,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 110486,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcb747ac87d1812731122f8ebc29",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJYj_Mc7kVfxvnte9S7Qhh7dSheYzv49vp9-w_UrR2a6cTzVbVxg6Gx6lHhUYEHXb0jCW3vxlel3dp2Pcvc7kN17UTsRWA2yHIPetNcqgHWY47C4ge4cJrDbnwaiHurtkp2x9r3Q25pTn95nn0euT4cRFEn-uWRxnMjsNLAvcu12blY7rnhAEM69Y0G9jmkkHFLAv6mTQTNGgfzz88BfTm7sI_G4R2T4GIpVEvEo4iGYurDcD26c4ikR63i5KBkoRmF2ljHv2dOGODO47v4yyI01sg6MQVkurWOjoH04_lYV7YpWBn8-mr59KQPyWN6dWPnFIcJ9XEY2rTuLJd_3PIr3s3YBM-KleEJj08RhFa-sFUWjKA9ZhuswKsdJ9lHE0N-sx0v7DNchwmHzENUqOvyPRDoXdMHVEOvf_vkOpvfSFVNcAx4yaRVdXBEb53iJHjFetqLDn4mrccC3u6rvclt4kD7P7WOHFXSFfJ5K5buScrz0gUcDIWYtX4HSE0yde2inaGB4o95jyQM36U1sI3ZAyg-5Nx9WFt0Z2hge4Mnkw1i0HMj-J0p0bZGAOVprMBtLfJP2vaPVgLlWwDzQWptuPjdjEK6Me0O6tv1FqiRscuKXgOxsbW08flABs7lCxEjOQZ8zRJ-vqUIXGlv83xEOqbZNs8FxQ36RB9L5eNNRqvT2OtQ9t0w0eZyf8k3mpXU8MsAT4Dktx5KbvGtUGt0HqZ-ZnnR2gVjft9cHM8ct0-xwmUQ-z0S-bFm-5-H8dLB7YKgpzOG2-Omdt_-VXTe7XnHuKxgDnO_70aZOgtW7mLMBgPubVz12VJOux4Ngag1DVmXi445LkbUDytrtxy4MXBnC7e5QbFVW2EVtbedWs0Ty2KKgw9qk9IqZJKrciv62DFu04rnBGD_RCqWQQR41Zf3ftKAM8PUofpFVVYBVU0NPbWBFghcombKNH9WzfV63WPaHkKVI06vj6wtic5XX-CZstS2Hh2-z2DTd-2GHgKfwkF72fA5tQC5mWWO0ykfgg9Jkm3Op66llnCDctfv_S3pbZpubzRoXu6lto6q0AhqE4sr4l5AAnWLyZZGjDUVjRlcilEyD44_KL7I6wccATOyo6CNRYO4MZho6J5y29_dGoL5lS6xT8FG1bjCiYSZpOyRV5bvkjwzkEBSiektBY17PUTE0lMaQAr1aU8vWUYXMNjilwCGdsYIm90L-LQ4FOLDHxVJROrCG8hPDWJrRMdX98HU9c1xKzojugAq9Z70RJ1xqUp3G5VBgLWgqcFZAdpwuGZt3fDbnPgt6O-2dBgeNxTA46y7yI4lQUGlIJdc7CHSBvMiKF_SjExsCVCPuuXAjNBL_EUn1UMBCTk_NmxlvyaspO87zkE1QDCztpqoDzN5rQvXN9en8s47cTQXinr5qerRH01wxuahQO0zUWz27U3CY1mnJtYtzH0SGS9kTvuJSE_aGaKDndl3cIUzynrDBy0QVmiLQUJUczPPf-IuIsBXo-QeLjWesb2DNm4XIQILZFF3INIp38fQiAD",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcb76fa887d1a3177423fb75cbdf",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:swile.co Swile Paris siège adresse employés entreprise",
+      "Swile LinkedIn company Paris employees official",
+      "Swile Paris office headquarters growth 2025 2026 employees"
+     ],
+     "query": "site:swile.co Swile Paris siège adresse employés entreprise",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/company-details"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/actualite/nouveautes/swile-expansion-paris-2025/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/cgu-entreprises"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leadbay.ai/company/swile.co"
+      },
+      {
+       "type": "url",
+       "url": "https://www.reveliolabs.com/companies/swile/employees"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/cgps-avantages-cadeaux-affilies"
+      },
+      {
+       "type": "url",
+       "url": "https://heynet.ai/companies/profiles/swile/89334"
+      },
+      {
+       "type": "url",
+       "url": "https://www.lejournaldesentreprises.com/breve/lexpert-des-avantages-salaries-swile-se-dote-de-nouveaux-bureaux-parisiens-2127415"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/convention-compte-beneficiaires"
+      },
+      {
+       "type": "url",
+       "url": "https://wellfound.com/company/swile/people"
+      },
+      {
+       "type": "url",
+       "url": "https://ai.lounge.ai/arr/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/cg-carte-swile-beneficiaires"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/en/companies-v1/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://sacra.com/c/swile/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/a-propos-de-swile"
+      },
+      {
+       "type": "url",
+       "url": "https://contactout.com/company/Swile-2893"
+      },
+      {
+       "type": "url",
+       "url": "https://compworth.com/company/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/swile-profile_b4280a90c1fbfa04"
+      },
+      {
+       "type": "url",
+       "url": "https://www.lescomptes.com/entreprise/swile-824012173"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal"
+      },
+      {
+       "type": "url",
+       "url": "https://www.thecompanycheck.com/company/b/swile/36t9c4h3dkgca1ixb"
+      },
+      {
+       "type": "url",
+       "url": "https://tracxn.com/d/companies/swile/__Q0Em9ihj3VL1KHl0X3MxGddxBYgXyOZeCEyX6z-3Kps"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://www.datanyze.com/companies/swile/430071959"
+      },
+      {
+       "type": "url",
+       "url": "https://help.swile.co/hc/fr/articles/40368946056338-Comment-utiliser-l-adresse-de-mon-si%C3%A8ge-social-comme-adresse-de-facturation"
+      },
+      {
+       "type": "url",
+       "url": "https://prospeo.io/c/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://parrainduweb.fr/blog/swile-paris"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcba958487d1a4ec35d64d4061b8",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJLxUuabvh5P1rt2aN6AEUVOneFGX_8oml61oh8VAAnSSWtgW8WJiG0TcZ5uUXt2vO0HeT2hEF29tQ6mteRbwWD2B5CIhwXu2l_Ca2dKNousYA2MiXXEKF8oV1F4Da3sdk5sD5dkrIMOmDoK0AFsci2Tmt9kxcc0XqCYKdJTYZzEOMImr9bOCEPUYuix7QlBuv1ALYWM3R84THN-86ItzuXB1kBP7l_noNp8FSvMnjruPvSJ9pRGg8llzHIK0E2MGk4GbNnH9TRUwVWbN0zIRSFVkV61jATnNzYlgyrXerhcwpzCB3Ejw0B2elKztbedtuWX2ncGuUDltKEM-rR-MUZfBp0j47JpjkQlztjU-_75DwVNHIIFDbVpRET84jM6BIi-2H1Fka7-NFAdUkhx7VLpwuE1yYbhQ6eef4LO7xJF4-PwySeH17qB-eKXFIusORYf_U2jRMDqRSRPmtU2hV-5mqaY-kzkwV1uIh3cNXCeLCHcUmu3UQW9KGv30Vi3q1BYujFyz-4pyz3PCQyaYURMwBerNtEnkt2jTuYeMMJQfCqCyWS9xtagFx6XiQz9d5t2lGiYg8dyumjRysHJr3PlZfme3wiLT60lY2-0Qg_erHgs89uglIhmScgNmWgu3irhq-l4EcZ5KISl1fy778Uzf_MdJ_dz4i4NdpMLPooYY_GZvmMvyExtIsXpuiWCwRj39HBkqJd1scWdB5jfYyvn4ZqEkZQLTWjX29kyF0VzMjYzg63-b0ZwP-71tWxoBZqzsLwznIP3fH3SzYyMmhkTDRgmMCWcBQNT0pZU9arJToRorR7Kme-Aihnz6gOJX7HTic2nv4x8IUG_s2UGjU0727xen0Vx1yfLUZTistRFWB-PR8dzNmOI14IYBXHN_lbyNntBDegt9P83QYXNhTTrzPVddUS8PPJ75yKdEZyByt7UUJYmplCHTc3S32sKS5RnoatXMXtT65Bg0FgB3AJpRHbZTky_nR4wx36WmOCgw8meRhxJIU6yGIikQqWXcvir1gMlzNrYApkz_s3w0UX39Ihqua3LzVnfBq02aN-3dx3GyLr8NeVY7Px7cf6AmV3wdm3QUL-1bb3CWNvpEryEb96sRATsJeVLOrDoXuGK6Qtzq6cqQkcRnYRsAG9jP82RH-kTeSTeuBfnRBywOiHyPdKcRi5nQmXD9qd3S79eZY3vEN7mfCqtq8GQbUrla6MzwqaBZ2VPAnQEkR5OtVgcnkte7O9FSKMhWavR-V1YG6ExeCXqnKUk0RgBRfdCFw8_rSlpzu6hOpzee-QwghjIpVsM9TCD-BhByWUdDOBa9eoTBP6CmiFK6QybACNgEaNELatI3_QLzJf0gMs79Pk5bnV_lUYDFqHXibfCp8R_tzDVyaIZFiiVwHahhcMRnxYtCvU1wCKBd0SgukASP0lKyL63SB69LIvRHr3B8IKpSIky4VVR2DRydAppDRczJ0ORV5zdtB0oTqoMnaWVdxZ6GOTe6vb6Bc7n1gjV0wv-4QxQZrLGP7RW3jhur9C3wKL56n0T0URafmZ9s03MGhL_Bac38p6jDkPyams0GDnRrMEcVzPfP8-57_b7cZhgE0wjtJdjfGVtN6iYJwOMNpoA0UM5359ksubCxgHzU9PCiUmRTQB6M4nBYs0vvtm1mxNcl1aK7uCO__O9HIoDq-8g==",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcbae00487d18999dcd52a5af05e",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:swile.co \"Paris\" \"bureaux\" \"2025\"",
+      "site:linkedin.com/company/swile/ Swile Paris employees",
+      "site:swile.co \"Paris\" \"salariés\" \"bureaux\"",
+      "Swile nouveaux bureaux Paris 2025 communiqué Swile aménagement mobilier fournisseur"
+     ],
+     "query": "site:swile.co \"Paris\" \"bureaux\" \"2025\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/cse/invitations-salons-cse-rentree-2025_test"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/actualite/nouveautes/swile-expansion-paris-2025/"
+      },
+      {
+       "type": "url",
+       "url": "https://blog.swile.co/tendances-rh/demain-a-quoi-ressemblera-la-vie-de-bureau"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/testimonials/toucan-toco"
+      },
+      {
+       "type": "url",
+       "url": "https://www.lejournaldesentreprises.com/breve/lexpert-des-avantages-salaries-swile-se-dote-de-nouveaux-bureaux-parisiens-2127415"
+      },
+      {
+       "type": "url",
+       "url": "https://blog.swile.co/tendances-rh/retour-bureau-equipes"
+      },
+      {
+       "type": "url",
+       "url": "https://blog.swile.co/engagement/grille-de-salaire"
+      },
+      {
+       "type": "url",
+       "url": "https://www.lecrieurpublic.fr/newsroom/nouveau-siege-de-swile-75-une-conception-repensee-du-lieu-de-travail.html"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/a-propos-de-swile"
+      },
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/voyages-affaires/temoignage-mclloyd"
+      },
+      {
+       "type": "url",
+       "url": "https://www.lalettrem.fr/la-lettre-m/loic-soubeyrand-0"
+      },
+      {
+       "type": "url",
+       "url": "https://blog.swile.co/tendances-rh/souriez-vous-etes-engages-engagement"
+      },
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/global/etude-impact-avantages-salariaux-2024"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/interview-drh-swile-amenagement-bureaux/"
+      },
+      {
+       "type": "url",
+       "url": "https://thedaily.swile.co/category/societe"
+      },
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/voyages-affaires/temoignage-romain-jousselin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.tiktok.com/%40swilefrance/video/7555442105103994134"
+      },
+      {
+       "type": "url",
+       "url": "https://2050.swile.co/"
+      },
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/voyages-affaires/temoignage-welcome-to-the-jungle"
+      },
+      {
+       "type": "url",
+       "url": "https://officesnapshots.com/2026/11/19/swile-offices-paris/"
+      },
+      {
+       "type": "url",
+       "url": "https://thedaily.swile.co/bureaux-du-futur"
+      },
+      {
+       "type": "url",
+       "url": "https://ch.swisslife-am.com/fr/home/media/news/corporate/company-news/2025/07072025-Inauguration-122-La-Boetie.html"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcbddc3887d182b53d44dffee653",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJKr0PR7fwqRFzQjQJCwR7peG1dP2evyN5_ECa71djW2oNg5xZiKn9ClyrWQfqpZLqkYBZ4fWJKXScmJ25-P8Sqmj5J2hUx8Ivb3KPVF06gJ1FbdqrndY4mLt3RXvdpquinTNXLoOlY5j9Ihr5YMWzfA-ICYuHW6inXPhkHnA8iV92xZvG-0RlQaP2UBXDtlBVogIZ2zonNXuKh9eKd7qH0rItmwh-xMtdRyiBB_RbZjI3yI1FuSVPN4pPKwvo_fMp24OFsZfGYVVg14cNXMp3eWOU-7y_nhhU1Ff6SJ4s5FGjng477wrXUHbZOmeDcgakUxhcJLrRU8p0Dxzv_qIyK84QrUQYCBj1ntWuyE7R1EQdCjkNHls2-Bcdl1YWYs2A0Wq0lxmtRMzBh5wNsasuY8nD-W8Nnu8tUKLs7lSbIfGFypbEFOQCJ5IvU7gRU98On1WEj-c8ua5pZtp6RbtBAaEA1YmMRYaumdC8tLa5ZJmLXKOz_SbtJ0Z71tN1kwjj_-NG4uiJ5ycWErh3Ui01VWQFgDj31wniArAE2SOLhCw3FBhYRyts7EUgdjLfcVaMc3LF0YJeCR38N57UO-z3ZAjuoEcQ8VHFYFbloBbdFjtSoBg6wWNu2QQQWKEzkT09J--KiCLrY7gNKjL0XauRX882t9wjNRh6zpX3JP1owfuS-RSanl4J3O292mQ8DTPgx9_F4V4ZE-Ikoyt-TAxzUmY0von8N-C4vwdEaGGLzgRK_HKu2anLMfnszRoEtVbIQXUQXt87qQ4_EV_YVB5QsU-Rn0_ubYA4SuGO6wyPiUN2mJQBo4UlCvKUV_ZPkTy9C_-r59OQdrPfu0lkVwdxeLD2xkB5AQHX8Qpifr9DiFYSYk41vOJLrgdh0Rc77NegDdu3bZXtsXHSjJ7S59a7nA___SPZE_FjyEWPUphwlAwRk4FUbvkGAAdhb3GkxHnxu-ncCG71bxwc58LGO58-JoP3VLdOpakJlLXsKdwsY8YWi9gi0Uc7Upwas69gg1csiOV9kSFos_W01pAdWuykWbXusqAb5RtRfOUFaXCttii4qbTfN-_7KbDesA51e1W3cmENEKQ6ntIj45ZEEi_MM25o6u6JuMlKALvIRpCC3Rzp2dwcAuiQIcJrtH-V_frdjPTnc7rzi9e3CWSX55_GhYmyqJ4tL0CnAurEIhr0sWlp_jLnbi9urWYyQdLduGBmanPQrFYhbeU-6uWpL8TY4imaeHlYN-8bbPhTzfglk_-pSjnMxPzQOqrjuyRrIljl2jt27doIzod70A8Dr1u7E84dB7-QCle3IMnRLw2Dt0twiQCR275oPfDEhntKn1FwmTA_FlO6OTGiZual6_X78KRiTkcpM6ShYAMGMUp5DbffAbuzxljy0ru-8gkj8P63HzWrTdhOsbdTKnmXfb6SqouOd3JkpFeyu4a1wmhbXAPm2C_1oxzYHcPOmb-QEPKnro4g3n-P1ZqSF1xVjnxoZyP1sBqYMVxxPyvgVgJumTY=",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcbe03bc87d19aa173e3f503d566",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.lecrieurpublic.fr/newsroom/nouveau-siege-de-swile-75-une-conception-repensee-du-lieu-de-travail.html"
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcbfabc887d190b21898baa3eefa",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJOt5yuiFyicJujakQ-9c9NYP374GVbx9kCQqLvMShGjwXDC7-LpMfxvCES-cu-NrBKU4fr9ZNzdyJ5foMFu5QE0AtZ-tL8yFTSmWdLD8DktNT2I9r1vFrARc2Yy3ziNYOTbovXdNmRVCNXXuqqpPX0wlEQyzr1S_LTe1_SjeHKqHKdVmDsribZJfGOyhLm7NhllhHdzUQaSP6Y98zVzuVfzyQnIcfetT7ZcDE67KVcwxctHCIaUh2-dcr-Xq4XMKLEI77qk498SsK2O4624yj0oRpOqi2F7rwVkKxynh3L4wi4JnSiqVYnRKSQ01ZapZbjlYE_OzsMTN5UpJja4t55Dp4lBrc421iqHJbNHWAJX386NjmuWJqHQG2HSU2CoAJ5S2WHorx4CDtZIi5zzwG7Y_dnQn2_X_HfBKIQjDL9JXzmjPAGt0IaSrnCQWXtYoJ2wVM8ybvDXPscQLZXeSeUbbU6BcO9-QnsrR9Am5Bzn7MbwRleZveA3ANUh9l-T54SCxm-mnyzdVOCq73iF8T_lM91LcrZ5iIzxLuM3eaXKbeLf94H_k0DM6Amb3FBIqChhAivGxZDBdntg3vqjqqWwGMOeAwf3NL_s2nxP5jSqlsuFCDDBscrYZniP0-zbV62AlsYfNR5_j0iT9Ts65tqH7s8rn5zY0evXynkesSVgzqhsvJkWS0V5p6xBiP8G7EHUsHSqtzrxnvmrxUF1ksDuCB2wdznv1TtJUa1gxvpmx5zGR97acYx8zNNvdIFTfX67mSt5u2b08SPlx28WsE1vr4eODHpgPTRouPbhsxc6X-C9TTBcPqNhHM5m0vcwh2MWLBGuy7kPwGGhmUjZAScGraV5fMbAi6FnQJ_GWdPxB9xMy7BikWMYfd0IdNcJ9gShwynM-M5QOL1KouKqOjlL0xKbRFb1F7Dxpv7cD4OUg5w8VcYTEan3gcN-Wn2K-60rYg9ApnmY0Vr--Khf9ZObwC7g0k59DhJsbp5WbdWZJmrcUPudK5pCiACPhXcVR3q5gKmbE7q-QQA-CxXcxWQhwKtlPqDtJ1i3hmU0qz8Wclxu6niJCxpCa6CmtQwdBKI_fddW7v9vq_YGvAh0jOxcWJn0O23dh1mnulRzqavpmCOA6NPJpUQSdPyb6AQO1uBnUzFxYWlqRZF6LSSHnTQJtIGQDUx8AIgpZ9C67uRklwZJA4Qd80F0ikXlylfvrsb7teGd3YRom0HuxLXqrAR-Fm19nsLqk9jlHixWNwNxucNWXtT-Z3Lib7rQr9Dk7XMegMz6m3PnagQEfKTNKkNyoB2DCrTNJzLQ1VIyi5S1R49NXA8umBOPidrR9UlutzYQS4x2XzV5cisPzEhJoMBIDxGfBD_sX1vtx6eODOyMhMIoMyJoTv2Z9eY3t3ZaMkXX4xSUF3__7JtvlNyi11Lzj2TDkcxGw_c3WTn_8bBps=",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcbfc3ec87d1b46f18f2e5014f64",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/swile \"Swile\" \"Paris\"",
+      "site:yemanja.io Swile bureau Paris mobilier aménagement 2025 2026"
+     ],
+     "query": "site:linkedin.com/company/swile \"Swile\" \"Paris\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://yemanja.io/projets-amenagement-de-bureaux/yemanja-amenage-bureaux-swile/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/interview-drh-swile-amenagement-bureaux/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/projets-amenagement-espaces-de-travail/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/expertises/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/amenager-bureau-hybride-2025/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/la-transition-vers-le-flex-office-plan-de-zonage-et-mobilier-adapte/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/impact/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/projets-amenagement-de-bureaux/la-source/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/projets-amenagement-de-bureaux/yemanja-amenage-bureaux-c12/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/indice-carbone-pour-mesure-amenagement-bureaux/"
+      },
+      {
+       "type": "url",
+       "url": "https://yemanja.io/gazeta/la-demarche-rse-de-yemanja/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcc2b0bc87d1bde8f0aace9c48c1",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJq-GTua95DeNAleCChxsaKxP4EJ6vA60hrKYsLGQNEPxJA1PB1UWN4luW0MXKOkDzIgbDuwJKIgJ2qgnzzXkYrfb08Ku-9ftO5mKrT8cAQDh07vjzH1gPboHMqcHbqZQlgsm6IPPg_n2RKxMVIzbrbSZwaAUyCLtPNr7dd1IxF6a6icdWVZOoxKQMJsKO6N53gxcu-E2yDciNV8bXqKWebnjqNgyCqtzA5hdHvtSpSGwhpjMhKegfQsAdHo1GcvdoAOn-yXyGnC2wRDBxOJgbDbBvfNcfNuTHKozn8tfWJ6K8CfPEtLCUwzsH0h5PV-duV85TRr-cl5rfute5gwKLXOLsaCvtec5CBpdB7vne7r0wQBiVLAysgWPJqaL2teUKAxm5-fVag5qTwjwOpZS1vMKDkbd7QbDu50lCYYCPkKdL1AjC2wHOgYkHG9bMqz2kLrhpA8NSbHbz3B_nLpC9rgoalL-l2vrICSsQaFm_04e3sMYeTxYL3UeOqva6hKw65pfS7VjWrTYbZOrheMPKqEEkgXfiviK3ayn1FXXfxJWdLXuIhQKMAu9NVdySXX857ygyABeL3xrYClbXvYbkSnT0Sm6fvwtNUmId-xRCPkpQVkz2jRAozfRtu9nDMP3NRWK541aOTakv-94WwU_nX8CMBb_P9ZGeZi1CSQEpGQgoJMYoroLquHLu_6YeXlHFpXzSOH-ZL9BSTUNOCEZCV1JVUrxQ-JqS-8ucLp9xJFXjADzWX-qZPTNBtnHvYT5TIhUViOGFAapipYa9oxMk-5sfB343rV0tGnXvbwFRDUmC7RhDFIE9ZN8aRKTUdc7Ii_4uyyjIzmG6ETgKxiBBvax-PW_owna_rKwgnfJTOSYF2gP_s_oQ_aLyYlmOLwVxK2ZN-2MzvsQLTIX31Wzpvr2DNNA9Yif4thviOeGdcYgHGU6f6wp3xtS6sW--Qus7QWIwQv6j026mcTX873Sx3Me1dS3KZOe6jLfCI37w_K3rAUdzFqD-_gNUUkuaVtEY6js1LYdQyHCOuFnXtw9L2-y6a4Q8naBuwRHJuuEVt_gly0T8_B1YCKIwr78V2iagNzmMul4SSgIcG66cLTrW2pMmLyLCw5piqmm9lROBhvW9S3bwEcxjkwrcKTfxSEs67H7PSZv6Q6KWQZa087XwKz81bXFOs5HO5-p_-WhXfz2kyq_izEfnjtBbvKO4i4HKZPmBnTgXBvb-geJbhfeUrqJLCVHtVAFxXGa7FJ8eAzzrjJD_hkK90d7ox1NBaskej96Pco0Uzba9f3t6LCm34U76c8CIYiTvkJNTJN6_patJG4H4E5rH9wxLcGsE_sqnpjCXDcHRApLjifYyEiID2yk6MQ5mp2-2_qlQLdxbhgwOxcI630zat_1K4VlnIakkHAJil0CcpCTTBRmdesDdJ8c-qjS9cQcDTxbe5rJSb63YNQrerB0p5pnMPFRSbWqe",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcc2c17087d18e522952dc03b2d9",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.linkedin.com/company/swile/"
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcc3c5fc87d18c1fe66813dfd0a1",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJtl-sOPzfVCFKOZo1_yzcxLGI5vN3WOMUXeWV3D5xCDQuBHp7P-urpKCeE60RstkU9gpwdWWdZ4-0mYm_mfh8fti-rgbYCN2CNBLnDc1lfsFN22uudL5rvksGOH8M1Jej_tblRND0ukJ6bi40POsvM8b1sJ6vXulDO5DFRkoZRX9TYBT9TEU_PSr0DvnqwptN_cFhD48m6_yj34sFSXS38jwRO7C6O8ql5Th1PlQoXVAk8j5ghFoMLLgmOULA5EA0g6tl3DLEgdzylaJ4EMXnCvKPYM778Q8RoHucAO5w_PXetdISNsO-IbpwAkKfFwHcRsBI7zZxDMaWrGaMzVA_1g6LFOgTUdpk2VGy3Ww_YUbvpqGSD016ZV0A9rUoTX5Xy9S12JENaU2plbeOXn_F80Qp8pQ0sn6IK0HS125VMKyTz-0fIfzrY3dqQA6ZlBxn5W34QuSZvaCRoBp3Odq--EEZIHwKfNmZAZb8rR7U-sARz3x52W3hFa1si0PhGQpgGCTVigM8jmG8vGUjcyYzSO2_LVZuWCet1W4r7eJlF3igvOVlNM6lsEmbrZUI-bNzFgkM2RynG7jPecwkiI9JYl6vuuHShX3Mo8pG0hpeZQyF7FgF6m2uYQYJMGtDum2nsyr9DPVBy2b4Fx6UGa6OuHrmH1Fjado9GxhhuOXTPZmLl7Nnof4I7raSRyASYMX7uZ4KPn7TrwN-nDVpMgMDNcFpZ-1amKMbk5VvjdhvS4N5ST_rcp2PilVE0FmwHo4IDewVOk5o9sZ0ugS3O9QJHDGaARCsJO5b7o-33xTm5b97npSyf2w1rQObGOk9yWLJKU2_5RHS-dyxykK-lnQG_6xVROzxMl8lD3IusolJqDawMsZJh6DJT5tsrMSiKqI7JrPcZ9FKA9BkC2X7yo3KyqRyZZUgAPEcyRjuWutWxPicq3sAmVchq0pcEN9sDUBBG1GCaJ_bG739ajHd7mrenMUYSx316KG3YCL-X110ODQSoohIK--HIMNaGvUYeTkSgYRDwLJmI2vHOhVRBpk37FsYd6d7XLG7quHdQMnhKyez3ZEtgQ1fuVxwcADHZSIKWy6kvW96wIUS6Y5TGzH10oZWceWs_KSWHwjL26gtFjpo-c_D7IJQrXRKQ40ShimBHGIQnCfydwJcCP6z5TXl6mK9sGq8nqAFOmpYyGml2WTI0yyBggVkNyKyF1TKa7SPOUSUfaxlEOU-wxGSLm1DhXTSy_gaD2fHyQGx9FUdMrNOJ4_u-p9GsNaWCHLzgYFUclOkjJd33yQEhSfjR6SmmlAqzdUSPv5cLYy_T3A9HdDRKnapcF0T-lqmIJP4rOCJd1A2414UjDeqqRtNqJ9UqFCb5ln1dHStDr0GXytn8RHWgYjUYMik4XRA_JYcYWnt32hUkD7TySu96P3febsZAyHBTeoZCoH3ulW3Jmbsni5A3dP8Um9VDS882SKi6PyCrWcAz21GtUZcQ5MJXBuckIXWu7KHP68g23umkq_vA1NPA5hwZnGsUQHLBIUqhrPLVCnKOkJ6RCz7Ebc0wo4r6_G7wx5_Je21b2L3YF0oFmw=",
+    "summary": []
+   },
+   {
+    "id": "ws_024260893e4ed8b7006b1bfcc40e1887d1b9d3b0b2a2678874",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://heynet.ai/companies/profiles/swile/89334"
+    }
+   },
+   {
+    "id": "rs_024260893e4ed8b7006b1bfcc533f487d1a45557bc49da6b62",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zJj19gmJ15mftrytgfQESia1aS0pdKfsYuivLQnz3BnNagL9qX8lGnJAY2cJZl_BLleSwIspKuzo-CuAHzn_F5BW3ozr1ehHvaVBVQZk8A5tQwx5aytcppg2BcTW_K6isUWiRuXZ6uxv8qSGIyx6P8ZM33rqZKY6GcjnOcqfNVzYO3pjxWW9DauqgCfw0CEYNqMrUjaFNNUKXBTuC4RxnEUvf3wKTqkwoUIdZYHAsAqvl3YiAiuPN0Ao6aEz5AZ-oIJPwbO9yLBgb1EFnro88RO375lWCA_IgFmdXHc5bZScPAclIyavkyCQhHMgiHjQDBJT5hjOR9W40bfngvKjIOjFOdHjEOebuDWso47y73ZdjuFIe4BGb4-3ZIfiDu0ylqwRPfAW1fjbcTGKvp_TZomOECI-WVYC8hPhHuvnM7YohAllwh9fW_pRGXMFlgVxHfIWoiO7Eia4ykqitWxRwvNCmer8jHHeinS6dv2lmi9ebBC4vt_ho4_u5Gt04fSIglMxD1yMP_5K51SYaQzjuRs6zaISYAhN9KzZZPQoupegLAJiscmL6fFULBzih8vpxVnvS_Eppwa1EuVJR2uiprRlBv_Sq2H6s0oLBcDi8BGCeY3wsUjlYAVcPQi5G2tjY8H0il1mcfISURFcfxVIlgwjeNLfp_8-Y0gBcwek0PkkbcyufhEs9b7EskaDsl6gdVrFcmECzpqiSuqE8m5Tp-VRB9arGdqZ4spPuHgVH5j9irOx3kjLuiwbkrfQOYnKkPuiGEWcUAdAVG4QQhIRN62lXR-4zX9LVbSnZfvvstlLyBFMN8u2uu1t4uVDowXMLKnheQ380A3d-5NgsQvHl0GohQaGzf9e50inaHatfX_ASoR_tFZzTbKeo0-vUcYyqX5RteBrD8gU2fX2YzRMJ1bT7MFqrdlwgkr1_91k_s9xhS61vSmDwZUtKh8d1Z1B3cGO4V2lLE5j-5iiycIFhkClUJojWqrXNLuCuuh4CySa1O9lB81w3rDafn1V4RUnjBIYyHyhk5_sxHCc7NcuK1QAmJVKFTbybfhVWEEUI3V-lwHdTcWMtEFYBwpQf1oiNB3b_gt-LTKd_73PPdGVSBPhn6N3D6-gDeXGZS8PHV-HHnx81WWZ_ke1U8I8bNJFMOXQ2uLwgf_TLthL-zqCshDG9Co4ur5OigqI4-h4LlHdSRF8zeVJ-Yq5RgjRJpv7C6suZLFgFL2Crr6DSbBEOUnFBnJdDR5MD9_ZHyzIIhdVyjApDNGI7_27XOhfTuHYX8kEPtylsvt6R0nhbgSGLcAx9lNotETZ6XnZDv62VRujvYAmMGKVQ71j-E8H-mgnB5sEtV5Wlb5onpa4S2H20bjj79dtygk7amELUgOemnRQ9al-t0L7_0R7IAqEezH7ML-7-2R6d1oyBwBmDdX9kRcfHxbtXqosn5Lbu4DthFuHyrFSt_1Y0n-DX17Y-G4hNqoHn99CC_-zSis6H0AXE0YRBvE7tAaKDf5I9YWBv2sellYmmknASQovZp7Bw9wMbKtgUx-FY0G_DWS7OnsIi15-X_oE65q5Q6Z4VeZvXywRUmnaGWz5_3D2ZXqeHYDbjqsvG1dhmPvjOmOlA65hnxnjZizonAOT46ATml-NB96yQc6Lb-YK_sdbZpmtaf3Nhl1nGc9xajGLGjsSggG_UZNt6JJ-t9zLEPyUTpr4z0G02l3op8eDsughCIumu_jb4GQ0PtCpJAU-exolVT9jrbUW5-WbuUENSm9-EZl56zHCILfUoCluu_xb8rJ8czr8qQYoTClsxX3Zgs2feVCOFAOoY5uFjHDqIRczJdDK3_h1sRq3d5lzYdmh8OMfPDjRXGQF35FS-lb-__2d_AW9Z1Kl14g1Qjdk3jYB1czPsklbBVZS0hYjllrTGnB_JHGA-vl3fGlm7fgi9SwaW10Hq5N2mD6KShjAC4aTTeTmNMn5QHov0G3HDsHnmc6i1zHPwB3WDTyigHQ1EmUm_DHH-FmYBLhSDfJRYEvhboKI0JrBo_aOiZJs0oLoMWtFsekUUb8nScpqlGhYxsGdqHw1RXFFsEy9KCMRsA_lbPiZ_W0s51eKBF2wcXdKmBtRyMhWFSX3G8UD9qfcGJ3BbF-LVwY_G7c-NPUqaUODmJveQQ5-6nM1sMv4fuatJvKD4wx-o2SacCV-uH8-V7eNfmZEJJPrkOXFYOwWChAHbZyuB84LIXdpGfXauaaJjaeSKmr5xJRF-U45ntkPpRh9t65DDfKjfdkZx8-3H-sm8-vF5Jj1Hc69FW7v8_NMD5GuSxC0D_I_eoK0u0TQYgKKvNB6hvCUoldf5dw55HRCfB7hWKg0Pm12pWz0Ma21J5rE8N7WqJvOwlsXJfSGyeY-2C2q6i0rK2isYdJCDbYTy5MI2MGpW6DEqttC4oMfKXiO1lVxDJHKh8JcbR1O-T38gDmZAUqO5mgwqbSZ6WnpEq9FJR-pAkkeoOnQjtKtMKtt9ylEVISBrbIBU4LJAmA6LB4FId4XDEtlR7iAVZHmJIvIYtqrrzaNRBGAyXYzStiE3GPADnosuhIVhzU8fP2703xUQXSr4Mh-Dud89yNgD74vAviYCRacB8TDOrc4VE6LLgw855xZhs0JP-GCnu8xUdtzNeE5AQKzstFya0v4jMIefUN34mverpuPymCwQ_vZJOWMjJcN3gaRjDaOhXnnKvHQzAA5YDLfC0AAbN7FEBhuyZe52kv100i5S2ZzutgddGRaZIQCjsAitGZB-ybYuWCL57B93F4pXJMWbjYdv9X88jnas=",
+    "summary": []
+   },
+   {
+    "id": "msg_024260893e4ed8b7006b1bfcc6a5f887d1b6aed66f69d0de9e",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 271,
+        "start_index": 229,
+        "title": "Vous voulez venir au travail avec le sourire chaque matin ? | Swile",
+        "url": "https://www.swile.co/careers"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 869,
+        "start_index": 834,
+        "title": "Let's smile at work | Swile",
+        "url": "https://www.swile.co/"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1178,
+        "start_index": 1099,
+        "title": "Inauguration du nouveau QG de Swile à Paris | TikTok",
+        "url": "https://www.tiktok.com/%40swilefrance/video/7555442105103994134"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1738,
+        "start_index": 1642,
+        "title": "Swile | Aménagement de bureaux par Yemanja",
+        "url": "https://yemanja.io/projets-amenagement-de-bureaux/yemanja-amenage-bureaux-swile/"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Swile’s official careers page confirms an office in Paris, France. Its legal notice identifies the same company and states that its registered headquarters is in Montpellier, not Paris. ([swile.co](https://www.swile.co/careers))\",\n  \"match_source_url\": \"https://www.swile.co/careers\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://www.swile.co/\",\n  \"website_source_url\": \"https://www.swile.co/legal/company-details\",\n  \"linkedin_url\": \"https://www.linkedin.com/company/swile\",\n  \"size_value\": 900,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://www.welcometothejungle.com/en/companies-v1/swile\",\n  \"positioning\": \"Swile provides employers and their employees with a card and app for employee benefits and business travel; no price level was established from the opened page. ([swile.co](https://www.swile.co/))\",\n  \"positioning_source_url\": \"https://www.swile.co/\",\n  \"events\": [\n    {\n      \"what\": \"Swile announced the inauguration of its new Paris office, describing a six-floor workspace with terraces, a food court and an event arena. ([tiktok.com](https://www.tiktok.com/%40swilefrance/video/7555442105103994134))\",\n      \"date\": \"2025-09-29\",\n      \"source_url\": \"https://www.tiktok.com/@swilefrance/video/7555442105103994134\"\n    }\n  ],\n  \"current_setup\": \"For its Paris office, Swile engaged Yemanja to design and fit out the workspace. Yemanja reports ergonomic chairs, custom recycled-plastic desks and flexible meeting spaces; Tiaso reports supplying modular partitions installed by Pro Concept. This does not establish a supplier for all of Swile’s workplace equipment. ([yemanja.io](https://yemanja.io/projets-amenagement-de-bureaux/yemanja-amenage-bureaux-swile/))\",\n  \"current_setup_source_url\": \"https://yemanja.io/projets-amenagement-de-bureaux/yemanja-amenage-bureaux-swile/\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 9
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 33181,
+   "input_tokens_details": {
+    "cache_write_tokens": 372,
+    "cached_tokens": 4491
+   },
+   "output_tokens": 1062,
+   "output_tokens_details": {
+    "reasoning_tokens": 583
+   },
+   "total_tokens": 34243
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

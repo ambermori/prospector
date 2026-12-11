@@ -1,0 +1,1090 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Manutan - public research example, a European distributor of professional equipment and procurement services for businesses and public organisations.\n\nLead, from the list we were given (unverified):\n- Name: Pennylane\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify the company using its official website pennylane.com. Prefer primary sources; do not infer a vendor or buying intent.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0bcc62627cf6fd9f006b1bfc96087487d1a328afabf32de27d",
+  "object": "response",
+  "created_at": 1796996246,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996273,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 1755,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 152808,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfc96b96087d186e1082531ad177a",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxY_BEPkH_bZTPFwYD3UmVmsEYf4m3SnU7c6EGR6i5DCM7aHz8DyRglMWsJn9HeJVpWBpaPuUbWTN3W-ulEU8u3LOsErkF-tUVpycv5DZaIF6sukdbWFgyWPSs_7q1FJSFRSFPmCMv-w2InCYIae5DqJzld5zqSrm36gSwAUjJ1_wXPSaeDBQ0wd46Hgxc_C0A9Caw5wZ64NS9L5663oRr6DMuaRIG2uwnNCyHVHk9zamFFt3l7gSWhVdGHBHKDK_1QrFcJ0pNE0nBm4vuSk38XkNewGXlVjznMwEU22QJtjfEq-V3rYkeRk8a16rP0UXGFoqPw2eFI0GAi3GKZkRYAkiWtbnctAOL0sCSwgmGRtI46D3-J_k0jMQQJaSa2zy1liBQED01aVxFe_-q-Ow4HO9YNoioQbfaMLc7lnu4LAhmW_R-dM6owpvsumGMkLiwHtYnIp5aT26zP3sj7CBxkg_WLwxmESVhH1xCsevT-i5ZRh4cudRtjMBB49J6Zl7RhqQRY5wGVfkatUNDS11Bf7DFX8ALMGWC8eOsYZ_Ej2135tGHbu0A3_PAaiF0fPlE-ZBZLJnJujjn9-Qvi4mYUFzFK_Kho7Y1UhKm1oprAFend0zH7hbEOojTQ_rcBVbYCXShf8aNJZTWgh0FrE7AAtQelPKXP6reCWAUVMuqKnGAq20ZmrHH9QUBZIrQ0tNgjwjKgj7Kq0zh9ds6vYTQWHrjzcbY6S8G-TJGUHNrFw6XFM7hxUMwdnHWqANGwJ88BT_uT3OehidGKgy7dXjDPO98lu7wlgQUpbMOstcQsPfj_uZ09O3B1AuGsvpyrmk-b5UuMGovodh4X9HbZJDxr8cYVo1HM2ETQhE4f2T6xTsz4Uxmvtupp492ASyMJ9jhmC7eNX2lYqf5pr8gDkf9dc8mV9S7-VSteURSAuolHHh6GLume4PwGLIveV1tPMUDUuaWYLUrEqYB1RJJ-ZHRglR5SdvcZzbCVMsSWGvvcssA_0jg5zExiSpHLHUHruT4TGSjTDZwdahLj2wRcU-x0gWDNT_DBrxM9vMk9Pfk4RGWMRqU2kCYfQwokkZ3l4d-7HmmHlB0-3-he8dj0vE-QY-XX8f65yHN4JTw73GnE_Cm7Zlm1EU-Hkzoe2FI2sl79jwOw1xD8WVAuAGsY2ZvKnDB-bgdcQraOCOHDbgQ-qvo-V7Nn0V7VsBccOw4W223IroQH5SudA6MD9sFiWi7WeluPsJgIB8Zx1OUHn_Nv8rukmR1ge8E_vSEDONVBFGczsOPwVaavuyIc8UzFtrxGCq_af0pZaO0QduHGBL8hYtD5782MYssgWUs7vUD8okig4JeM9V3DYqgwAfD2OsaCfKU45iFgWDDRa66DGsHGma3QNFDs1kkZvdHBCdMFtzJMzWkxiCzIeukMxDFsq_mDbu_A6-NeP8IZLMRqqWsMMBt1uQQSFYjUFZMjbLFicK0ydPHgMciyD839FocXTIH7rFNU07K2Mry9Ae7WmazyyRPxoKb-gsJ8NMU9sK4gnD2K_PNNrxPTBax8ap_N5696BwWzsMb5Zu3vK-dxQBEXSb_mYNLH81NwXlPmda4lOKxMuFih_OTzEAhwuB5ML3PjU1zX0XHbKkOKjnG7kQtQFQ=",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfc96e36c87d18efed9768760102b",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:pennylane.com Pennylane Paris employees headquarters",
+      "site:linkedin.com/company/pennylane Paris employees Pennylane",
+      "site:pennylane.com 2025 2026 bureaux déménagement nouveaux locaux collaborateurs"
+     ],
+     "query": "site:pennylane.com Pennylane Paris employees headquarters",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/carrieres"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/pennylane-news"
+      },
+      {
+       "type": "url",
+       "url": "https://academy.pennylane.com/mentions-legales"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/contenu-expert-comptable/migration-anderlaine"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/revue-du-cycle/revue-de-cycle-mai-2026-%F0%9F%94%84/38493"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/investisseurs"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--f%C3%A9vrier-2026/32896"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/contenu-dirigeants/role-pour-la-fonction-finance-dans%20un-groupe-en-croissance"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--novembre-2025/29819"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/lp-daf"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/revue-du-cycle/revue-du-cycle--janvier-2025-%F0%9F%94%84/12063"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/evenements-comptabilite/invitation--rejoignez-la-1re-%C3%A9dition-des-rencontres-produit-pennylane/30550"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/pennylane-news/annonce-levee-facturation-electronique"
+      },
+      {
+       "type": "url",
+       "url": "https://academy.pennylane.com/cookies"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/actualites-comptabilite/retour-sur-la-1%C3%A8re-%C3%A9dition-des-%C2%AB-rencontres-produit-pennylane-%C2%BB-plac%C3%A9e-sous-le-s/31642"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/946510-exercer-vos-droits-sur-vos-donnees-personnelles"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/dernieres-sorties/derni%C3%A8res-sorties---novembre-et-d%C3%A9cembre-2025/32401"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/support"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--mai-2026/36975"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/event-facture-electronique-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--janvier-2025/12066"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/expert-comptable/congres-national-2024"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--ao%C3%BBt-2026/41983"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfc99a15087d18f419b5fc343a2f9",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxCZgxddQQSbAMBVmjAMDOsA5UX_gFr_rWrquKrssWfLSduYGOSccxwy35EJkdMRGbvYC9cfKfV4yeOSGwf_Hjpl5e7GLonoo72Oqc4BZeH1sPNLxoJFB6dWZmxRUGeBrwGBHEtfe300Pqw1ixKgmz18kD059O5QIHTyFz0noGOIxCPC8QhIgWBluWtzaR7pLpsEiemz430ABQlH8m2qriJGKhdcKsZOYDXd4G_O5huUSosg_3OVjpIFV9eVgT-BLm_nlKFVtLBSh0HrPAMt6aYxLK85nBo6rrkcV-QzgMYtevc7h_W5OKOevrld50bcDFw4MwvzbU4WQBvOdz_HorQfOnHZwWhZnufNNFDbqV2-cGZK8iqyQkBPKaPcn5chkV-1oCEYKNXFvsjbXt24-PzIt9kRTJfwIKv1NGKyKqQ3dqT7GMiHRkCOL73OC8RhryBy9cqbREFioOsAaiks8fwLc7nZTcOsRSMA3iz4d22b1Bj582xed1ggURioe70XCnM4HPIuAqdz0wrD7VsAscply87aE60Sh1Mh6PXtOmZlgbkjBt1-G8Zb_h14ZpYC-1DiwwTvdk1XZQqmsElgCYhAuSO7fLjk7ecai8MWW28Oo2CgXC0XJz6Rq0XFsXo87XLkCFL8tR27LxB8-zQTlhv1lg0oAsdl9WFmxPgWnGsB1AAWVG0GE_vPLAm8vZJyPH_coRuN8EBqVPunXdO0OCqOStsD-mON9gq9liPyO3hnyT7dpZYtivhZ4Y0TjUDlBkzQ4JaMA0ItSYkWrB72vFQgYfsGYU95mDIps3IVzDdWUde-38BM6zaFc40opc58FlbaeAIQRXHPFDQJmAfaazcjkbQpUwPCM1gz8KuD640uTGfmuPz8MWYkW3njLL2fHRxFpotHk3MyEAY_vh4i1a7C_J4csv8W-_Ry2tWGrshqVd_9EcAqHCH3MkG5Hzztac4V9V-V3seqEIT805ZR82wAMRoqSE3rNPbvSwMbHt2JwyrEeT5Vy-_swUoIFTgHA71ZKXw9wkHc2_QJnDdyBIvn4ZNkrjcmyELewyu1H9MWGLODhzYSIJ-zObeIk1Ff1vetaKawZVMUeMnIvxqf4yAeArkZANE9LCNEjI-3KxCcUuDez_z7s0pWtWSS-HmgG4AhE3VnAGykIJgFegBCDPpjIP6-bGQyM4WMkjvpHay808XqXGHFFY_h3PgrKj9p-kpJiPEtnqVjAlGDgIE90q8yKlcJDuJaLbxH8CCOyAlNU5jGfRrOcd4svXFh3qzieAr5GeQlD6OnsgOzsudVtUc6lnH_qZC42z3hnouNY0x89_-p84Df-lVWpsnMsEqDHxmQire-uD-u7vZ27c-qnxfaBKE0-Vwx9f7gD3VujzjKFdJYSuMVezT3xRWe70SReZZTU_oIrRBx31R8byKVUvH5QZUtd2dA9mz09xeDl9cCJus_oz_pos42tA6cRQBEp-c3JuoH9O51IrwHh8-xuC3PEdNBmU6F4K43OyxXGkG_yKEucwlhl_DjozM7LGOWA4kweNP5mxySY7JaZh0mpyu-wv8E90Zete0e2Z2b_ZGuMTLMTe0kWx9sbf3PLyT9af",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfc99e87887d1977e9b8316cb363c",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/pennylane/ \"Pennylane\" \"Paris\"",
+      "site:pennylane.com \"collaborateurs\" \"2026\" \"Pennylane\"",
+      "Pennylane bureaux déménagement siège 2025 2026 mobilier fournisseur"
+     ],
+     "query": "site:linkedin.com/company/pennylane/ \"Pennylane\" \"Paris\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://academy.pennylane.com/mentions-legales"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/evenements/participer/rdv_pl_2026_dijon"
+      },
+      {
+       "type": "url",
+       "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/feuille-de-route/feuille-de-route--f%C3%A9vrier-2026/32896"
+      },
+      {
+       "type": "url",
+       "url": "https://presseagence.fr/paris-immobilier-dentreprise-pennylane-etend-ses-capacites-a-700-postes-chez-wework/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/18598-ajouter-ou-supprimer-des-utilisateurs"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprisma.fr/article/teletravail-pennylane-analyse-modele-coworking"
+      },
+      {
+       "type": "url",
+       "url": "https://www.comptatech.pennylane.com/programme"
+      },
+      {
+       "type": "url",
+       "url": "https://logicielcomptable.net/pennylane-plateforme-agreee-tarifs-et-statut-dgfip/"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/revue-du-cycle/revue-de-cycle-mars-2026-%F0%9F%94%84/35065"
+      },
+      {
+       "type": "url",
+       "url": "https://excellence-demenagement.fr/2026/09/28/coordination-it-mobilier-transfert-bureaux/"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/facture-electronique-comptabilite/facture-%C3%A9lectronique-inside--l%E2%80%99essentiel-du-live-du-lundi-10-novembre/30378"
+      },
+      {
+       "type": "url",
+       "url": "https://redesk.fr/pages/demenagement-bureaux-entreprise"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/blog/revue-du-cycle/revue-de-cycle-f%C3%A9vrier-2026-%F0%9F%94%84/33269"
+      },
+      {
+       "type": "url",
+       "url": "https://demenagements-bureaux.fr/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/431200-questions-frequentes-des-cabinets-sur-la-nouvelle-tarification"
+      },
+      {
+       "type": "url",
+       "url": "https://logicielconforme.fr/plateforme/pennylane/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/220620-commenter-un-document-dans-l-application-mobile"
+      },
+      {
+       "type": "url",
+       "url": "https://business-times.fr/pennylane-modele-tech/"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/220161-gerer-les-cartes-de-paiement-dans-l-application-mobile"
+      },
+      {
+       "type": "url",
+       "url": "https://keyzako.fr/blog/demenagement-d-entreprise/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/pennylane-news/annonce-levee-facturation-electronique"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/investisseurs"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfc9d11dc87d1acbef90103d7baff",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxTOmL1YrTxPyF0D51xXaIrybyF_qanBe8IiCjJlY4Gs5B-BXQqv_FJ0GJy1Gk-Y24LbjKDzqktzoHGzj8lBKnHXngJYnuBAq1jRJzTCc2wAHH3DRRb6RrpjUoZmm1bor0xDktXmoP0Au22e71ztSnnrmpulHwEvTR8AlUA58qkDSI0lOsjUnjI2J0SMsvk3COfwce3on5D0qJV9NdfrFvqgIfZd9ycaYloP0215Hl_FDnsJY_CxCWC5V-N6in7ZYwGRaFWeAeaM9srT5hCbbFqQov3tfJxuxYPFcsC9fsRy6-eWN7RBcPO9_KlZk9dr8hs-6NqnHBU6TzNVYcEighR1a9vPnhzAXroNX5JkXdzyXzYnhwD0tCVqFHcekkTPvxH5L2hISZM8HOyJQf2qyFe9bP5wXyOtYbVP3GapQ1e87pA12jRJNj1lZ3SRHs5VRVk-Yps5PDc-9GrfywT8F7Wix5nDsI_RL5n5IymjUxUkSv8x5wHbY_GufLZApT3-zPgltj7k8D7CUaUIP9XZRn_lEMQ4DhwueswzJekTuiUgL-lf629ukNNp4mJVzDYzMy0xpbrvEJrLzdAnGmXBEFlkOBSsvm3BwUR8gXSfxPx1YBBQYdOewiBoqiAXXj2GbZ0aSG3tUUNJxhchI92sniltWApSlg8Hl2wgtvvevCfCiWWgAVb2TzReqF2UwHWg1wylIFJohQ-ktngQvu4eNApZ2BNVrCeko9C4OQjx4NAUV2WmO4sChjNe_jH5ejLaec1R8TS39J5bFwXd3NsOb1-sAvgA2dxCxhgHLCB0S4TNYdKs2Opkczo-0fbmmCOayUgP7zovAj02TEOPP0QAzMHM_o34pMIsiU2f4SE_DuXzPaxSb1R4zlt9kaK9IisSOH_qxG8d67XDDCaxDyzN0L7c_lacRvu5d7jYxhBXh9aL_Lxcx4pxIYZdRxqQNX0OoRZk40gQWtJWCOrUNVefHi3SFYyrb3ASvRTOmLONYWUpGvwutUTdyrayg-Dtk3WFwn2_8MdpoBa8iUo14hop7TOuuePTvbgfYtoqZhYm_KJQHuEAdQel8fd4LJmhbo-0RwUkFizpZ7t913e7NP1rH1_kWc0F2aJY8satOqCBKl31JfzzyrTxIXg8dVaY2D-iLSe7rpCRyUZiI3hqVo4PUaPcwEwBqGCjhtB89UPIn1RsYP6OfJJgbS73Bms8nXcVCsWCbIN3hRyp6_whye3bB7FN7d91z5UvR5zy7Dr0JJBvqkeLF1_gtnc-UeKfrLjnGzhYcQ-unH_yyPDn453-nGwIAl88OMaIvUER52JtyQbJoP_PaGkdPus2nNPD-1AXHu7yRSqJSO1qqI_T6-RaiU4CaQWH57zNvVGVMQbOMVTYKU8Pcd76r8bfgDGESDsEPpK3usLskVtsSplVEKraTyKvPqDVtlzYqZ4PL-6VfFT4qN5A0-2ShSfPMC5N9ScpaWOhTqI8IvmjvYGucXbWYVnKRcrCrR91eKPY79FbwT4aw=",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfc9d29d087d19dde8c47918bff19",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pennylane LinkedIn company official pennylane linkedin.com/company",
+      "site:pennylane.com/fr \"salariés\" \"2026\" \"Pennylane\"",
+      "site:pennylane.com/fr/tarifs Pennylane tarifs gratuit essentiel premium"
+     ],
+     "query": "Pennylane LinkedIn company official pennylane linkedin.com/company",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leadbay.ai/company/pennylane.com"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/562226-questions-frequentes-des-entreprises-sur-la-nouvelle-tarification"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs"
+      },
+      {
+       "type": "url",
+       "url": "https://app.fundz.net/companies/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/investisseurs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs/xlarge"
+      },
+      {
+       "type": "url",
+       "url": "https://usearch.com/company/pennylane/overview"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/pennylane-news/index-egalite-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://platform.softwareone.com/product/pennylane/PCP-6532-2947"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/contenu-dirigeants/stack-de-gestion-des-depenses-d-une-start-up"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs/large"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/contenu-dirigeants/role-pour-la-fonction-finance-dans%20un-groupe-en-croissance"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs/medium"
+      },
+      {
+       "type": "url",
+       "url": "https://craft.co/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/18582-rembourser-les-notes-de-frais"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs/small"
+      },
+      {
+       "type": "url",
+       "url": "https://www.tcv.com/partnerships/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/fiches-pratiques/tresorerie/quel-est-le-meilleur-logiciel-de-tresorerie"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/tarifs/capital-deposit"
+      },
+      {
+       "type": "url",
+       "url": "https://www.employbl.com/companies/Pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/18701-connecter-silae-a-pennylane-comptabilite-internalisee"
+      },
+      {
+       "type": "url",
+       "url": "https://meetfrank.com/company/pennylane-2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/fiches-pratiques/compte-pro/le-comparatif-sur-comptes-pro-2024"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/actualitess/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/32294-modifier-son-abonnement-pennylane"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfca36b9887d1980218edbc989a40",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxjpHRP834Y-wDG5txbJVQw7SCjrKhdp-jF10HIUzZbbJrAaFS_RaB-esgEQTM334EE6XAAwNKvw5U7n1pitFhOWmZwJ6tstgMresewGOuZIIBRVdZfbIBSZlFsPpsvvJEPCvrR47voV0kFj_EX7ccd2xDvtomaDz_IrSleO4SS8HX7RA-P_EEctFiuCUvJeJ4fxN6swmpW9519ZWdkSvg9T3WaIyKgAEodn1oBC0tgo6zWZZZA3uhOv5snJcK3d8DaK6UmQu6KEtQyC397sAi_0vSeBVpUlHefH_LMwGKqY9lF_HEHxqDoXDyBWqljs8dJBFv8Vfu8gsjeEGua9ELrb89PGoPxU2eerZ9lC3WQJJWI-p8uzSXsYaVi33h0fzvBUxwVAV-X9w20wtSqogXwCFy3KpANLTM4ACuuH1llsZ97FTejBgqA-C9-ljS493OHIVOPI5kTXZu50XO8vzQGBo84he5gtc5rMW_zPMun-CF5nXJ9NFxXVR6CGzOjmRYh30C10lbO4CkQkZPaGYlBZxl6nZ07WBlcNM5JrXhcKtCegqDz-GhNtwFVomwNkjD_L7rt1UznPvDuKMfI0VaIzoJAXcyqTtbc-9BZVj7tdoA3oM18H7xe0LI1xsG3dONVSw0uMrC00ho5hPQNLXM_HdggxhBDwVKLHrbrZxlU9x1W1IQ66SkAHOI5G2IEPEJUlEt1feP1kJzN3B7_dx4e3eUK95CDVjyzgrWeiVmcsp9fzzMV0EoQYYeZhyV-t4nu39naEVvCN5p-Cbgtsrq-R_qwLmUP2web9iRvKLSFbELgwxzNpPG16YkJR7WmwwYcwtITqy7u3b6j7cUUI-lqk6m9apb2pkR8yYmCkF6wE9ugpwpDHZmMiEH6vbQ56PZCJYaRFA_3rrfryzQ_2_LW6M5tYJ8QviGb0qm6kGo6dQpx8lfVraE_p6TsbEFwziAKaPWRjjjEG4A_fA72iqzWS3HGLKaNv6e2h7izh1F8QUT1Odqggq-FNzcnNEYmZz5JhwjtMsSx0xuu2vDLZSK7yIUf3uJ74KQfNjH2OdVnnklk6zVtnA4hAcEQ_X_DnPQiDUtjGttfzRyP8vNlo8S2r_Qp_V2je60BorHJKmAM_TyPxK4vnsgSCTf40fU3tGaXGG5BU1ENPWWOTbH-wQ9B13ubLWqIz5VkZCHlseS0vFVuTft5hOFjk7dhTVpnrFNTBHeNyw70JRrs_I6KPwM_1PnIo57kMl5-D97_h82V3aBjI3GR6YB7hwB29c66O6Ap72WR9-vUkYGc9dCP_CBD1HFfUl8AOl_ADp5hbU5Zeo3qG6PD2Op5rWz8_mPJftPQPCeVDbeQCEudY5uIeRx7crBtAQ4wpXjxkItR85ssS6t69u6OBo8hEMnTwGDgmed_Cb2JS7UBMJcoeCpehDzykFpk_tAfVhz3m8IDMzgZv0NTPYo2RgEAtnrTHhRk38p18znBxFrDTXfhQr98gWppg==",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfca38d0c87d1b8bc8160cdbe3464",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pennylane site:linkedin.com/company/ \"Paris\" \"Pennylane\"",
+      "site:pennylane.com \"linkedin.com/company/pennylane\""
+     ],
+     "query": "Pennylane site:linkedin.com/company/ \"Paris\" \"Pennylane\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/essai-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/us"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/carrieres"
+      },
+      {
+       "type": "url",
+       "url": "https://academy.pennylane.com/bienvenue-chez-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/vision"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/agence"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/startup"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/nous-vous-contactons"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/expert-comptable/charte"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/investisseurs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/ecommerce"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/lp-daf"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfca5bae887d19b9fac5c5b0b9996",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxQzvNdfsK2AsJTmKIWfD_G-ffUQ1npthSzPxpSMBsBvRhtpIgFFuoVGjbu3d-UJizcGYfQskZcBJE5X2SfKiomFxXwmAoY6qSstc3EeIIotTHusTjhVmjY3cQzP9zqUFKa3ermfmHvqx444YuelATB1fT9mYEj8CRfEmpvoG4L1ti7tRYIYhKwD_kq0_nE_d-0VgLc98OlUyZo3d0pKVrkqQSgXKquW8sOCaosq3Z8vkoRJp9s6pJQcibBNALRLefUfmesdSiG1Xi8kvOpvoWKEasZQD69uy8y5uHW9-W5F6DzQZNTE8lxsb-XvrA0DFLK5Jz-N52_dnc8MMSCCici9GWUfNeUjjrQ38mU6rvKvQcdbJuJLigD39bJtNjn2hAgfUJtqiQgRpZPdvKR-ViGopy0MH0tJhX2LxD2aamhXSYGCEDXpnRfVPn3XEcuAx2xVt7tZ1lFnljN2jex6y8K6gQUINngbTvr3ewfiPWZf9MpviIbFVCPAa1U8JvHx5TKjtl0Uc-ymfNGIWpSW2ZBq4B0HeH5dAZtZr2W7N4qYeFTq3kEXJ-ptReud4EV4cMXtvdvwkJ5Avrnfo58OfNBL7amoOw386eZI7-f4Sic7MtuSwbKNUrPRtI-ph4Y_mwTnfak1NstPv2vpl8DKML-Za33VR1FrJSiD_RYAEoyB8F6xW2K1ugdgo_g2HvTrdEk7hEcnMyABsWn0zu6Wm_jY57qgX6HDl8vXbV2HmnmCSR2v49X_WMGMgNYobXjRWgw8O7a61-92VEqsyj0IFVeTLHCdFq2GUNIQgnqIrdvHhX9qY4V8C9c66EJWMTPGOjRqcpQlnv6H6p39s5oLp8D_mA00j7HdYCUWe2JQnk18BmDUxnB1UziD_UBka9UA5KvmknL8NrtilobOsoTomjyGtDY-FD0yKc6KVNbMXnD-K3EGywzEUlTvPIyYI_wIRTMEtRJTcxkpml8Bs8LM1077Xm58_OMvcCAn3HIhCxJaA0DNgkzYPmHLBpFPnOXSBCyusWojuPRTqJRIFR3Pc3mWAhGMs263PBzVSC9umzj25tUEKmRdMRgTR7mPtjUMIRIJTeaxtoi2oAEZgxmOjV8A4HYDFufXbQ4AJrcMxLx9l0y4NzeZfoIXvgt_ur3mMhDGlNOYwjl6nqEiaxZPeYdHOCX-CiAOeRBeAd6R7Dgfo-NEnFVdpmXg0Jdya6ZzXBhEZlbEynn3-l2rPymfQR2wmVV8kuy_Fce6TFSbQyTpgudpmDvvQhjJ0u_S2EMWYt06u_Yo_6vf48yUA65NX-yQ6rOmF7qVnuE7grWv8MYnrVWm85MHck_Ky5sxXFMj5CjooIuyp_B_tTKUiOXcjSscBSddDG_N2oafwOA3-HeNx2qNJfdAZ6p43n-oKn96KcZchLcZB5CoZ-KdPFOvnaUrzJz7E-ruidjMxRzluPAds=",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfca5dbb887d1934b0c04ae2d76e4",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pennylane LinkedIn company accounting Paris linkedin pennylane",
+      "site:linkedin.com/company/pennylane-finance",
+      "site:linkedin.com/company/ \"Pennylane\" \"Arthur Waller\""
+     ],
+     "query": "Pennylane LinkedIn company accounting Paris linkedin pennylane",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.leadbay.ai/company/pennylane.com"
+      },
+      {
+       "type": "url",
+       "url": "https://usearch.com/company/pennylane/overview"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/88026592100044-pennylane/"
+      },
+      {
+       "type": "url",
+       "url": "https://craft.co/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://startupintros.com/orgs/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://feeny.ai/companies/pennylane-sas"
+      },
+      {
+       "type": "url",
+       "url": "https://dealroom.co/companies/pennylane/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/actualitess/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://leadiq.com/c/pennylane/5ec29b71102cc03532976346"
+      },
+      {
+       "type": "url",
+       "url": "https://www.annuaire-startups.pro/pennylane/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfca8357087d1be021460e4a78357",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxtKVIT1WElqwG1xVZ1pW_D20H-rmaXRL4vesTGvbVZVsCCfnCTFMnCR3po6KUNlZp1wpfvMX1HD08CKag7r1xHtuY9TFFJUtS99EFkH3ZSXmxQExkaibZrgTG3I4n-tyvWM1cohA2BDqxsxeRVzBaopi3sm1wlUq4s-flPH2LsuJWyL82i1Ood_9koIqC3ETOVgafCMfwooJ0ShomtA74AIf-bYWcosKJy_Emy9DIMGph7ucvlMVbfFY6yFiW8LXw_8wcd1zVlS6ref5MK43UQrnoO9mO79pQ76bAwDvUrYW2HKRAmTJvKSnH9_UKfYerSG77qJtlOK9nLLOTmqPJssE4oLcsIFcb1h0vWZTiFY5wZTaTMN990mfa3C6UhIn6mFa4l2XTdG8uUtDtcSn0QwbbdlVdPkEFV5TmhEupdVXbeMuwwIK5F3OOpo-1Y6Ku8cFnJkislOMhcHdZ7bsG-ICtJYNJ14RwJf6VSmrx8_ZSMkf6pM83UQLe_M7CjhlFwyyt1IzNjlCkxeBsy4jFPFLO4lsg1PZcYSlkbW-nCCVOrlOQw8eemgowbscQtmumgjYf7ef0FhD9XJv4cscKR3QxPSJ70PTn-NxvHneRtyjsT7ekxty7ZhndsjH_zkhYjK6nhR2nxeYqMpBXNw-E4-0P0omCeH22Dh4lUP73PA59j6q7F_UQnIB32WJp7m3Cx397QsUqN8OAmVSFWuu2PRJyEMhoUeatRHeQulTqOUF_jOodSoYtUvaSx_W179K5sJwBU0vL2rxCdtbcWadKsyUoYYHcxnIBdTb9kJGdOPXkxwe9fGbPoapa_OpVJ06Yn3mfcm0QBO6Qz0myaW0CJPtbCZo0cYYnAkimJ3l0Qlv_kHIqvTOiYo8GhDQMNrcoe7TWy6jSVGUIAPj12cwanGnQKy0CDQPk2aJGRKK7XfHigt9RT8zxipS8dmGgErEgUHFiI47SmNNfeo5DoXoX8UdR4l57tENiOuu528JNNViq6D28gjXm20BgceNXjMZFVz2tGbTMYONL9R8nSBgw3vUUY6JqhMyP8zOjZ7yOKWQ8Jm8jE4LDvQ4wNhLimr-6XlwiJtAkHpkZjuSNfrACvM7dneGGITtECkfsffzcsH4paEcepVELlmo8iQTwS5eppfjbk62EXwE0lXJ0Jj0a6NQ-prNTla9IgVYwASOv8Sxsz5cDHy9ivituKfWtcbSU8tCxJv7utA9cPW6_NBTGnsy2CdNN1fdci0cLJFjuPz2LJbsU4XSD9oPTL7U5UHApM2EG77rXomQbIYfo_xK-a9RbtkZrFBfSOzfsj8gd-S3v7uUVsTXIRYmJnl1LPZL-zqI8__wXAjq9RLcNJ5X4CYs6VUc-ri4IsYwhHfNJAZpCdTEqdap7zzH9fVUkt0EYDwqG296k3kVLNsDqSI3ulS5uz6BpwCzrGmBz0CH9FAYopm8IK-pouy2FE0o26qj7OgkVT6MkQMlaDQ0rE0ekRdXlf2tirxsxjp1RQXrCO71Wr3bN0Uz5zzaTsrkvoH7PzMs07r7OZAQjqmxclVceQHV0N_YxmiZfhdhHIVDW_Zu4TMJ2yHPqHthCsktqCh4k",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfca866d887d191237ec2003b397d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfcab38b887d18fd18e35471e5580",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxlI7lf-yikVoP_wxhWTiM4VvhEeXb6nkwEb53wjSST0qCYXS0oIjiRjhe55qdcV88qE09FvGg_K3MIqWwNMeR1gH9wdG8S8v-nb3VWSLrbibZdj1-WDaPS0ptDoTLIqB077Sej018hEhSNsvzUFY0WCr6ctgGgiK-wQHNaxZdrEWgDqlG7ZwNa6Cv2lrSFeeaHEKuFDLaaRzc0OyMN7swl55-ef7JXNdVGvThcW7-79NuKCSr2niHcBNQ0p8Y5w9H6Z4H4g2Tvnd64pmclpGmsG57iMd96W6lgVVgmGj4z5EMDJC_k8qE97cqZp3VeihxMBd4KsM09NGHIOr7OAW6y4li9T9TxV1LjconBOGwpp-y_MFc9GQrUphXzN9hYjdHQIUFktDuHN2NrX6MKIXmTBf11QqqotnzX_NGvqr9rkVpDb68Y37mjHndsiEW2WIUDIDxgrUwYETUbfoDm8Dy1C9O1tT1O_dydVTjnKRgzdNEVbu8-bG3wuYzI250YlRbcfxn0_oAfm3NhnYttHB41i1WCt2f1Qc_ErVHY7mxBNOTZOOirhBbZJxlW3almK0cHr6MImQXgEeMEsVG3eU3-7wzzGseoTUKEHTexRx8FdZmjbTRvDATVemwcnhMs1N4QQRKG1db0IcGcKn50fbvaj-qJgfDXDhs5DobnyDTFbgynxb1UPfIdk2XEnTc_Kw_zIC0vbJzq6c5y2AqQR1ESvVW1jwfvgHR72oJEebyIV80C8F2BSvoGldm1bc7fRUKzpnqQc1FbZfAPNeoNITv_2mX4ExkePveWB3oiR1jdD1tHtwoGtFIJX9LLJJcj2ydJOB1xVwDG3lwNTs_FcAthp8O47G5pKIaERH2MHGVJPO3m6VpPRVDOueoh5I9zfbXg1wCf4UicAMoswc_WWD9LMzZJrZTz25MLH_Pit3T4RY9IRG1kcoer9Ywo4EORXvn8y34wkVvS-0KxEbHC5RqRpe4494SrGXV3LwrJ3fb5EWC1B_xaWT68Xu3w74lBUqXPNwsvVoUEtjwrvHbVMedMCBMqDQlXI4emevVTuwTc8xDfJxTpouGy5b5OUAq-EgToikMDAGvToNN6lJASLVrxOVph5_yZ8ItQexDtdlr8bR9h2AjYJN5x7KDES2dkwHmGTq3SMSQuKcqBzcJ_S9EgaCFHpSsMMgBBMIipX74HYdjJQqZU7XIl285gX6SO571UyjlWbayszzsczAeGinTYbeWwJSNPB9ABlduuQL3-6HzoL7O6dWtXaWWMezASmGOWiN56r0svYp54iKo3J6cNgl9OlSMeR5XWYWnA2HSmEYYcpLjvLmw2b83Mt6uOMVBeOWgJv7DkHeCYnhZVA8uxb7LyeI9AIHUlYMMGLPprtCTCE1jus6TkMBhxi-ZI_zSXdAKVC52iL4DTISXX_HepxejiYWVIufmtWLxPDs9vH2ch5Dvj3RP9o5ul_sRABzH",
+    "summary": []
+   },
+   {
+    "id": "ws_0bcc62627cf6fd9f006b1bfcab54c487d18f446c8cb6b704d2",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+    }
+   },
+   {
+    "id": "rs_0bcc62627cf6fd9f006b1bfcac7a0c87d1a8c61af252def542",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yxzGrmudDKQYEb-JghVA2lXswwSFqVBQDkGPLNG0pYPVKYfG2qG7nyH5M5w97Hb6j52VQnajJUTn6KJALB2vYApD2fzyN2-q1zMjTqx5ScTwfgKC0BE6TqXkDghwkOjmgHypn7mL6JnCemAh1rkxd-yvEnVKC8S2xpDUQgDjqvIKnOArDotY_Wicc9yvx-Yug5SFDyFr3FBokTavu5oNp7-UGf8-8ncVIcdwZNYANCxsHNq3xNIZ3oY02_ULcb7oEjtyRoTtUsOS4aYB7ornpBgM5iA1eUJdOZhKYCg4xQK9rqvn8Yo3rIWrn6CghjinFI9RSmt1mdHFVzSMikCNfKFHFUCblXIhbm9XjBkqstIl493mX8-3ljfJ0RETtggvP33RPctV6pJkR_gTm7-9Q52uPlWKU7udqKRCrr1OhMJohxL-TqvvhEIVfPPPWy8ur3E_tBnXNAS2JSY7gMmAVkdgiP71rWQVPMOEj5qHsQJYY6ccsnIu5VbL_94cOazGRX6tPLF26cO3HUtcOyAehDkWhcowLPWpO_Ma35H_9rdiyXoxTViXvrGOtTWI2O1IeGVYhw7sk5Pv-DX-BweHgkUiSxgi3Xjp9wKxXPiMIK7eJCm3oERWjCPdApj2A6qD_DCTi1YUKS_D6XNMWb7Big_Nr1hXQMNIATs9-wwxCbQeV84BBgHBIsTnciOOQXJ38Q5IL2wxdtnzT5C4IR93N-tmRrNB8Y_b2fh817bFkZF360k0Hx_2uKKhCM-7fkq44JaJgFboP2WxzqePqmt6Bw-3QnE2NQQuSsUpuealy73e0Rd5jFIZMTavxkRMB2r_ZRMv8YY_-5H_Gm5bahpuN0Es2Jdn1XxVARF4_-LuoWsz_XbBFP91I6x6KrrzSC53_NZTtiO37ALAlS9L41EEoYyo0DRHj6Sn-XV5Fg72vkQp2ILc7fLhVPFB7RFlOU9W19O32JBFOqTMwHAsOTbYCAPlbRAzlAPOeCx5o1EvFtW-DUiuPwI5-kqDM2Sp4WEa6jO5i1U_e19mOlRYt_impndaFHfCZ13Zd6fd_KnENUYOsL4AbD7dZXpGRP54brO3UxoVzxKrjdv_TpnaUHZI2nxek6WtYzUy39FaEQgnNisGd2CUTfFrO8JKtEgxakufHpAkb6fgiE2niSW1g8oSKxu0CBIieMaRqpCDgExh_5tkL6710C_r7hItjCt8mQusppCOHWRH2Kk8lxuVs27u8AUcRPYGq0os5jmXNpYJjoRiFUkCBDr37yfdqaawBRRSEYvoKieoBHZQYGuRzJyu21s2X0xP9LjA4k2nFcA8Jc85YfBumJm7ZYON5aEXP7aRcu-Vho6QjaQ1aHDqET911x7hSl3qMf7xuYxJD_hAfyBk9k9LUd7UxibDOsrH-scJnkvjWx0JCdMM1VOvTPmHVrgmjcfTrVqEEX4eH03a6vHoVIIj2_-_8sJXJYoNmO_kaMYMK0S_c01S-FnvqwGo8s-cdNCWzdyq7l2hgH1ON_JU8MWN6rYTBgEo-YT36OaVSCOb582JBmboKJOP5e31ER8FqZfWgG8ilbVWbJa4aWLYuUCz2ryE3bSwmPJQSb4UBrWEXfvP9kJfhUUz0Veb65McbM3mx8NyJJFxeskNFy7vkQxrBpLg-B9Whdw5Bt98YiYJzaD74KyMK76ZntCFpLFY85qxN-qEk-JYx0VwBQa1Vzb6qVptPytIVtuD4ROBxBzC5AqyC0u7LtFO7PSwJZH6Z0XquITG8OmNoCruMhplNEOZ0lelLQZT3c0gzGFoDT7SoXKWVgo4bAFgcdxOd3xPv0xLX12stcq4IQ2nQM2LYb45GZBuspb6V4k5D44VQapsz06xMDMWaJoYR3EdaPmQPLohFnofbJodIwrpvMKcjI0lEfIaxajV9KF_D5IQzHf2QTuYMWLPUjGcY2m40SRJLJnI18RVPvyt-7nWH3qyg8sTAqOeUuEWsjX6t1uNHshxJ91r67OMQbXq773CslT75kkzhYD4fQU1NaUkLkCbv4bqrIGIaqaOv1lx61YEfMydwhlEbcDdREjM-per_2KwjRqvNq2n_htmEscuYQpqn4OQ4ZAf7ZuVFg3sGhlYGXMV5MPwsSaAQA7AEJrBj8P-jsMBXiYDamGApTEQnJ7o8aTf1CR6MaJ590dVUi7cZIX5o1Uc3NUJNihskvNCYTfog9rGpbQfaCn3PzlO3VfCjaAXXZBuGs35Fa1RSMAOHnDAKVMJR85qq-sr4dVFsavIN67lFPNzp0ogwY4Rh2m6L2pZbIVjcf0752F7ir2qeZ9WDjDrZj3VvdWY1CRN5xSxNBJHEJh0COtHDJnC2ULMPm9uEi4rZ2RPGplggs8QsCk9aO8vjV90wz-PTIkt6FLopQJTJhz9LER_iFz6KuIlWkySNjldr2-VfmqLZ47-UDc3y9J73NAdEVNvA8q_2FhXFNdZlTquFPKLSfucRhHB4V5ZsSfV9DTJ_q-1XEjMYM9P4ofMorksjSORr0di9-R4Hn3nymsCCeYNuKogb9giKGkrP60qERtK0RkIriCbA-PsrcTuq5BY3koEKCFflZuXQSs9pvek3Y9ZxuTk6fI0Albn7rTPEqBQjOB36gG0e2MJ9xUxZ3J8hzi4DdbvnZYrxbQgk8S12owK7CgFajuvEl6FI8lZzDjA9C9o5AlClVJfZ9mI0a2CfGF5GXo-siF5v00zzrfnY7qJdkZyrY7AxPz9twOWTpRLBz4QjMg5x44EZkKyDtjLJaSJODAP1q7wx_mfwBY5jOdNleWIhyu_W9wcoFBEtfJhSCGYf8mWy4",
+    "summary": []
+   },
+   {
+    "id": "msg_0bcc62627cf6fd9f006b1bfcadd46887d19fd11b0630de4b9b",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 246,
+        "start_index": 173,
+        "title": "Mentions légales",
+        "url": "https://academy.pennylane.com/mentions-legales"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1058,
+        "start_index": 910,
+        "title": "How Pennylane sizes its Paris office with WeWork",
+        "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1489,
+        "start_index": 1341,
+        "title": "How Pennylane sizes its Paris office with WeWork",
+        "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1960,
+        "start_index": 1812,
+        "title": "How Pennylane sizes its Paris office with WeWork",
+        "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 2548,
+        "start_index": 2400,
+        "title": "How Pennylane sizes its Paris office with WeWork",
+        "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Pennylane’s legal notice identifies PENNYLANE SAS and gives its registered office as 2–4 rue Jules Lefebvre, 75009 Paris, France. ([academy.pennylane.com](https://academy.pennylane.com/mentions-legales))\",\n  \"match_source_url\": \"https://academy.pennylane.com/mentions-legales\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://www.pennylane.com/\",\n  \"website_source_url\": \"https://academy.pennylane.com/mentions-legales\",\n  \"linkedin_url\": null,\n  \"size_value\": 1100,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks\",\n  \"positioning\": \"Pennylane offers an accounting and financial-management platform for businesses and accounting firms, with published subscription plans ranging from €7 to €79 per month before tax for one user. ([wework.com](https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks))\",\n  \"positioning_source_url\": \"https://www.pennylane.com/fr/tarifs\",\n  \"events\": [\n    {\n      \"what\": \"WeWork reported that Pennylane is expanding its Paris workspace at 4 rue Jules Lefebvre, with capacity set to reach 700 desks by 2027; this is a plan, not a completed expansion. ([wework.com](https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks))\",\n      \"date\": \"2026-12-09\",\n      \"source_url\": \"https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks\"\n    },\n    {\n      \"what\": \"Pennylane’s Head of HR Operations stated that its workforce had grown from 600 to 1,100 employees in a year. ([wework.com](https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks))\",\n      \"date\": \"2026-12-09\",\n      \"source_url\": \"https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks\"\n    }\n  ],\n  \"current_setup\": \"Pennylane uses WeWork workspace at 4 rue Jules Lefebvre in Paris and draws on additional workspace and meeting rooms on its busiest days. This identifies a workspace provider, not an office-furniture or equipment supplier. ([wework.com](https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks))\",\n  \"current_setup_source_url\": \"https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 14
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 44130,
+   "input_tokens_details": {
+    "cache_write_tokens": 374,
+    "cached_tokens": 4491
+   },
+   "output_tokens": 1378,
+   "output_tokens_details": {
+    "reasoning_tokens": 741
+   },
+   "total_tokens": 45508
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

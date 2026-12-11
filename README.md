@@ -4,17 +4,21 @@ Prospector 是一个用于 B2B 客户开发的桌面应用。你可以在这里�
 
 做 prospecting 时，找到公司往往只是开始。接下来还需要判断这家公司是否适合自己的产品、应该联系谁，以及怎样让对方理解这次联系与他的工作有什么关系。Prospector 将这些工作放在同一个流程里，让公司研究、联系人和外联文案能够衔接起来。它支持多品牌和中英文界面，适合围绕不同业务分别开展客户开发。
 
-## 先体验一个完整的 Demo
+## 先查看一轮真实采集的结果
 
-首次启动会直接进入 **LumaDesk Demo**，这是一个虚构的办公设备订阅品牌。品牌介绍、十家目标公司、七位已找到的联系人、三类目标角色的外联模板，以及 A / B / C 线索评估都已经准备好，你可以沿着页面上的提示体验完整流程，无需先配置 API key 或登录 LinkedIn。
+首次启动会进入 **Manutan - public research demo**。这里展示的是应用在 **2026 年 12 月 11 日**实际运行后保存的公开资料：从法国官方企业登记拉取了 1,259 家公司，覆盖 19 个行业和巴黎 20 个区；另对 Qonto、Alan、Pennylane、Pigment、Swile 和 Malt 六家公司进行了网页研究、公开职位查找与优先级评估。
 
-Demo 可以筛选公司、查看证据、修改模板和变量，并导出 Excel / Markdown 文件。点击搜索、补充资料或评估时，应用会重放本地场景，不访问 LinkedIn、不调用 AI，也不产生费用。评级来自预设案例，修改评估标准不会触发真正的模型推理；来源按钮打开的是本地场景卡片。页面和导出文件都会注明这些内容是虚构的。
+你可以展开公司资料，查看来源网页、信息缺口、四个维度的判断，以及实际发送给模型的请求和返回结果。评估先使用网页搜索补充资料，再根据收集到的事实比较开发优先级；A / B / C 是本次模型运行产生的判断，不是预先写好的答案。快照保留了 15 次实际模型调用的记录，采集方法和数据范围见[来源说明](docs/public-demo-sources.md)。
 
-想从头试一次，可以在 Demo 中新建批次，再依次体验拉取公司、搜索联系人、评估和外联。点击“重置 Demo”会恢复初始场景，其他品牌不受影响。准备处理真实业务时，选择“使用自己的数据”；已有使用记录的用户也可以随时通过顶栏的“体验 Demo”进入样机。
+浏览、筛选、修改模板和导出已有结果不需要 API key 或 LinkedIn 登录。想重新获取信息时，官方企业登记可以直接查询，AI 网页研究和评估需要配置自己的密钥，LinkedIn 搜索则需要自己的登录会话。应用会明确提示缺少配置，不会用旧结果假装完成了一次新的搜索。
 
-![Demo 公司池](docs/demo-company-pool.png)
+这是独立的产品功能展示，与 Manutan 或名单中的公司没有合作或隶属关系。公开资料没有披露的供应商、预算和采购时间会保留为缺口；找到公开职位也不等于已经核实当前在职或采购权限。四家企业作为排除名单的操作示例，不代表真实客户。外联模板是未发送的示例草稿。
 
-![Demo 线索优先级](docs/demo-prioritisation.png)
+点击“恢复采集快照”可以回到保存时的结果；“使用自己的数据”则切回你的品牌。已有品牌资料会分别保存，顶栏的“体验 Demo”可以再次打开这份真实研究样例。
+
+![真实公司池与筛选条件](docs/demo-company-pool.png)
+
+![根据实际研究资料生成的优先级评估](docs/demo-prioritisation.png)
 
 ## 怎样完成一次客户开发
 
@@ -65,7 +69,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-只体验 Demo 时可以跳过配置，直接启动应用。使用真实 AI 功能前，复制仓库提供的示例文件。如果已经有自己的配置，可以直接修改现有文件：
+只浏览已采集的 Demo 结果时可以跳过配置，直接启动应用。使用真实 AI 功能前，复制仓库提供的示例文件。如果已经有自己的配置，可以直接修改现有文件：
 
 ```powershell
 Copy-Item config/config.example.yaml config/config.yaml
@@ -86,7 +90,7 @@ AI 功能目前通过 AIHubMix 调用。在 `config/config.yaml` 中设置账号
 .\.venv\Scripts\python.exe -m app.main
 ```
 
-首次启动会创建独立的 Demo 品牌和本地数据目录，可以立即浏览完整样机。选择“使用自己的数据”后，再填写自己的品牌资料。应用内置[中文指南](PLAYBOOK.zh.md)和[英文指南](PLAYBOOK.md)，界面语言可以在设置中切换。语言设置只改变界面和指南，业务资料、模板正文及 AI 原始输出保留原文。
+首次启动会安装独立的公开研究快照和本地数据目录，可以立即浏览已有结果。选择“使用自己的数据”后，再填写自己的品牌资料。应用内置[中文指南](PLAYBOOK.zh.md)和[英文指南](PLAYBOOK.md)，界面语言可以在设置中切换。语言设置只改变界面和指南，业务资料、模板正文及 AI 原始输出保留原文。
 
 联系人搜索使用系统 Microsoft Edge，需要你自行登录 LinkedIn。当前浏览器模块使用本机调试端口 `9334`，登录配置保存在项目同级的 `job_filter/data/linkedin/edge_profile` 中；使用时应避免其他工具同时占用这一配置。Playwright 使用系统 Edge，无需另行下载 Chromium。
 
@@ -106,7 +110,7 @@ AI 功能目前通过 AIHubMix 调用。在 `config/config.yaml` 中设置账号
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-单元测试使用临时品牌目录和固定样本，不需要真实 API key。`tests/check_ui_browser.py` 是另外运行的浏览器检查脚本；`python tests/check_demo_browser.py` 会在隔离数据目录中检查 Demo 的完整流程，需要系统 Edge。公开测试样本只用于回归测试，相关说明见 [tests/fixtures/README.md](tests/fixtures/README.md)。
+单元测试使用临时品牌目录和固定样本，不需要真实 API key。`tests/check_ui_browser.py` 是另外运行的浏览器检查脚本；`python tests/check_demo_browser.py` 会在隔离目录中检查真实快照的浏览、筛选、记录、编辑和导出，并确认无密钥时不会伪造刷新；需要系统 Edge。公开测试样本只用于回归测试，相关说明见 [tests/fixtures/README.md](tests/fixtures/README.md)。
 
 ## 许可证
 

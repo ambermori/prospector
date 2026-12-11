@@ -1,0 +1,488 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    },
+    "filters": {
+     "allowed_domains": [
+      "manutan-group.com"
+     ]
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Read the website https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan and draft a sales-prospecting profile for this brand. Write in English.\n\nUse only what its pages say. Facts must be things a sales rep could safely quote (products, terms, prices, proof, named\nclients), each with the exact page that states it; leave out anything you did not see on a page.\n\nAlso propose who buys this offer: 2-4 buyer personas with LinkedIn job-title keywords (include local-language\ntitles where the brand sells), and the events that could trigger a purchase.\n\nFinally, adapt these four assessment dimensions to this offer. Keep the same four numbered dimensions, the Strong / Moderate /\nWeak / Unknown vocabulary, the \"unknown is a gap, not a negative\" rule and the whole \"Dates:\" paragraph unchanged. Make the\ndefinitions of Strong and Weak specific to this offer, citing fact ids S1, S2... (numbered in the order of your facts) where\na fact supports them:\n\n1. Commercial potential - likely deal size from the lead's size and type. Companies with a stronger need or more\n   users = Strong; a plausible but modest need = Moderate; too small or a poor match for the offer = Weak.\n2. Switching opportunity - does the current solution give us a concrete reason to talk?\n   Strong = no solution or a clearly weaker one (clear upgrade room). Weak = a strong competitor or a likely long\n   contract (a barrier). Unknown current solution is a GAP, not a negative: assessment Unknown.\n3. Buying timing - an event that could make them review suppliers now.\n   Strong = a dated event in the last 12 months that directly changes their need. Moderate = growth without a date, or\n   an indirect event. Weak = evidence against (downsizing, closure, a supplier just chosen). No known event = Unknown,\n   not Weak.\n   Dates: judge every date against today's date (given above), using the \"date check\" attached to the fact - do not\n   work dates out yourself. An event that has already happened is not an upcoming window: they may already have chosen\n   a supplier at that time, so say so as a risk or gap. \"In the last 12 months\" means the date check says \"within the\n   last 12 months\"; a date that is only partly within (e.g. a bare year) is Moderate at most. \"Recently\" without a date\n   is undated, so Moderate at most.\n4. ICP fit - why the offer suits this business. Strong = same type as a client we can cite, or a stated need we\n   address; Moderate = a plausible link you can explain; Weak = evidence of a poor link. Do not assume fit from the\n   industry label alone; explain the link.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "brand_draft",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "offer",
+      "facts",
+      "vendor_label",
+      "setup_label",
+      "setup_examples",
+      "events",
+      "decision_topic",
+      "decision_roles",
+      "personas",
+      "dim_rules"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "the brand's public name"
+      },
+      "offer": {
+       "type": "string",
+       "description": "one clause that follows the brand name: what it sells and to whom, e.g. 'a French company that ...'"
+      },
+      "facts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "text",
+         "source_url"
+        ],
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "one concrete, quotable fact; numbers exactly as published"
+         },
+         "source_url": {
+          "type": "string",
+          "description": "the exact page that states it"
+         }
+        }
+       }
+      },
+      "vendor_label": {
+       "type": "string",
+       "description": "what a prospect's current supplier is called, 2-3 words, e.g. 'payroll vendor'"
+      },
+      "setup_label": {
+       "type": "string",
+       "description": "what a prospect's current solution is called, 2-3 words, e.g. 'payroll setup'"
+      },
+      "setup_examples": {
+       "type": "string",
+       "description": "examples of a current solution a web page might mention"
+      },
+      "events": {
+       "type": "string",
+       "description": "comma-separated company events that could trigger a purchase of this offer"
+      },
+      "decision_topic": {
+       "type": "string",
+       "description": "what the buyer decides on, e.g. 'the payroll supplier'"
+      },
+      "decision_roles": {
+       "type": "string",
+       "description": "one line: '- Company: role, role, role', best first"
+      },
+      "personas": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "titles"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "titles": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "LinkedIn job-title keywords"
+         }
+        }
+       }
+      },
+      "dim_rules": {
+       "type": "string",
+       "description": "the rewritten four-dimension criteria"
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0ebc7f729bbfa974006b1bfc6ad55887d1ac58c6d73bd725b6",
+  "object": "response",
+  "created_at": 1796996202,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996216,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 2663,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 52276,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0ebc7f729bbfa974006b1bfc6b544c87d19b3384d3fb82be11",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_x4wAmyEe-h1sV410x4I8J6OvphpohkiK8ZEhw_pa_SbwKHYbi9Dzr2inSpyvuX_WdE3DEMZSu-bblR8JXCccfKnbspviIhEgFSbasoKIkS59gGB1aTr-oPKRGcW3JXR6Jgo24fRzqNFbb9hNSC7MQRIc_EvBHeTyaIPNioaMlyMw9QjtBRU_uSOOa8gRA1DgHJ9Hu1cxbrwBWfxwnZhLofDTdEW2UOiFUcoXyJOCtTFqJq1tYGNmdLgJpwj3KPsz2nb8jNHCUbiDPImBFsahEpV7eVIYsbmC_u441_TqVdvwhe5G6LSUV8gY622T0uXlZ5QOcx5dUEhSnDARTiqLY2iWrgCEqo9QyiHy7D2DfEWftGItZ1Z2IJZU20P2HLBRcUa1JM5v8ks78sYgWSSJeAzmhrss_Q1wcOf3imyI5CHaSSPHiUx8DmNHOJrq_FPNLkl8CRiWvsXdVE-60KVrMnMy8SPcQbizAUWuL90Tje9HogHKl-Lsy4WYyeMRazF6UkiNK1l7TDWVf2VyTUaJ9RPcv-uMQ78yhaSnYSA_SglvdKvcU0c4iY687n_xs_r8ooD3PzWh8KiQFbb-Fyr286o1oZjCKBxQQmq-B_ih2jeCBhVOjEHVof3-N5wh9mqLcZlqJHdHL8sH4mslBnafzX7y8PysDJ-ayXwg8MA2NGXFCFtmiO8bCRzwUdTsAt5tgb3KmM14g1cWTg8zUG373fFA_tm5l8_Obs5NLWr9GTzjktp1Q_1mQ5wZkysDCfR5_kw5ypwJeU8UIQOomn28KrOSFRj5F5NBjYTSHUnDzwby45vmiSNKeg7j7cBL0ZaMm7m_1NdBf6kzn87TX5CMXCDgoF2Qvw_F4rg686j-Vu9pNrQG-MP-EiLF3953fMNv8wfjCHQHpOQAIn2qAkREXrFyVQV8uoY93-mviAT7uSkpZdG85BLQJT1Cx7bAzRMLHTuqj6Kt5nnpAEHvkpqGYPtXEdayt76m0ZaELC4evrzFZeh7pLaSJ56M0BvcT7wTmPpPADfPPF3GkxhvDPlOsthcZQKqiFsRvWkgUnlTCV5P8DSZt8RHcEVl8WsS_PmFxZcyOmk694amPtAGMYXr8l2RFcPdw1QW7NK7woMJcB4e8X99mDd4V8BnAY3nHh6a6CLqJv402sO_C2dKCaLKPVgSwUDiHv4zDooCfylHWdqSeCEbjxNaBMNwSFNByX85xlT3esvAoLns7URWA9M_brAPa3WYjK8i88deupGSprvnfNbVpsSg4G7uU4ByrE0PP3AK5zhqeq43GcSXfbK1Uo-oAOyraCtu_0pjqRBn3tLlmJ6n-2Giwn8wCoTt0EkUzQvclSR-m1m0PrYINHP3JtuVyin-BS75MLa07NyFfH7kU53WNC2IDuUo0ry_tRvs2bEAUnytQLgTGNY31PF9Lf_DcwSi0l8A8_-iNGT6pCxu6f-yY_PzIjU_yL6NIoMx4z",
+    "summary": []
+   },
+   {
+    "id": "ws_0ebc7f729bbfa974006b1bfc6b7b0c87d1bf20ea2e4527d6e6",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+    }
+   },
+   {
+    "id": "ws_0ebc7f729bbfa974006b1bfc6c24fc87d18ba9308c93255ae5",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:manutan-group.com/en/our-brands/our-distributor-brands/manutan Manutan",
+      "site:manutan-group.com/en/our-brands/our-distributor-brands/manutan products countries customers",
+      "site:manutan-group.com/en/our-brands/our-distributor-brands/ manutan"
+     ],
+     "query": "site:manutan-group.com/en/our-brands/our-distributor-brands/manutan Manutan",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-brand-portfolio"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/ces-holdings"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan-collectivites"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/witre"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/ironmongerydirect"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/pichon"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/kruizinga"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/hope"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-brands-at-the-heart-of-our-business-model"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/rapid-racking"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/findel"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/atoz-supplies"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/philip-harris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/davies-sports"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0ebc7f729bbfa974006b1bfc6e4c8487d18603055d7ca05050",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_x4JAzDlD7rONV7eSknz7gW1-B2OtMcDN3aoNF_2pH2_rZ-RWd-E182j4BMzVGuHeqYWHyZoy5Deum97hvBBjkUyCiZtXVBEVeY9MdXqGtoke0et-mI3qYvb5xua73BrwKkrSEOVUte9quOA8wsPoYVO73C6etZYWo_te-PWHoXrlifyEMk5GovsZS5ESiw3VQuqnl8CuO0mlNS5JQtTMVn_ck7kbUJgujs7M7VokCSiD-NyZThHFYhtS03ncBO-RfLN5yyAcSroWHZ5AoQjfiNCVC02ncnL1T-tukHrDPJWtPsOVoWqSjKTa7Lr8Ylb7XnJ1y6CGQsGBBPfdYjYXJPhvSduVQGQs9nFrgKQKxooTMvpkGixRmyJP3-xjPSwfUF3PIIlJBgofTqo5zCetsDOJAJSXVWTU9Pq8yjnyCAoY3MjJ9IRPCfSTtZ7s4Rrc1TFeR2DN9Ezj1TFokk2HSEZnMUvTO7VffxgCtiuP5WjQBsgzLCalMkKBZT3MrSYEcr-DJvweiSVZ5cKXecS6J_DR-roKdmFXLlQze4nrr_WI3LxaGOIyeraGfQzAX8_MdOUgO7rAE_QiMg_SXJbXXcgBNTWGW3NWBkQS_m_0zvncmpcXK5rH-OiRgav5BXyojHO3S32Wh7af8dnl4eemEoCq-jKb-0kWswb9TWnG-UO_AxwlpuVnphAAirQyZ6lXcZNGrEv9IDuJ2SXm1VAHyHslqSM6dltrF67jqN6B2zV92G5SfCGQ97oG_9hu_cIIfawPM2JWJMy5RabC6NutSeWcfy6T4IPxQtm43ikU52m1VQUbPamwiZfoIg8UILlf2dDKs7NSCk9bRC6FB0FXcrB9cvMari2AN3kuNA8019mS94IMutuMIilbZLyu5-OiOKIvPDHQ3fwLQ66eLDXDhudzHZlj7ia4IAWJzegx7KfXqwyFV6dB0SZVqogHvtL2h8ojmGiGOct1z-jOoYoaywcHMcAvpbxdfYPCRdsgOTiLQ6GLZyG5vxn4RKIZNcp6LbAw4qu8WOPgL7ll9RmazGsRNx_faxjXT5IlXf_bt3XFTeBfzQIrzBCRsvwvtTydiLeqPTDzQBA2J0YgzZoxp4fPDkKFV2MH34aItwVU_JVaERJkkK49zJ61yPxnAz5U3odrvT_GDMW7VfNZbp5hnLO1vrvsEWKb_u8wVI52ov4KVUOdneV-ripjasEGgTaKFkJSwvtZpAsjADJGj1n-m0hf3IpVgWDXdSVB22D5kFwjTm1pQ0aF6pfMJKkIoLhaHbydjZ-vNTwF-XMQ-PqR5Pa9L-QyRbUe2kUknDbBIZAV6NoHABILQcceJxKUx6Xt_vm4-i652FbLgygsHEPSEWvCH-FT5F_n-AUmKS0vpRGNRVdxpw_ur0w_Lj81Fv-iXp-oyECbu1QmOI-kBNOH_vQ10M2codqJ23SMLFTOTOu0r2tHTVOzCPyRc4I1RR6i3o1O559BhD9PJT7z3kKvmLdQ==",
+    "summary": []
+   },
+   {
+    "id": "ws_0ebc7f729bbfa974006b1bfc6e5d1487d1bdcaed40693c22de",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan"
+    }
+   },
+   {
+    "id": "rs_0ebc7f729bbfa974006b1bfc6efe7487d1b9a36b2d6efa723e",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_x4Al20DNzDc-fqdCMDyNbVOC0YaA5a7_pxCO7060LKRq7IzGsizBsPvnNe4VXlssPWodI-9r_OO30Qej27e5tI4TEoPkp37SpKsVb83vK9CQWZ8n7T5fvke-izzKwizehLRJt4jXp9K1x97R1qYETkaBVfkBAfJ1Mh8aAdEZjoeSjl7qSrVM8GpG1LfpOUYhWfI1a00T_sPVSXK2NX_nBYMWWtVgFhCL-zU37U36c8UdsLgGzSzFcs5meLRn6SahxCCBrZ_hFjAHTKvDQHaAGQRA_X6mbk378a7YbloFg5d4azE-bUsIYjqasj6VT00Rksam1Amm3itJHXtHSYv4cxk-Ml2h6fIUSUhzSadD-0SrANhJSdEW0QFdpHMzaepdBVmckkKOVkmODaTus4KVxmCP1Zkg3ycW_xsiexLZuLFO5JpY9bSlWxCgmH9s7O-cDQxuyQJXpoI4VYWS7oa70sBkQpMjid1pfoAbltEb7KrqJ_zIH6p6jIn1Gx80xe3y9CLqQYnxtPlqAF9pE9f0Dtd7DqpL7OOO7WcUaGsxqspJge-SViAjk4t2saJBibTsnlLcuWJSY7MPhPVufyRBVuSY-zzzA9K0c9ZV3RMSLa73VNwq_w7mEOLhCxrKU7UITzeBADqdfMxHrCwZEXm2reyNzhmyJRXR2uC2pe3mltvK-sM5TUqgis5ks6JJq9KKgQkOiisj7_YB4T7OwiInk1whovHUnf0eciKNjjlVUX_Y2Bha10KmxdQk9z69DIDmeow_r62fL-w4qUdBLafWgqmp73DLA3EWHQmIvY0jsTmLZlZb7TRSAbldDPEhsw_gEEZxmadDNp6v2GTLVugsM92lZyZfFzqw7klTivOawczrWg1M3e7pKRihejY9mSN-x3xf8sGqC37fDRgDC6TaFoLLtPAXxNvAtTiR_jiE6KaXBo1ohpuGEqBdTLVoTlek3XwcceJBOavSYH__ctlstKFb50LlcB3rOP5CMo4SUajIOnjnmxHOerYtyickksQ0QIKJ1JvF7C178yIVQw1D4Q_efo7GS8ffSlYtmayGZhLUGOlZjMQWO7ZNq3ZRpusKk9noZcpaq7vRkDUzhBgNnVQh82PXfcDvBiO_3GZaMOQiUQANfMJfDaepR_jjzsUIUAzsRQ0wZ5d5TvCZCRshFzbAATgDuK2Z2JYYqeKXriSep-eGYJnPzfR9ga46bsJF0PcVknB_s0rQVlwSdCCwj-8HlSbABRcn2S_wyaiodPg6ssuKCXUSysTo828XCjtWeSpQtKowBFDeB2wzKYaDe25umF7hmIGJPdN5BPyGM4TEqU4avpSxOQBn28PjYkdoFKfYr-P-oGs4CbVdEYow-Uj7rmL2UDdmroY-DB_bW-AoDqa9YMOFvemHsE3pG9KK280pmIHDx5GClvZLoMiBhl6cpANs_GmLgzfTDKSzKfJNwHOp_Dhz-6u6Y8CDZHOYBG9HCP0QPbhnEjdaVlbISIZvqe0OSLlPvCqjQrVG_4gvv-WcHXmd-OV362V8qS_nTAusEL9lufoT0fbRgiwV8ZU6Q9wqK21vbr4N6YrkblUw5SnjhwH76paUT7HtNbXIDRXEJ_NjTFs5yG4_mmNbITY37GwF6OtdopdVEJl-pwCORPA_eQqIRFrxjqbueL1-5BSn5oLrpWF7uvxz9W1gZNPjvmOJTO4yTUb3O5BRzmkZrAg7yAtZMDabLGQ97wi4URD9FJJMz17_STewopFyFz47-Sb0KlBHnIIt3IardM5xCo9HJdfaNjSGK_eon3BlR8xoYBNq5cTeyEBleoQ1cd2dxdk5XuXEl4OlKFPR3pa_H5ORtRrOpvbVfNeZMwZpkPhOYDsffIQYa_pcD8zacGZtR-iToNZWctxrJ_BmtdkD29asi_IiEkuU6r7VpQMSrv-0iAxiVe9xd-DmsWaagPM7kxut5FSAdiU8g8e5O7n240HdOb9seKgbrxNlnjrXBFYHYdAscoZsmqB9z6eMDFy-BeGoJsKkKQ1iI6Zcd0R4H_ctj5ngBRG5bjR4PJEkWgNA-jSoXO-avJnGSQ8jtB3ZOtOV0VXhZGU3LhjPdmJHUdKjiqjUJfe-NX2cGkGoNqfXzGM9jrSjRo4l2rcjE8JTuNC89tlOL7Wa3exN2Ujihk83L7M8MR4D3a_NSIvffy3fI3Gw_Ep96s-xtF_5gbG88rCx51L7vonJI95_qQXvv4lXwjejFKcXFKkBLZ-ZJLOjOXeu3la7xLOLr5BcMB5xsMVYWZSRtZyg-k19wE0hPeqPJKGwkUMpYaq-o9UtiKw5a_y6vrEExzrBzJFViU_N4p_yXONBPgIpush3R_UgSMboN76em--3nqx58tM7cJCDhBQ-el2bAlA2x2rdQ4wmh7ByJw1gozjrvK-EsKE6_Hf8Wcsbnbemkc8HozZ7Wb",
+    "summary": []
+   },
+   {
+    "id": "msg_0ebc7f729bbfa974006b1bfc70179887d198fae27c8ef41f9a",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [],
+      "logprobs": [],
+      "text": "{\n  \"name\": \"Manutan\",\n  \"offer\": \"a European distributor of professional equipment and procurement services for businesses and public organisations\",\n  \"facts\": [\n    {\n      \"text\": \"S1. Manutan describes its location as Europe and its target audience as companies, SMEs, large organisations, local governments and public sector entities.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    },\n    {\n      \"text\": \"S2. Its range covers furniture, tools, industrial supplies, storage, packaging, safety, hygiene, food service, outdoor equipment and solutions for communal spaces.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    },\n    {\n      \"text\": \"S3. It offers equipment for workshops, warehouses and logistics facilities, including packaging and material-handling equipment.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    },\n    {\n      \"text\": \"S4. Its e-procurement solutions let customers centralise orders, organise catalogues, manage spending and integrate internal tools.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    },\n    {\n      \"text\": \"S5. Listed services include customised catalogues, quotes, procurement support, project services, trade-ins for certain equipment and facility design consulting.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    },\n    {\n      \"text\": \"S6. Manutan offers furniture and supplies for offices, shared spaces and hybrid work environments, as well as solutions for personal safety and workplace safety.\",\n      \"source_url\": \"https://www.manutan-group.com/en/our-brands/our-distributor-brands/manutan\"\n    }\n  ],\n  \"vendor_label\": \"equipment supplier\",\n  \"setup_label\": \"equipment procurement\",\n  \"setup_examples\": \"An existing professional-equipment supplier, ordering catalogues and internal purchasing tools; investigate whether orders and spending are already centralised.\",\n  \"events\": \"office or shared-space fit-out, warehouse or workshop opening, logistics-site expansion, workplace-safety improvement project, procurement-system integration project, purchasing consolidation initiative\",\n  \"decision_topic\": \"the professional-equipment supplier and purchasing setup\",\n  \"decision_roles\": \"- Prospect organisation: procurement leader, facilities leader, operations or warehouse leader, workplace-safety leader\",\n  \"personas\": [\n    {\n      \"name\": \"Procurement leader\",\n      \"titles\": [\"Head of Procurement\", \"Procurement Manager\", \"Directeur des achats\", \"Responsable achats\"]\n    },\n    {\n      \"name\": \"Facilities and workplace leader\",\n      \"titles\": [\"Facilities Manager\", \"Workplace Manager\", \"Responsable services généraux\", \"Responsable environnement de travail\"]\n    },\n    {\n      \"name\": \"Warehouse and operations leader\",\n      \"titles\": [\"Warehouse Manager\", \"Operations Manager\", \"Responsable d'entrepôt\", \"Directeur des opérations\"]\n    },\n    {\n      \"name\": \"Workplace-safety leader\",\n      \"titles\": [\"Health and Safety Manager\", \"HSE Manager\", \"Responsable HSE\", \"Responsable sécurité\"]\n    }\n  ],\n  \"dim_rules\": \"1. Commercial potential - likely deal size from the lead's size and type. Strong = a large or multi-site organisation with substantial recurring equipment needs across offices, workshops or warehouses, or many people placing orders; Manutan serves large organisations and covers these equipment categories (S1, S2, S3, S6). Moderate = a plausible but modest equipment or procurement need. Weak = an organisation too small to present meaningful equipment demand, or with little use for the range (S2). Unknown = insufficient evidence of size, users or demand.\\n2. Switching opportunity - does the current solution give us a concrete reason to talk? Strong = no established equipment-procurement solution, or documented fragmented ordering, catalogues or spend tracking that creates clear room for Manutan's e-procurement capabilities (S4). Moderate = a current supplier or process exists, but a specific improvement opportunity needs validation. Weak = evidence of a strong incumbent covering these needs well, or a likely long contract that blocks change. Unknown current solution is a GAP, not a negative: assessment Unknown.\\n3. Buying timing - an event that could make them review suppliers now. Strong = a dated event in the last 12 months that directly changes demand for workplace equipment, warehouse supplies, safety solutions or procurement integration (S3, S4, S6). Moderate = growth without a date, an indirect event, or an event whose date check is only partly within the last 12 months. Weak = evidence against a purchase, such as downsizing, closure or a supplier just chosen. No known event = Unknown, not Weak.\\n   Dates: judge every date against today's date (given above), using the \\\"date check\\\" attached to the fact - do not work dates out yourself. An event that has already happened is not an upcoming window: they may already have chosen a supplier at that time, so say so as a risk or gap. \\\"In the last 12 months\\\" means the date check says \\\"within the last 12 months\\\"; a date that is only partly within (e.g. a bare year) is Moderate at most. \\\"Recently\\\" without a date is undated, so Moderate at most.\\n4. ICP fit - why the offer suits this business. Strong = a stated need to equip offices, workshops or warehouses, improve workplace safety, or centralise equipment purchasing that maps directly to Manutan's range or services (S2, S3, S4, S6); alternatively, the same type as a named client, if one can be cited. Moderate = a plausible equipment or procurement link that still needs confirmation. Weak = evidence that the organisation's needs do not match the range or services. Unknown = insufficient evidence of its needs; unknown is a gap, not a negative. Do not assume fit from an industry label alone.\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "brand_draft",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "offer",
+      "facts",
+      "vendor_label",
+      "setup_label",
+      "setup_examples",
+      "events",
+      "decision_topic",
+      "decision_roles",
+      "personas",
+      "dim_rules"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "the brand's public name"
+      },
+      "offer": {
+       "type": "string",
+       "description": "one clause that follows the brand name: what it sells and to whom, e.g. 'a French company that ...'"
+      },
+      "facts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "text",
+         "source_url"
+        ],
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "one concrete, quotable fact; numbers exactly as published"
+         },
+         "source_url": {
+          "type": "string",
+          "description": "the exact page that states it"
+         }
+        }
+       }
+      },
+      "vendor_label": {
+       "type": "string",
+       "description": "what a prospect's current supplier is called, 2-3 words, e.g. 'payroll vendor'"
+      },
+      "setup_label": {
+       "type": "string",
+       "description": "what a prospect's current solution is called, 2-3 words, e.g. 'payroll setup'"
+      },
+      "setup_examples": {
+       "type": "string",
+       "description": "examples of a current solution a web page might mention"
+      },
+      "events": {
+       "type": "string",
+       "description": "comma-separated company events that could trigger a purchase of this offer"
+      },
+      "decision_topic": {
+       "type": "string",
+       "description": "what the buyer decides on, e.g. 'the payroll supplier'"
+      },
+      "decision_roles": {
+       "type": "string",
+       "description": "one line: '- Company: role, role, role', best first"
+      },
+      "personas": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "titles"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "titles": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "LinkedIn job-title keywords"
+         }
+        }
+       }
+      },
+      "dim_rules": {
+       "type": "string",
+       "description": "the rewritten four-dimension criteria"
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 3
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "filters": {
+     "allowed_domains": [
+      "manutan-group.com"
+     ]
+    },
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 13668,
+   "input_tokens_details": {
+    "cache_write_tokens": 5145,
+    "cached_tokens": 0
+   },
+   "output_tokens": 1574,
+   "output_tokens_details": {
+    "reasoning_tokens": 262
+   },
+   "total_tokens": 15242
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

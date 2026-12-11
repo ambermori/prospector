@@ -1,0 +1,1036 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "You are enriching a B2B sales lead for Manutan - public research example, a European distributor of professional equipment and procurement services for businesses and public organisations.\n\nLead, from the list we were given (unverified):\n- Name: Alan\n- Segment: Company\n- Size: ? employees\n- Location: Paris, France\n- Current office equipment supplier (from the list): Unknown\n- Notes (from the list): Identify the company using its official website alan.com. Prefer primary sources; do not infer a vendor or buying intent.\n\nStep 1 - identity. Search for this exact organisation. It is a match only if the name matches (ignoring accents and legal suffixes)\nAND it is located in Paris, France. A business with a similar name, or the same\nname elsewhere, is NOT a match: put it in rejected_candidates with its URL and the reason. If there is no match, set\nmatch = \"none\", leave every other field empty, and do not copy anything from a namesake.\n\nStep 2 - only if matched, find:\na) official website and LinkedIn company page;\nb) size as stated on a page (employees);\nc) positioning in one sentence (what they are, who they serve, price level);\nd) events in the last 24 months: office move, new headquarters, workspace expansion, equipment refresh or growth with an explicitly published date -\n   with the date;\ne) current workplace equipment setup, only if a page says it (office furniture vendor, equipment leasing partner or facilities provider).\n\nRules: never invent. Every fact needs source_url = the exact page that states it; if you did not open a page that\nstates it, return null. Prefer official company sites, official registers and dated company press releases. Write in English.",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_enrich",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_08d8d68ed226c062006b1bfc79459c87d1b40bf0be25816fb2",
+  "object": "response",
+  "created_at": 1796996217,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996239,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 20828,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 131176,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc79cf5087d197d9d77a47472193",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQot4sKVo2pNLwllY8XaI1sl-ZMEAqi6yoSQvxGjVqF9uK1tBP3Bxe2rOBYURsbmfFEtQac-xodTULU_l30KB3xyrrKbHO2RsS8dihQimoCzQ6i4pzYWmB1uKGvTzd1UvYWUgGfP6nGpY6O0qz3Cmcf7R1mbYrOe6_zA6ZPzqcdhjhm22985k6xwkN2Solh6ClML7dfJgv634ylNxptkxrf1wuzTDnBGrFvHQvzLc1wabbDFN5Fjdq-i3HvPqzFC_Ky6xFvvV53k31nF1kjwOnUFx_nus2WxviBEtvj98dbFXg1Y2i9o89TGsZWUBHtSDJl94ryAXoFgG47ehsqo0KDllxv1r355IJTmsYSBy2fr0QS9LN_RnelCcvowgOw4neet0hFpxXvIwNX_FsQnDtObPN1N3xBdHSLtLdZBLOlgAreBbudlHBCA77o-NTsqFBtBSGKLB6CtyAtPQWuagHaA0dZ-_2_5vC1v44BfFeaJ3mBNfWWf3DlhVbawSebKhKRu-MTn6VWF2IhDiAIklu75VAbJwcuozEI9khisMOB0zCvZf8SBZpkAG67RCC_s9KJJJQZ75fsCcLgWQFq5vIeYXyG6hWj741yWOL8kbICeYdiumb-Rum3sd1KHb4nfccajRkmvlNqhii5INee5T16yRCjV5qPWJmh9KKhXN2LT44OgSuQctuQCXyXAm-RwNCRbADGuk4b_iF9VAunLYrvTZGZx8b6K-yGMbtvi7XOLitYqbM8L33yQT-k3TvTx0iIvavomhlksRwS_mwd0MG3jVM5ig3i14W1mo7YWqznfrJNscXK0WWKgkvzyX5h3FwSWNKKSanTAOH2sMzpU9NFFv35EOspPwmfD2EU7Iv8fZ6kQnE5lY85ZsbV2-T8qECGnFH1umZMEiCV-7ilGjXv3ZUlFYWDzdG9RXydOXLdhnq5mbsYToNUCbN5eLgGVcxo_RxgbaDqwjKUGRPjk1mLxQIlQSm_kT5dbuRxpXZW1RiueC2Ls9KJJ6RuugLoWKBZftvANhQnFhiXSItG9v53Pi2JNg8gID7Omq5i_XcvsxKp_UjNUTQYgQ88u8ylIZ9z05oxNoJsSsRKr8IYS_7S5WZYdirKZqClMrk7N8z0zLR1Klv3bzF0Ln-NKEFlCvYnxB6wA2SD6bt21_VSMSbQ6V4FhlNbwJ_O8VPofOKVMbOVcWsjBIrt0UD8OdgAhDmgX2yVuQmKN_ei7YqlZJegV32nBh7EwBYfLY5VkQiKcP1gQ70OSJbJ3IUPqqWr6m0chKk0wZQPd-vfRsNOYzpjwS59JFdzjyckWNiaDtUoqEGbt9ivgt_oVNZV3PjsI85BZ0EYPVcAZFYvdXZ_NjNrZNY8m1LgE6pEZHgR25UvtaIyzVKi50cJDWEdb8pZ4QTGbKPOfA3rkDli1VzPat4SWScsFEcW2mbQE6gsEh3arSa1EUn4kOzLZv3hjLTJ7n4R8Se7xb-gc5kxhT4l4vF4UmmM8T-gG0wYitNhAdb2ZftKCohLa0zCcqynNPnCA5xFCPeeL1sJGyoJFMNW8YfhDQhDrPC_Rs-xg9sw1p6g8Qp6YeMBueH4VFbbsW7xs4MGh-rEsvoa6AnN9Vv9mXU0g==",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc7a1bcc87d197d827ea7fcc569d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:alan.com Alan Paris headquarters employees LinkedIn company",
+      "Alan insurance Paris company official site employees 2025 2026 office headquarters"
+     ],
+     "query": "site:alan.com Alan Paris headquarters employees LinkedIn company",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/team"
+      },
+      {
+       "type": "url",
+       "url": "https://www.thecompanycheck.com/company/b/alan/ap10u7en966sz3wdu"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/everyday-life"
+      },
+      {
+       "type": "url",
+       "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/alan-insurance-908311103"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://exa.ai/exapedia/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/llms.txt"
+      },
+      {
+       "type": "url",
+       "url": "https://www.verif.com/en/company/ALAN-68d9c0a3129923033832963d/"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://pitchbook.com/profiles/company/167531-14"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/press-room"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pappers.fr/entreprise/alan-insurance-908311103"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90831110300018"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/page/7"
+      },
+      {
+       "type": "url",
+       "url": "https://www.surfe.com/companies/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/a/propulsez-votre-debut-de-carriere-rejoignez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/alan-75/entreprise-818353070"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc7c5e4c87d1a55594239012b765",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQgMRmgUCXCoGciJj35fJ98k5NRzpCwm0ho-nl6NBG5ebwLbpGCfbMm7o_uXop8AQGk-VbQ08BRHRsMLZELeeyLkPd73nWw0RkGbCYCImBpEWanX4vH1nD71casBjhkUOd2scdIZ8cxru4WBPgwBB6aLnl_F6WjBi_gA2Vosp5Fc54bc0ujAzCmCe_4l3l72im2vTMp6TTXCfHINfLplP9CWcKdfQomZRRn_x6bfkE19FCaS16N7oOq4pOOdtCMfHXhbz8JFRur1WC7qVZI8qH4bPbrJy4QUWv1DiYCetrcAKd08ngX8JrVw-co1SYir-I0dYg2NkU6E0JFgU41XmaL4C2VzwZvjfKTuTCzPWt4t1cTz0ne-85Lpcw7McTe5w53j1NhWULP2C99BilbctYETJtaAmjkufRiNFvBs9E4STDiMiUM1AQEGHe7hEcCNPbyx28I6TcjjbH25Ly6Uz--a5PI5mWOLw1FY_k1gxuG4TyRhNJpz6Y4IZxceWZCav0npDXH-4UWZS4lzMuQC5_SRyCiMXirnTb0snz2AbUWX6t3lBpjxC5hy_MAx-Mi2ZLlHYWh8Y4L1m7ICzFwCOmrfuITPDxRa2k8zJsOVQbJ4KWhHjuJ8MwcOmum8U1DqGP4GtgZaSvnjqmTIHvCvBtQys1cWCEoWiCB7b559jfN9w3-dxGrwRSclNDuqno3PTwBv5VD_f2oCugQkLyRKUAAjBirpEVW0X0ThDaBFXvl6nyraImcrDlR1eYa0ENWk8w8VlKWLrGNuginSZ1594DUk2xwIge5yeyTW26u3y9ke5FFvxMml8ToGXCLbGHceNGMPJkRLVlFTeTMP1Kwm_CHm_hrR-zet6CQs0yT-SScl23MC02D51weHD6L5qXk6cfXiVV1BlevgUTirmJBIvheunfXL9y8JlBeC--4WziuTo2oVvuA_qVTrNtB89etuduXA6dCSoAydDFhGsFDtcCNSeoj3DLf4NJnr51gkr1RwXcmEqIyRKoc-b3NCrMkKrgwNCoUnLlMA7eDrao-T0Gn-mWaRcbxb3QXajcDi-Q7lpN3WSRVggTTJGrRXilWXVrSxuRYEUycAwHrSQBVnHjMyF1isDRnwVnbi_NKRNnwhh-Jbheg8X86UiMNKHsgH3NYYdkH1L13iwVR4-rxpkUq-Klgryf0a-eKse07MIeISzhWhkmgRQTSgN-koYYvSa93nZaL0IOmgHvu_R63SDwYm906x3abV2FMDARe9Fp-vZ-kbXbu5vd8oZRtUTNA1XusxR1Om6KF_4kSh6jzNlv82aRLSIYBD0K8DBI5NkF2jFuvTKNCfM_Un1YArb5VtHT_vfSgsJ_a6J3gON9dBDsCn9Cfifav_BJtHoMjYug7eYhhqw9kAgBDRwyFxnQeV8f6PpWBpMx_oaVYNqYRUawArTqJEtnxcHCGLH3lTUMUv5QlcH1LYQGKtT1_aK4enTz_W-BK0fK7lX9dEWWCwrEQArQ8XTInY8ZT3BIrOkbBLwGKR7krX3ARlFX6LDUtOketNs5gvdKbxXsZWZSjeEtSg==",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc7c865887d19b60a80d33f0310d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:alan.com \"117 quai de Valmy\" \"Alan\"",
+      "site:alan.com \"linkedin.com/company/\" Alan",
+      "site:alan.com/en/press-room 2026 employees growth Alan",
+      "site:alan.com 2025 2026 new office offices headquarters furniture workspace Alan"
+     ],
+     "query": "site:alan.com \"117 quai de Valmy\" \"Alan\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/llms.txt"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/team"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/press-room"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q1-letter-to-shareholders"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-ca/sitemap"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/everyday-life"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/a/alan-2024-q4-lettre-aux-actionnaires"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/alan-decrypts"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en-ca/trust-center"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/full-range-product-managers-at-alan-thomas-rolf"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/page/2"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/tags/healthybusiness-toolkit"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/ressources/etude-bien-etre-travail-2025"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/tags/health-at-work"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/full-range-pm-sebastien-phlix"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-be/blog/tout-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/cgv-shop"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/page/4"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/mo-conditions-generales"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en-be"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/es-es/blog/descubre-alan/a/la-nueva-ronda-de-inversion-de-alan-una-gran-oportunidad-para-mejorar-el-cuidado-de-la-salud-de-los-europeos"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc8220e487d1a8d1746a4490a849",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQXdsUxTHW_tWXOacal7wYO8Ao36kUs6qjd1sIDDE2vGfCgXjzX94X4DiVm19utVd5xNEmMxj1dJi4K86wA6qm0Gb4ZbwsTpA3UL7imUy5iL06Y-jZPpt-P0p2Z73Fts5rCkVkZJ5SPXnooCd8vG7KKNQYglbayH780DD4rQYmdFoiFafT6YgA_8wp5a58_XRHc7BnLYc4IK5o_nsGKcHF-vMSDLZhh-5vso7Jy07BjiMmWy60BUUl8KOqdYJCTwfTKCHNx5dsVPF5Q9DIPgMv-AXorFW9VaSpVMwNY3j1okGwIC-oSLmNmpFqMpqGP94jkUuahw8gFCAeWoPJ_3YxGeXFNQY4YG4oNFbFgEpw63XUKytxDIO16UpIjJUxKDVEAfENR_guUNjMeevJgIOOVTs6ojGaisJttkc1ncKTQu-WRhI-VYu5DmxtXExJ-hBF-aELbpR3yCn4ZHhflUMZSqcQ9DxclWB6PbWeJgoeXuV0dhTdfzkWBYOpRp2tZPxakgzGwef9L2i4QYmJjVsN6zDPCIgmZUGuo7-RE3sz5XgJSMrVjQfCPn_NHCIcWgz_19UxoHQe8-jIZUxoJB5I0Z-SlYbZMGJUfl5Xngi4WvZdjDax_1GpQfyte_s7goCY3i5aJNufG31QV4dBnyz6J7J4dA2qiSah_20mHJWuXR9yxuCsGVxFrTzwvZmWT-WrOrGwBqetfnLzZbYypYYCUbNoSlg3X4OXmmrH-Eca9oYdfruQvo4D0ihk6Cl4Jyqbdilit1n2Qi5G-XuAqCAPdwgfgOw23G0AWnid6hxXyOO6vyd3eAg5mwbDcAqzS2eY1qUiyfSyYkh5HCeCg3bUx3yi2pbgpCsaSuLD6CkwJR9nfNsAy9S6-RN6TUTcXQXyIlMZS1aWErTBVvRkBBUt1IRKpJ6kV9DFcUc4XyBU0QBsEy3dqzX07pofmga1so0dv8WtAIFQZg0LS5vE_6abl-jtSsvzZ5HcdtcqjAJa7Lh1U8oCr4Tarm0xY2C42UWl_yDdQnrtqPm0llMHRKE5bday4tNfHNo77VarbqjKGoiN4UEXrk4hOT3ozuLjc2S-yx8nbW78WAjgAzYJcmjE6xd4SoaE_ShD9ex8kWszRUgfUSoAjAkj0U8-JzbGnBScaIZEqDYisaVzIkrNMkUldqw9Xulv8etvydcSi6ugpTV-sljf5HA5hiHxIU5aiLmKBHf494dak_tMRXZYTu2Ol-HxR53urUmyEhnnvT-3JdSHa0W5WF4KckDbozI-STqC7BwBzgVGT1OSaTgBV1tWhkw0n7-i0efRiT2brGc_0gSuBdYYn-sLcjo2pREypguN9Dv18mQaylFQ7bga5aiuigDmJB9QbiZPCQUqkN1Ohygmtz2Jid0RwLZN10-1dnxQF-On-iOH58xm33O2JBOtcFtkMgKIYXvvSmBbTqcoBFM=",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc82505887d18d56f122edba58e9",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://alan.com/en/careers/a/everyday-life"
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc83f85887d1a7ff836cbf639f90",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQdeDJ0_SeUiaF9wLVDNsZ5qhdGpCPhGMma4VMJsFNTff7hG_Br7LI2vSqys-A5VNs-rFPtaTtaEvAkw-HFf8CLwhMstxcF_oVoxD5kV7p1FZWIrgbRGeMqmKdVzXau8eyF02velHycmVxnUzKbnQgI1onqbjH9VmOdK7iXe-8Ry9g7rnP6iz8_LszDS-jmrpoNaRK9ltS9Rp0WAIjJf5WOxWkILZZdaNtuYxGtr9yiI_TsOzdLUvRSs3xrSP_QRaGhXA0CeuGGCs-j6TjZWx7Y2M_ohEGA-7sI17Kzqg8oLklOrlc-iQa89uA1Ne-OEIov3P1bqL1WHzOHgl8VzftNi9umZQySF5rrjVMyr4XX5643ARCrAQ2_EVby4UGCECPWOy5NOu61B2KmXPOigxw-DtTbg_fyEB8JGGVSsKVQ5gwHAReIWUNQvY8E8z_s-bomcMWgC1p0MrlTt98NeZsMGqcFuJ5rgCOBSIehIx5HYB7TacnV6L_Q6mG14aXYLj3pzW35PoSEuV69ZLIEed3O0qOp3v1lqtb5W6bpxfi49kbYMeCUnRctXDQE-KeFbDQ1ShPqLmY7aRY72Fe7QxgXzEke9Zre99Q1lxvKHGeov61R-l6cXYh88MtgwEPGwrpPEL9FsBuC6eh6d8JHjN15VTsQToaz1OTpUAEs06AbQ1mQi4fHj5abgSMocJp8aTAIxEjZxWoKD1A6TPanIkzSwVkwcdpXyuwRIppXJ2becQkwnh_c-nI59QXpJcWWydSd3t4ELs3J_S-dCfQjarDpYLKYuccYVBCQw4Awoom5ZgvvyoH6MA1-q33qYm2yICeSbR5cb8r-wfu2MRQPm_Hk7LzZg7pSbNW0oD_kNhiAiRb5osXRT7wgzPs32HvMcSLatmHet9mgLwH1Aj28LW7Im0ckyfFVFZ87ygm64sR7XYo7a2zD9rYTr8u6E3bLt74B31STSog3JuB26oTfBDks5hKHeNg7Tge7rsq18Z4gX6u_KBP9kXINagk2yEgR9DZoTFbIl7pws2j0kVlKxrh6OEQuuaWLV_WhbckbJ_ZZxMTLPJC5IO7Qfh5oqiPEZT3l_AQnS8C7K08xaXpJlKq-ndG_Ots_LHAXOolmPYVup8Ji-4XAS_yR9PtMjilnkOkFg-HFxXbV4vpm4FDizBqPkaetCwTrHVCe7PYzxrhdBAzt2eoZEXeN8wGvZbfsCf57jTb7x2vYAnwLFbleVRQ-pdXLuAYrowbVjBbWqkyMGq38N9jO_bLGmclPTPlFIRHMxqHsdnGmPGupriYYTVj05WTP7vd_E2pzr9iO3ZyWvvIdBkCWAHNBlqNIrMYTNgp3OXyybqYl69pW3aG-CdaRGmSY04NrZJOdlc82WEcHgyFDw0-jysT5OffkRhj4fmS86Jl-nyxz965vDGxscZTOZ6SQwiDE_6LnDI14yQdqhMCOweVfPopxrTd6wfTDBl7GoUc71zFb2A6RKZhpu2hEN-PXAUcvcCg_StYAg84vOmllqvxmZ6G1-yPavy6ZBsr",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc84196887d19bbb5153b80abd90",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/company/alan \"Paris\" \"alan.com\"",
+      "site:alan.com/en/blog/discover-alan/a/ \"2026\" \"Alaners\" \"growth\"",
+      "site:alan.com \"2026\" \"office\" \"Paris\" Alan"
+     ],
+     "query": "site:linkedin.com/company/alan \"Paris\" \"alan.com\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q2-letter-to-shareholders"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/behind-the-screens-website-audit-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q1-letter-to-shareholders"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/the-grass-is-greener-on-the-inside-internal-mobility-at-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/llms.txt"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-acquisition-tanel-west-africa"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/press-room"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/healthy-business/a/your-coworkers-are-users-too"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/mo-terms-and-conditions"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/page/2"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/ops-builder-levels"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/alan-decrypte/a/perspectives-sante-pour-2026-chez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/scaling-yourself-in-a-hypergrowth-company"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/tags/vision"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/how-we-built-a-self-serve-ai-hr-assistant"
+      }
+     ]
+    }
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc863b0887d18a421d1d4b771807",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Alan health insurance LinkedIn company page Paris alan.com linkedin",
+      "site:linkedin.com/company/alan- \"Alan\" insurance Paris",
+      "site:linkedin.com/company/alan \"Alan\" health insurance Paris"
+     ],
+     "query": "Alan health insurance LinkedIn company page Paris alan.com linkedin",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/team"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/avec-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/81835307000050-alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.thecompanycheck.com/company/b/alan/ap10u7en966sz3wdu"
+      },
+      {
+       "type": "url",
+       "url": "https://www.surfe.com/companies/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://insurtechlist.com/companies/alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://settervc.com/company/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://getlatka.com/companies/alan.com"
+      },
+      {
+       "type": "url",
+       "url": "https://startupintros.com/orgs/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zeliq.com/company/france/financial-services/insurance/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://insurtechlist.com/companies/alan.md"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc885c8c87d183876a04bfadc228",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQKSk7kL_atakXKJeJ6XEYaO2eJxTer6G28FIrAd05vQyGEUEI3aRMUYoLXNxmZ-KOYmqAmpgIgPgg7B_BeQTX9F5uF7a_Cx8qZCLiBDSJi1_QTt-nyayigBlRLYxq7vGIvu9VZdHWHl4sJiMIfoa9SZQOrcS44FUoDaSVL1KLCN--RAqe2OjC_aJk0B52z76aT1FwLeWTVsAzOEN1_ZWWkdouxQAB74FqNCeZJGqXD9UuEfsC1_tjRj5OQrxJ7z2Kt-XvvHBfQWpi0JIesvLcV0ukQBcgrEZIII0llqf78nA8Ah9vxKUZuvXLkWoq0RTamGcLU1uIJwtpq9Q5jyQMRGtxwut8l1PN6ITscP6q6D-bBh6ODl8MqoKUMCD5JREh3HHd5k-FtIkDyEr8MsxTeN8zlYpiqXBTKj0WCOagcnMXjAZKuohrkDHF_LJJMB8mAw4c3UKfW8p_3yzS9miI_pezkYAaqcqMSepZnpkcPAVPwtCHv-ST7c4STxIq10Zf8s_ax5onT6iYBryzSfA1paipUI3euCadOkW-VgPwKcoHVf_JOXmNoWieZJ5gRHLI2AcTURew7tW0tHvvUhLB1_ANLHE1q5-sNmmCxpq5suncLjPco4-_gOLbkAWLko0jD3VOSLPNm3RSBDGLc_iuO0sseY_j4JcdWQ5JPW4c8GTjRSGExtylL4aax_Ftgm8itzM0xzMyxuYO0K2YUMAwazK1gwKlqHpz2GG92bEPP-1tq519rK-jvZS7I-1BSNCOk7OqIaBez3pYz0E8kfxUSWE9Ap61eQXALUkoenrZXuesD2j9z6KaWVpdCXkamAbOQ4D4Xbl8z65vVM7hKCWmdb89ov09CjxCDFGrY5CmPWK1Hr6Av2Gpm9HvZDiarL3fPuPjy6Z01T_J6wsq5Z5Qi1zKR_6zWWQc2utNPSD8dvzrIBUGgIH0u4Q__-BynoI1jz9lShTc_gSN9DcEcWMX1vrLwoUmP9vxqfOfxFagRGjpIX20tIKjo2UeHlNiBKl2A0tb1Gpdq6_F9GnGWxB4VSMR6CEc8Bb-In8mv_eQPVC6bHCyxHukT8i6Yau6HG4w9MKzL2IWnzFUYVb85CO8_SHZviAW9ALT_ga6eBU5pn9sJWC7GTngwapN3KBzrMGtNmP66MbO0AjTrh9Em2qSmSqPfVqbdjs8udlPIDzyrjUVTXGdaK-nRqfxVcMwEqmA40VSPCSCqi5fvo9rvQi13K6G8fN4UUeGzMkpx-e-BKY_M57Jlu6mFhLn_wrQRNx8VwOoTclrTu-J5jjrsZV1mcmYafQO-Og_inFJbY90b91D5kMe8nLOO79yJqUZFPwbFC_0m-q4XC4EF4t_I9Imn9hehZWGtJegqXIo8zIqccZsjopeMgVTxZNreNSnHnyIaPqq8_mF_Eh3gev8ugXEdnEavcw28VDlLcElJW5pcKtK9r1ydx3Z4aNndsxoSZc9aIwmnLIaiSxYBiWmvM4_JA==",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc886cfc87d181a2985571e6c668",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Alan assurance santé linkedin.com/company/avec-alan",
+      "linkedin Alan health insurance company Paris avec-alan"
+     ],
+     "query": "Alan assurance santé linkedin.com/company/avec-alan",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers/a/team"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://www.highperformr.ai/company/avec-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://www.surfe.com/companies/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://www.thecompanycheck.com/company/b/alan/ap10u7en966sz3wdu"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/81835307000050-alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://insurtechlist.com/companies/alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zeliq.com/company/france/financial-services/insurance/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://www.datanyze.com/companies/alan/425715870"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/actualitess/alan"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/alan-profile_b55909a5f660bf55"
+      },
+      {
+       "type": "url",
+       "url": "https://tracxn.com/d/companies/alan/__KN2qFXVmvAcu4_y-zZlsHOt2HnTR7UytCNGd24UxFHw"
+      },
+      {
+       "type": "url",
+       "url": "https://www.annuaire-startups.pro/alan/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc8a76ac87d190610ca7ff008549",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQ2P2LIHKpXkiq1MJxbW-DiFnxMW7r3kzUkPyv2WRuFrUQOvkAX7iZ3hfM990P_URMDg_lkmub4svJvpchSNfhjOkJwz2we3_bA0CmeGm0f3Tu_7wwXfQcVk2bXyS3dmA5GxwCXP293RcZe8HY88MFTMBACzDH-ZHZQLtKgXISrFdWyWHX1BIYZrA0eff8sjaXzPlpXLERl1yKFHEI6wZ-L5qwTqs8PrEAjdTklU2wP93XynknFtPGmyo5nT3CUdqv4BXohtqNQBzLwH0A7mn47eiJ0jxKX-aUei6MVL7prS7IIVAfn7PoQgf1Zh4wfhTvKvKZTXoJDHLD10uRqDgTknn1Y2vP2EF94Zbloy6MLGmVSkr4IOGnaWrBw98XKQzJ57g4xP2lMDnT_jF6OOCfcT6Z2GBBT4bsoJVICokWlJ0UnxzvEXfhMcc5JnX6iQHuX2GjPEsy_uVhabHWxRgh1xq58SRhhm0NNlLdWZP5JNU99ao4EfhrgwWkwQlTPIJAWksxQY3aWghacvUpfHKQuMthx5WnKFDFjPBvYQgchI1VN_J1iJql-u2mhnLNo6WiumKI-z4pfiCpJ4ernnjALK5xQAtgiG4tcmGf4UnghvEz8UvpFRVJDs0Pe9gktIddu38XJuBuAhReb8r4n8xiw0wQe1cJS0jZh8oWf35RPv6WmlRNq1yhTO4mnxDaAOARdtbGB7Wdxz1JWXTk49M-OnBdPiTntmRuvyP1FQDj-IFfDJzh0OkyH8zsk1Wfkfba1NgfBITMZPR592Ur_7u4GBjCe5BUo1Z_WXH_cykVZMY4xq9Q13XYndudKnIS7yjLTwua7zCXXTIsL9wz107yNxe3Id7bbMjLr25VmopyLVpMn72k6Obq9RCA1_51xvcHXZ5PfoDzph4THWbiQRj7fBwEJBpHQIP-8xGD7dn53VxJDqdyqipS38K-FVYuphfT2owV2IGtcamfNyEAiDpO2m5CgBATK675YEutQrbVMZCuWIjIF8oZjaD_uZiyT89soq0ATo22RjqHFN3vK7dO78R926t3XJGHRVkwTbCgg3AnO0OqpnF-xezv_sAxIQNhVbsJMeizNBP7INMXRHjHU18vduTaJr80gSSAmmEOFVC1XWRH6kBlztnbf_-J6rpqPwdLfMVsSdfvgFDithv5-7XqWnwRVPA824Y8t6O0q8zdVuS58T2oYxeDHxUrGxA9LxOzYTDoOQfSLQxKOmO-9zptkPZdKxwRbS4zzkjA7uoaKXxFiz-bIjHBGnu_Ss9vkNYIPdnjicSAnFpKEJ5_1bCL3sDsq0EHgCi7_Z2CL0UNbh_wv4ARfjPnQE0irQN_V5gANtAlEME-HIkjPUvWOB-nc4hXiyRLbQhfhRFxNZYJxxJRjkSBp0jeVIo53FKJ_CK2C70bDIZwYwxOS0jIjuWHbWada75L_bqxNNNMaPNfXZrdCiXF9mf0R472360x5QWmRY_xI9LJPhfoYbsPQu8gS4N8TfOO6Fx0miPNhWsT10LWh5pPj0BFuLkRntoG7Jy5m_-pHtrW9GMM8JfiA2igrmlWIN78FuI5LK4Vo-CnuGgEJBN-9LTjuY02__9Y",
+    "summary": []
+   },
+   {
+    "id": "ws_08d8d68ed226c062006b1bfc8aaa0487d1b4162240749dfadc",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q2-letter-to-shareholders"
+    }
+   },
+   {
+    "id": "rs_08d8d68ed226c062006b1bfc8bdd7c87d199bddb556348aa34",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yQt2JM1OKYkiBGIwt2_cL9piXzrRZm5UNefDzLqH_d3gAhysIOnr4mvlcqIMuBf_Ocu5pdusWBaFLWstA5Y0p7P8Z3uNUIunAnqiWFVkE10asXnRE_xE2bs-i5CHkO0zaumb8LrlDJHuQAQo2XC29Mv7wwYys59j-fxqD3tc9oHnP8pFFbKO85y69KMq3zw7gljbKy1X1dZrgm8PSwXTLR5mDuV-aS2VcBgYYlWQ2LRkhKgsMzmLis5yyaJScyiB8DPk2ICYWHGnSMikEz_hlBs0Bv8sUMnu1Dp-9WaeZqLrxDJum-1FP6MZSu5kRHNH3FGal-tiGVHb0Rm1Pcyc9buR6ZBc_gCgNfqfKHmBY92gwtyBnAnnlS43jVk8uvu61RZs80Vw-RBpjMg6jSkd4r_rd2gFNsg8YB1pRC1pW4C3jihvvWwNGlF-3Wx3CKwn2oFbv8FG8Yh81dpzMTsnfCjAG-1HoU-c0CXWPzBT429HDr0czpZzoXyFp_3k5wXr_qdr--oAdr99IHN_zvFWU_a5djnxzxGUbLKy031fxNlXhaXQiPiOIfr46nP5lXmNlmOXnzs4TwCWyrQjxHBhXXRQ9-ToCyuIiY5kwvfsmesdSSGCWQD32i6pvhYgA7kmuYz0_IHAvUUxRdHGwjvRaMPwELYeP6upDHXH3asHqap992pSkN5Li2oYRnlLzAO4ZLyLvtH14rLvyz0XN2TId7YI8YPlUSlPY4EiTAHiuAGXBzN5IlnZif7JJExAuJ9n3s8YlM8YapFSyeG1MVAKzHfX2aVzN1F2o-ZLkH1XIyJONXnH9J31M8VdmrDsBNdDjQ_7FY9t5atFv002wJ-NNdl8OAkurtj1FIuq38hT_ThwaV_Oe1Z9IuS4cgDQJoLGcBo9Sjwj6EtIBuHYUOMKi0iV03eng2nXw33_4BcNEJEamAQqHQfTMNskRW4ErMgBdOFhPMIssmd-CdTb7uMqJeRNZXCY120ii1zufISmMaP2RtKt5opB8hR1SGDUESmY-ci2xmHHjeguGdbJO8Udr1IhNwIzMPsyEiP5tS6cJYALrImqv_9KmAo_jk9VztNR_Ejcm5w3uSCHGssgR4ZHmqorWGyYN1ryKtB2zLXUgUDmo-qUqEfuMgk5d7HQ1oTS9sHB8eMGPP0NKYu4wFw-9D30WvAzNwRmNkf8ZK8qh8WY5V3d8MzEasEF7zrpMdG8VRGYldK6tvFJdNuJfapAZ64diERq92DF7jwuswrql_SF8omOuKynyFAvFRiOz07dIfC7MC9dhBgLg5l1XoGkeBvF5NaYRTe8Nx-MzanZ_z8fDLp2s__LF269CUDajpa_tqgtz1YI5IkoB8OrExIvp7KuCTykzkDS5VUc91i8SF0oEZUHJeDn0Ec2xRqEd4X4oDWB4w_nEnOQAHXKcMe9uXHSzS79yj2fbSEayQWZPVsP9CNXPuB9tYE7l9-V1Vdm98IYdIZ6pzdnr24gQpnCrAo9yKUeWbGNKHlccFvmyHLkO9ZazjtsqTe6t2w5-eirk2LN4X-1G_Y7qcJfpHMC7ccMJbcGAdU_EJBqvMpddfhaiR4-UtlwnmAj4vKqkaTpyP_H1vwk8KK9IqnFHk0OF9owmitkitYGrmvOLE-o51Y9jJGepQThPU1fdiJr9bebWVn5cgRiDC8dPntJpS00dcpJMYsITpe_nNxdqiCOp1LkceTq1yA5oRIwbLK3kDj-kgscJsS8tuVqrEEtDlQAXQs0uF03metSkHZIakateqwyXKvXO3GavIwkdF-S6HUFWwP1cp4uf5U7eJwljOb-mig06wblQGie3NmEk2JdVaXRZF22Jy8ancdkoqeHY9cawN6hxvBwJHR4FpwZOMzZCa9oTyUt4jlBXXQi6fGLyy9kmbnVre9a8bnBAJqEAH8YQBlshrtR-aSEbB-kAOmUGbkGcH_t4RHGco-mm0is0ocO3vxSqOMikcMVGPHZpHopshVXURENQoxpK8d4tRao5LhBWnejWsXioFgRLgUreUGS2EGGSH-KpMDdJ4JQX6cPeqKTEsERZGOL-I1Q8dpErow_PoWthRGp99AlW-nt4ox8VN-fhRLvhCi1X_OkBC7TsVJ1F__ddeFffkkJhExCFFTgsFW8CCv1iJ4u4d0Sa94NcMxixtS3MoV8fQPhBEq0JypQVkquuKzKfliQtlinxpyLMRosavLTXRm8EWbPiS1tr8ci6M9AjQ2e4ElyIoVEDniI9MprEZ7_W7ZgD1E8t-iJgAjUD_HWzT5gGOZQwCb6sfVDEJjCmVCL0d9-J_BlBRtkHk9o17kYAsBSZ3_GDwhTnCIDKD1irYqHSfzNcWwicqHevesWlP2P7c6JSmW9OLXVZ3dUAEhtA98suzy35uFTZgkK_qAo27pVwC8qPcIJP8gedFAHUeUeFC0kUu44xcF4BStwKdPqKdJ3XnUP63LTr3O0CG0_fc5jkp6P3IG1fvp-Oi4UdNYyjWNuSdIMI_P4ZLvCZx5x28IEoHY0FB5I1v0gN7cu5UJuavQ07mbvQCMRRk8jUeT5jsDfaYTGKi7zEhAxYoOvU9kg_zPXSkRI75qWLwIj6lSxaACaue_By67ehM3OTRkbRBPmQAMH88OH5KrUYOW0werQbZyh_FoGszKTlsyKCy6O3n3ygvDWpf3myfOJ_WvAr5mkvknCGrl5zqgY0uZoj-HyPqGAgIVwyjuujk38csvIm4HHGmpTs_tAQUSanUi6UhE-sFosGfxA82DBbaDHNcwSZatiL-cp2yhsgsl65x9FG134LXTtjcKruxU0nEn84dqFRCCyRcbElCUCbT1aLLRkpp79VFO2JG_XqvAdCA5ZlqgnfEmrY=",
+    "summary": []
+   },
+   {
+    "id": "msg_08d8d68ed226c062006b1bfc8d3ee887d181c5940c2b321f01",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 246,
+        "start_index": 189,
+        "title": "Everyday life",
+        "url": "https://alan.com/en/careers/a/everyday-life"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 840,
+        "start_index": 809,
+        "title": "Alan | Le nouveau standard de l’assurance prévention : la santé n’attend pas",
+        "url": "https://alan.com/"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1156,
+        "start_index": 1066,
+        "title": "Alan's 2026 Q3 Letter to Shareholders",
+        "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders"
+       },
+       {
+        "type": "url_citation",
+        "end_index": 1555,
+        "start_index": 1465,
+        "title": "Alan's 2026 Q2 Letter to Shareholders: investing in the next stage of growth",
+        "url": "https://alan.com/en/blog/discover-alan/a/alan-2026-q2-letter-to-shareholders"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"match\": \"exact\",\n  \"match_evidence\": \"Alan’s official careers page identifies its largest office as being in Paris, France, at 117 Quai de Valmy. The name and location match the lead. ([alan.com](https://alan.com/en/careers/a/everyday-life))\",\n  \"match_source_url\": \"https://alan.com/en/careers/a/everyday-life\",\n  \"rejected_candidates\": [],\n  \"website\": \"https://alan.com/\",\n  \"website_source_url\": \"https://alan.com/\",\n  \"linkedin_url\": null,\n  \"size_value\": 1000,\n  \"size_unit\": \"employees\",\n  \"size_source_url\": \"https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders\",\n  \"positioning\": \"Alan provides app-based health insurance, prevention and care for businesses and their people, describing its pricing as transparent and without hidden fees; it does not state a price tier. ([alan.com](https://alan.com/))\",\n  \"positioning_source_url\": \"https://alan.com/\",\n  \"events\": [\n    {\n      \"what\": \"Alan reported that its team had grown to more than 1,000 people; this is a headcount figure, not evidence of an office-equipment purchase. ([alan.com](https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders))\",\n      \"date\": \"2026-11-03\",\n      \"source_url\": \"https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders\"\n    },\n    {\n      \"what\": \"Alan reported that a clinic at its Paris office had been completed by the end of Q1 2026. The source does not identify a workplace-equipment supplier. ([alan.com](https://alan.com/en/blog/discover-alan/a/alan-2026-q2-letter-to-shareholders))\",\n      \"date\": \"2026-Q1\",\n      \"source_url\": \"https://alan.com/en/blog/discover-alan/a/alan-2026-q2-letter-to-shareholders\"\n    }\n  ],\n  \"current_setup\": null,\n  \"current_setup_source_url\": null\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_enrich",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "match",
+      "match_evidence",
+      "match_source_url",
+      "rejected_candidates",
+      "website",
+      "website_source_url",
+      "linkedin_url",
+      "size_value",
+      "size_unit",
+      "size_source_url",
+      "positioning",
+      "positioning_source_url",
+      "events",
+      "current_setup",
+      "current_setup_source_url"
+     ],
+     "properties": {
+      "match": {
+       "type": "string",
+       "enum": [
+        "exact",
+        "possible",
+        "none"
+       ]
+      },
+      "match_evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "why this is (or is not) the same organisation"
+      },
+      "match_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rejected_candidates": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "location",
+         "url",
+         "reason"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "location": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "website": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "official homepage URL"
+      },
+      "website_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "linkedin_url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "LinkedIn company page URL"
+      },
+      "size_value": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "size_unit": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "employees",
+        null
+       ]
+      },
+      "size_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "positioning_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "what",
+         "date",
+         "source_url"
+        ],
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "date": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "current_setup": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "current_setup_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 14
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 36665,
+   "input_tokens_details": {
+    "cache_write_tokens": 370,
+    "cached_tokens": 4491
+   },
+   "output_tokens": 1172,
+   "output_tokens_details": {
+    "reasoning_tokens": 710
+   },
+   "total_tokens": 37837
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

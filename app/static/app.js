@@ -228,7 +228,7 @@ function bind() {
   };
   $("#demo-open").addEventListener("click", () => demoAction(() => api().enter_demo()));
   $("#demo-reset").addEventListener("click", () => {
-    if (confirm(I18n.t("Reset all demo edits? Your other brands will be kept."))) demoAction(() => api().reset_demo());
+    if (confirm(I18n.t("Restore the original collected results? Edits to this research example will be replaced; your other brands will be kept."))) demoAction(() => api().reset_demo());
   });
   $("#demo-leave").addEventListener("click", () => demoAction(() => api().leave_demo()));
   $("#demo-next").addEventListener("click", () => showTab($("#demo-next").dataset.next));
@@ -247,14 +247,7 @@ function bind() {
     const u = e.target.closest("[data-url]");
     if (u) {
       e.preventDefault();
-      if (S && S.demo) {
-        const source = await api().get_demo_source(u.dataset.url);
-        if (!source.ok) { toast(source.error); return; }
-        setGuideMode("none");
-        I18n.text($("#help-title"), "Demo source card");
-        $("#help-body").innerHTML = `<pre class="call-pre">${esc(source.text)}</pre>`;
-        $("#help-modal").hidden = false;
-      } else api().open_url(u.dataset.url);
+      api().open_url(u.dataset.url);
     }
   });
   $("#campaign-select").addEventListener("change", async (e) => { await api().open_campaign(e.target.value); await refresh({ pool: true }); });
@@ -477,18 +470,20 @@ function renderTop() {
   $("#nokey").hidden = !!S.has_key || !!S.demo;
   $("#demo-banner").hidden = !S.demo;
   $("#demo-open").hidden = !!S.demo;
+  I18n.text($("#clients-heading"), S.demo ? "Illustrative exclusions (no customer claim)" : "Existing clients (excluded)");
   renderDemoGuide();
 }
 
 const DEMO_STEPS = {
-  brand: ["A fictional workplace subscription brand is ready. Review its offer and facts, then explore the target companies.", "pool", "Explore Company pool"],
-  pool: ["Filter ten fictional companies and see one existing client excluded. Pull company pool replays the local list with your filters; Contacts (LinkedIn) can search your selection.", "contacts", "Explore Contacts (LinkedIn)"],
-  contacts: ["Review seven fictional contacts, search the remaining company or use web fill-in on an unresolved result. All searches are offline simulations.", "leads", "Explore Lead prioritisation"],
-  leads: ["Compare A, B and C scenarios, open a row to inspect evidence, and replay enrichment or assessment. Ratings are preset demo outcomes. Export the priority report or continue to outreach.", "sequence", "Explore Outreach & export"],
-  sequence: ["Open Personas & templates, edit a message and inspect filled-in company outreach. Export creates real Excel and Markdown files clearly marked as fictional demo material.", "brand", "Back to Brand"]
+  brand: ["Review the brand facts collected from Manutan's public website. This independent product example does not represent Manutan or claim customer relationships.", "pool", "Explore Company pool"],
+  pool: ["Filter the actual French registry results by industry, size and district. The researched shortlist is also included. Pull company pool performs a new registry query, not a replay.", "contacts", "Explore Contacts (LinkedIn)"],
+  contacts: ["These business roles were found through public web research. Source links open the actual pages; they were not verified through a logged-in LinkedIn session. Missing roles remain unresolved.", "leads", "Explore Lead prioritisation"],
+  leads: ["Open a company to inspect sourced facts, information gaps, actual search records and model judgements. Assessment was run on the collected evidence. A new assessment requires your API key.", "sequence", "Explore Outreach & export"],
+  sequence: ["Review illustrative outreach drafts filled with collected company and contact details. Templates are examples, not company statements, and no messages have been sent. Exports retain source links and the snapshot notice.", "brand", "Back to Brand"]
 };
 function renderDemoGuide(name) {
   if (!S || !S.demo) return;
+  I18n.text($("#demo-captured"), `Collected: ${S.demo_info?.captured_at || ""}`);
   const tab = name || $("#tabs button.active")?.dataset.tab || "brand";
   const [text, next, label] = DEMO_STEPS[tab];
   I18n.text($("#demo-context"), text);
@@ -1440,7 +1435,11 @@ function bindLeads() {
   $("#ld-import-seed").addEventListener("click", () => doImport("", ""));
 }
 
-function sizeText(x) { return x.size_label ? `${x.size_label} employees` : `${x.size_value ?? "?"} ${x.size_unit || ""}`; }
+function sizeText(x) {
+  const sourced = x.enrich?.size;
+  if (sourced?.check === "verified" && sourced.value) return `${sourced.value} ${sourced.unit || "employees"}`;
+  return x.size_label ? `${x.size_label} employees` : `${x.size_value ?? "?"} ${x.size_unit || ""}`;
+}
 
 const CRITERIA = [["#ld-dims", "dim_rules", "dims"], ["#ld-tier-rules", "tier_rules", "tiers"], ["#ld-roles", "decision_roles", "roles"]];
 
@@ -1564,7 +1563,7 @@ function leadDetail(x) {
   let con;
   if (x.known_contact && x.known_contact.name) {
     const k = x.known_contact;
-    con = `<p>${srcLink(k.url, k.name)} · ${esc(k.title)} <span class="badge b-verified"><span data-i18n=Confirmed&#32;current&#32;on&#32;LinkedIn&#32;in&#32;②>Confirmed current on LinkedIn in ②</span></span></p>`;
+    con = `<p>${srcLink(k.url, k.name)} · ${esc(k.title)} <span class="badge ${k.verified ? "b-verified" : "b-unverified"}">${uiLabel(k.verified ? "Confirmed current on LinkedIn in ②" : "Public role source; LinkedIn not checked")}</span></p>`;
   } else con = "";
   if (x.contacts) {
     const ppl = x.contacts.people.map((c) => `<li>${c.source_url ? srcLink(c.source_url, c.name) : esc(c.name)} · ${esc(c.title)}${c.email ? ` · ${esc(c.email)}` : ""}

@@ -50,8 +50,6 @@ def account_rows(c: dict) -> list:
 
 
 def linkedin_label(ct: dict) -> str:
-    if brands.load().get("is_demo"):
-        return "Simulated only - no LinkedIn verification"
     li = ct.get("linkedin") or {}
     if li.get("status") == "current":
         return f"yes — currently at the company ({li.get('checked_at', '')})" + (
@@ -106,7 +104,7 @@ def export_xlsx(c: dict, s: dict, out_dir: Path = None, tdata: dict = None) -> P
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{brands.slug(brands.load()['name'])}_prospecting_{c['id']}_{_stamp()}.xlsx"
     if brands.load().get("is_demo"):
-        from app import demo
+        from app import public_demo as demo
         demo.mark_workbook(wb)
     wb.save(path)
     return path
@@ -121,7 +119,7 @@ def build_report(c: dict, s: dict, prices: dict, tdata: dict = None) -> str:
     tried = len(c.get("accounts") or {})
     L = [f"# {brands.load()['name']} — Prospecting report\n"]
     if brands.load().get("is_demo"):
-        from app import demo
+        from app import public_demo as demo
         L += ["> " + demo.NOTICE, ""]
     short = _shortfall(c, s["target"])
     if short:
@@ -144,12 +142,15 @@ def build_report(c: dict, s: dict, prices: dict, tdata: dict = None) -> str:
                  + f": **{kept} companies**. Headcount and address of registered companies come from the register, not from AI.")
     else:
         L.append(f"1. **Company list.** Imported **{kept} companies** from a list; size and address are as given in the list.")
-    L.append(f"2. **Find the right person on LinkedIn.** Went down the list and, for each company, searched LinkedIn "
-             f"for each persona's job titles in priority order ({' → '.join(r['label'] for r in tpl.search_roles(tdata))}); "
-             f"a contact counts only if "
-             f"LinkedIn shows them *currently* in that role at that company (the evidence line is kept). Companies with no "
-             f"match on LinkedIn could be enriched with AI web search (the source page must be among the pages the search "
-             f"actually returned), then re-checked on LinkedIn.")
+    if brands.load().get("public_snapshot"):
+        L.append("2. **Public-source contact research.** Business roles were searched on actual public pages and source URLs are retained. No logged-in LinkedIn check was performed; current employment and purchasing authority still need confirmation.")
+    else:
+        L.append(f"2. **Find the right person on LinkedIn.** Went down the list and, for each company, searched LinkedIn "
+                 f"for each persona's job titles in priority order ({' → '.join(r['label'] for r in tpl.search_roles(tdata))}); "
+                 f"a contact counts only if "
+                 f"LinkedIn shows them *currently* in that role at that company (the evidence line is kept). Companies with no "
+                 f"match on LinkedIn could be enriched with AI web search (the source page must be among the pages the search "
+                 f"actually returned), then re-checked on LinkedIn.")
     L.append(f"3. **Stop at {s['target']}.** {tried} companies researched to reach {len(rows)} accounts with a named contact; "
              f"≈ ${cost:.2f} of AI usage.\n")
     L.append(f"## Target accounts ({len(rows)}/{s['target']})\n")

@@ -1,0 +1,732 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Swile (Company, Paris, France, website https://www.swile.co/).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0c686e76599ed4ee006b1bfccaa65c87d196af9d89f44a0c61",
+  "object": "response",
+  "created_at": 1796996298,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996314,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 826,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 74111,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0c686e76599ed4ee006b1bfccb355087d1b829674a4e23998f",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zaSQbBJ2YQTyZXA6Mn5o4-rYZonRFxJUz5ylOQ3ZPWOfmeZUX_JA62R2Qz2FyqMRnzaRePm0TQsABEADf5zg-dIlS05iBzDITwn7XWZaIRF7X9jb2jNcQBMfILxYCEiXSQgiADavhzGOl1ZI1MPpwt4kC7ZF1rA4GJD6Icys_QEcy1uAMuclwHz52urzW2SsPtpFtOpoCB631vLwLR6sW946W6n4mb7obpTYLEEHupQX-5RUX0n-9bPfkgHf1Ls8WPPv85DEeHbypJLF_XYCSUmnh0Of87mbmFADQ9SzHY_rBH6sqC_wZ2w5Emw1dfROOAydDJGVnqf1VUKu1-Z2Ej8juUQfCK9VmcYx-6HmQdSXkHCXaErTudWbgfkzlcsyTo-FOB-y9a_LGemmeHMJRZhWaey9HdtVswuvp5ALfoky1Bsna69MZbHmkLkhd5a3jLVBUSxi3H_YWiUZ34dU6xphozPQgHADx3pFpgjm6z77V1qRfjp9hRG8jGqxStW3nbrScaCSajVt9WoErBncLtCTO8mj7Mxzurce9J0OV1gXlqEPEFc508v9SNmH0IGwq-O6HI4Vd8xT46XJW08AN50TUIE-VVBf8QRPfA7OgKBhGtFO0EYGMJnD6G1AnPdv3zQb9fmUCsEkPPL3eloiQSVd6-WhjaleCMgG57q-0nV637s2rkV2tSGFW83KeLHhxtIHruXf19xlG74KTek45q2Cmz-2yXWQiMMy6Cv4DX7BYHs_5MOUUMnIYgTl8xmPwWheJt9US5fDiYZxccGwSJ1JSgxpCwny0mUTyC3y3BVFiJHV9FTDZZjzlpWy7PkWbUfqojMJIHM3qV3-jRCBU33wgnl0KQyfhzQ9f0j22PomFTB71UaXN8VQ86HS2HJ4MmMMgddlWjWvWxENT6dWkR_flHgRsynSD6yFwXWHR7te7Q37-cvKD6WtlJCRm-d8hYx-UPAd7k0MQs8bqtLj5HntK7WCzveXkTWohoFRT4I1JBSH4zZ0VejWPLtwAVeNzWWeCA548uPFif3StA2IbkWHd3eAGcXVVMBUMT_AYQ9VdclG8dBtjG2puqOLxpZXOqxzgTe61VGB4TWJuYtzlwABpI_CZW0usRrBJWgipm_SR3p9r3fCqNaRZX9oCoXn95HbT0SbkQTJkFQV7IBL3dnBLplu5bosXy3gmbxBfr57lO7UBoqmRwLdXt0nXM3_vSVru7uIUbZ44wQ7wwG7iYHgD2ZUwLm-iUZJPKXTsU7qkpFbyCTL0aKWuO119107J3EJuEUa4W48H3QQ48z4zzLS_vds9NQcdL52VimgD15TKnqL17RrPpP3jG4LTsx0TVKcmlA0kGxUUV6_y_dh3gBxcna8qi9Mu3jH5-DnQ-kXO0rY4idVlSVXU9fEOBMdr4wmf0rlHfFjQ5fKw3ViEFfQ==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c686e76599ed4ee006b1bfccb53e487d19bd7152774456e80",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ Swile \"Workplace\" \"Paris\"",
+      "Swile office manager workplace facilities manager Swile Paris",
+      "site:swile.co contact téléphone email Swile Paris"
+     ],
+     "query": "site:linkedin.com/in/ Swile \"Workplace\" \"Paris\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://startup.jobs/workplace-manager-swile-7830620"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-life-manager-paris-swile-LprkKK8z"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/legal/company-details"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/careers"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/qualify/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-emplois.html?vjk=29fac08a9937763f"
+      },
+      {
+       "type": "url",
+       "url": "https://help.swile.co/hc/fr/articles/31312263743634-Que-faire-si-l-un-de-mes-collaborateurs-rencontre-un-probl%C3%A8me-sur-son-compte-Swile-ou-avec-sa-carte"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.fr/Emplois/Swile-Emplois-E2109582.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://help.swile.co/hc/fr/articles/9753231458578-Que-faire-en-cas-de-perturbation-de-vols"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-l-paris-%2875%29-emplois.html?vjk=f3c7a5857e31410a"
+      },
+      {
+       "type": "url",
+       "url": "https://www.swile.co/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/85664359.html"
+      },
+      {
+       "type": "url",
+       "url": "https://help.swile.co/hc/fr/articles/360020503419-Que-faire-si-je-ne-reconnais-pas-une-transaction-sur-mon-compte"
+      }
+     ]
+    }
+   },
+   {
+    "id": "ws_0c686e76599ed4ee006b1bfccd28a487d19779acb8925cce5f",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Swile\" \"workplace manager\" linkedin name",
+      "\"Swile\" \"office manager\" \"Paris\" linkedin",
+      "\"Swile\" \"head of workplace\" linkedin",
+      "\"Swile\" \"people experience\" \"office\" manager linkedin"
+     ],
+     "query": "\"Swile\" \"workplace manager\" linkedin name",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/workplace-manager-swile-7830620"
+      },
+      {
+       "type": "url",
+       "url": "https://alumni.skema.edu/fr/mobilites/xavier-monty-est-promu-general-secretary-chief-people-officer-de-swile-a-ce-poste-depuis-novembre-2025-15591"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/thomas-mouron"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-life-manager-paris-swile-LprkKK8z"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/sebastien-lefrant"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/farid-bouzidi"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-l-paris-%2875%29-emplois.html?vjk=14174d1934c3b72e"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/xavier-monty-dg874"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/customer-success-manager-hr-paris-ou-montpellier-swile-4714401"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies-v1/swile/equipe"
+      },
+      {
+       "type": "url",
+       "url": "https://www.vd-communication.fr/nomination-swile-chief-people-officer/"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/office-life-manager-montpellier-swile-2502411"
+      },
+      {
+       "type": "url",
+       "url": "https://www.datanyze.com/companies/swile/430071959"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies-v1/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/jeremie-sicsic"
+      },
+      {
+       "type": "url",
+       "url": "https://wellfound.com/company/swile/people"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/customer-success-manager-mid-market-h-f-n-paris-swile-2387725"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/organigramme/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/biographie/xavier-monty-dg874"
+      },
+      {
+       "type": "url",
+       "url": "https://www.collective.work/profile/emilie-hytte"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/event-manager-b2b-cdd-6-mois-swile-6982350"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/org-chart/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://www.datanyze.com/people/Bruno-Montejorge/3180074795"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c686e76599ed4ee006b1bfcd1a90087d1bc8e7734213ee335",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zaZgvdAn8YlomRmhabKzZLg1sdwVVuVKK-UFili1N7Azzix2YyJNj7tiUhoQYLzaTpdwjk2F6722pr0EJt5kwNUj3KXXmmEuaftUQo90Srgmai0TFoyv-Rgwfyk4xvSLGVWaLd85GmJ7oclzgQK9EQdPOBWWb_PtLzLOIhnX2C1Nm-HCdKT5WJkrq6BjE00ykzWDg0enO5OClJTQaT544NO8eQaf1RdNEsxILppoA45Y5peBOkT9uHVZ_E--Ej1rofjq1vv5658OsRTiv-F_ImBolSowJsWkRockQ96g4TXMenoXNw3y3E4QHd8C-8V40p04Ir01f9kaJqjczuKP3jVm2UdN4LPuubr89tHfYOSdX9wzLrj4gQKDOGqO-VXHvUoneAVll9VPjayD8dKlSQn-Q6vwHTGtHXqU8BDTcxNO4PD6VjKee39xt03jd0PkJUn6ejyHZAolODH5epqk-kkaM21ZQwc09uQAYiIUlN9FBo3q0PQolodtv5RwvZyF3SJ3yaIMYO6YuMC77j0keLoajk_TxSEN7AnUPJRIm9DY-te-C8sBcd06JJffSc6RsupTI7BeUcm94CQDAJsQJ7Sx4ORbyKxrUuzFb8UIhv00z0bIn03iMO1Xdx-xJOjkE1pE-KjF0tOrgtY1hQulSo2YHo26Cg1mHsiq8SwyfdDvcAypNIBvK_nnTXtDbtXcb4O33ZpChRoupWNV64OOULtM4IVjdCXRtB9ermw2wBP9lR0pbxGT9mpm-6Rb8dBKvm2YJ4erGk84qYI9V8ISnj5GcFxxxsKkSpjk5qun2617f9P8YkIYHE28gJZUW96p5xY2xM9g-HoOleACL1g9jJEsWkSIR4J4jHYHb0enGmOXl8V-662JVGQIUFKKkuuk-imAcZVGdCU7oZ-kGfNGHSPRjTFq7kYqqwERVfeG442QsliQX5FxSegR_51w_2aLQu58mX0l7-fUuaM4ww9MQGcTOHWsEQOYMoHs7ZM975PtUjD5m0L8CdJbh09Yd_wNbYpAwF9LFfJfplLyt5DN1aMnji88LKOwdmskKp0sf1CdPFQwRb0cG_ogKS_aC_sRlOuhh9sZDROOUXlOWT1796-aFtEH74NJy2PvBoM_u_kFV_uDMiaidsaFRUPQ80w4VXQps__CZONx8cxvkzzmvbvl28rjprpN_BUEA6gIL7stpyb2XD1SW69hvk_88bLil4NYFS4mpdS0yB4GbYhamUc3K-7ewbZe5zC_f-Xxa7cO2Hw7sT4yTWkFCU_DJuqtnD4Jx-MInDw1hSD_Z8FJEtxVsqeCTVtJ5s3YL8y3vTbIaBowuWUweMkiGwwp1IksPO9ym6U-gn996oxl5T0T15_Th7-lyLW2-tuvsS4WGPkX3ICcjVbKjrlP7qIi3fgvtoMK1YfJCrqOG4s0Uo3iGFMq7M6-T1zMPA7m4xKciWMqyXv6rl7zAWsk4Z3YNDcFLT",
+    "summary": []
+   },
+   {
+    "id": "ws_0c686e76599ed4ee006b1bfcd1c31887d1b8fa4003353c3daa",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Mathieu Irigoyemborde\" Swile 2026",
+      "\"Mathieu Irigoyemborde\" linkedin Swile",
+      "site:linkedin.com/in/ \"Swile\" \"Workplace Manager\"",
+      "site:linkedin.com/in/ \"Swile\" \"Office Life Manager\""
+     ],
+     "query": "\"Mathieu Irigoyemborde\" Swile 2026",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde"
+      },
+      {
+       "type": "url",
+       "url": "https://www.footballdatabase.eu/en/player/details/318101-mathieu-irigoyemborde"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=v4-pzbKmgF4"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pappers.fr/entreprise/irigoyemborde-mathieu-882431943"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies-v1/swile/equipe"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/actualitess/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://www.cbinsights.com/company/lunchr/people"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.zero-bullshit.fr/sujets/swile/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/org-chart/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://devw.ai/meetups/19/meetup-14-swile-paris-28-mai-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://team.swile.co/"
+      },
+      {
+       "type": "url",
+       "url": "https://get.swile.co/fr/global/etude-attentes-collaborateurs-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://corpo.swile.co/travel/teams"
+      },
+      {
+       "type": "url",
+       "url": "https://www.quelmastermarketing.fr/master-innovation/actualites-master-marketing-innovation-et-territoires/swile-comment-une-start-up-de-montpellier-est-devenue-une-licorne/"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://figures.hr/fr/articles/remuneration-sortir-boite-noire-table-ronde-swile-natixis"
+      },
+      {
+       "type": "url",
+       "url": "https://www.footballdatabase.eu/fr/club/equipe/21247-saintclement_montferrier/2025-2026"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/organigramme/swile"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c686e76599ed4ee006b1bfcd3f9ec87d1aab5574ebd18d8e1",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zaJbxH2GgsiNngx0Oxy2ajTeXTlYT_rZ56Y5LLtQUQihkv6dgTncM8ztMnpOeILqHqfKswap4P4qtoJvvbqHfWHsMW3j-OvlBqKHTsujLNwfiR9UoIOmBEOafaFBFkxniVs2Vf2wKC5YdYBEIB9-c4kjqcXqlo7PWv6aMYjw2ouKk7RQAFPBDBZcLq2QnDxALujI1oboU4v_bP25E_NmuVZzcGEoMZ21xIfGEukAvotbAh5cO-g7VhoZh6SnOR0jgrcHgC5KFTAP7pRm0nYEF95-GDeQd33n8GLTnZo6fEx2BuDrzSeYtKO2WxhYHr2iwp3mXUt7iwi1CW3znSI0k9xcgoN1Nuak7eKjJj-x_9XqJKYl-SvILXGhJj1OUn7Nj0-T6GBz7DNoluFdyil_Y1EpxtkpYd-UHQCjkh0-QM9ihLnTc9SwKjzvxYaPPN0KrNnbEbfNefWfgyjXNq1fY9Jea2XKEaLVnXXzXQpQ8iVhGll70YqTk7BjZdp3VVe8fFLkmetDvYFQ8g_ECSYY9dAsRb1ZPlZAYPv6KxSXHgZVGN3lfi_HDFuaq5unyU2HV0yOwh1erBux4VALg0a7KDq85mtG2wwE1XEvaNJ_t22Jh9iaztCwDjTN-NA842Fs8es0r2id3Y5mq_inrAIhV2fSkF8RYLwBE6HbmHcuYSwOPtuuTy-jDnpf7vcv9N7pwA9k-hHlhGN6RG70DYn28vOkL9hcmW5XiMLMnaRs4hWyjw4mr91artZh4Dg663pALuOH77vpIiuEcKSfO6LCiGUwArOTzqANyLyK0N0ExmAeOSKL_Bx1wRe6_x-HSsJcC_fBfnIsw150YQwi9fuFgNF8CEcgcFDVS7P8R-n4DKvOanlI3elEpCnCiV_Edz4-XvyJwwRvy-SLboUemHom_FgVzScfFI14quXElN4xMS0Cjc2ytq9o6pcqnaYV4JLjVXHIfPMLvN3qwLoBAUG1xr6DHcK3XNxf4Sri37PYFNi4B9gamx_0cVcuhisgSu9YmF1jsUyoYVx4zonzJKO6c5_D0noQUwyrctm-s0FV3-BS7pMYTD8cNiKWfLpoLy798dq7PUjfPZ_3Q1FqGQUbIjsvuEJbyhPHNoEA_UYC_Zjto2FP0ZUNFT9GbDk6ozbwIm5roJiazo_93_NU4GxCVuEQ9MSY4-aisq6-06KRymbMrGVuxsPES150PQwtygmiSXEooAtcwWuwEL6gOKmLhw9jcvfetKCqe82KdGjimEbwicsqWmueNkmAkxvpXVzRPiPAGYxRoQxKdeujlHrXMBU15DznLpQJEbJ_yTmj8t6tQhBXoN6Cz9Zoq-_yoekwCnlh76-lCyPQonBw_k407T510PI190pOa4LCpXRhFT6GjyTjyHlXF0lxp7WxDnTLwl-Sygxexz927ckvQdydgCw0-gdUooHaqgI7zVj-AMpbQLda9lFknSQ4Y8B0lR8pF8laONX7gc3lTkSPLWzP-8aOfZL8d8n07LtdFr6_uLKCTbUOmS-V07NDMeLZh6uWpzc4LWXPEoPTPn7QLtzUC345QUpQ_pJf2-wb5tCwwSGlgIc2KG8A0WVIL1hq-5QTpYHsvrjR-7TKI2c2JW8_in1XYi-40ksaoNF-MqIH8uUBt3lwEEFnPw4eEtj36qrXD7NF9t4BMZuu1ygeScsEuIB-1UZmCbcScWkUuxeoijYgoYxhQ29vw963O_k_cnhRvj1-E2th6rAVibh3_jltiLshiDoCQMQk0woqIkx7BKbW2cThWm1lQWZW44jDxnNybYYiur3UhNTBYO5YNi9fmcR30g0tXbM3t4PELmqEAsBCykHdDS_DHl5zG51HZyAX_dZ1SlPbOVQpISVZ752S4DsvmJt9slkaFQ5iVqlEMCk-4-gFABiHS5-0QBa7Z7Y8eg-i_3c-l099Dj6AWtOXClAw==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c686e76599ed4ee006b1bfcd450f487d1b008f0ef2c4ff42c",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Swile\" \"responsable achats\" bureaux",
+      "\"Swile\" \"procurement manager\"",
+      "\"Swile\" \"workplace\" \"manager\" name",
+      "\"Swile\" \"office manager\" \"2026\""
+     ],
+     "query": "\"Swile\" \"responsable achats\" bureaux",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/swile/2f8b40b1-29f6-4929-9666-fc66748c4e47"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ziprecruiter.fr/jobs/497673387-strategic-procurement-manager-a-swile"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/thomas-mouron"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/workplace-manager-swile-7830620"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/strategic-procurement-manager-swile-7674095"
+      },
+      {
+       "type": "url",
+       "url": "https://www.datanyze.com/companies/swile/430071959"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-emplois.html?vjk=c4a3db543fe21444"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.talent.com/view?id=089492c689e0"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies-v1/swile/equipe"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-emplois.html?vjk=36d9fc47490d3db8"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zoominfo.com/pic/swile/430071959"
+      },
+      {
+       "type": "url",
+       "url": "https://alion.io/company/swile/jobs"
+      },
+      {
+       "type": "url",
+       "url": "https://www.welcometothejungle.com/fr/companies/swile/jobs/senior-procurement-sourcer-m-f-n_paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zoominfo.com/p/William-Kunter/9674756875"
+      },
+      {
+       "type": "url",
+       "url": "https://quirecrute.fr/entreprise/swile"
+      },
+      {
+       "type": "url",
+       "url": "https://talent.daphni.com/companies/swile/jobs/65947641-strategic-procurement-manager"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/swile/0d971960-2836-4cb6-880f-39cc6e169324?lever-origin=applied&lever-source%5B%5D=Welcome+to+the+Jungle"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-swile-l-34000-montpellier-emplois.html?vjk=838dd2691c9a51de"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c686e76599ed4ee006b1bfcd7f5f887d1aa90181f101e5ff4",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_za_70J-Izz_yoL7_hoSGj1GqRRmlTOHncFjIetsZ8JA8a8g7VClXH8xl-V41EYNsdmyYXTIs5EwO_dCx__GIZ3Q4eN-H_4pjhLm360FwA_gvfCtfBaPk9Rhuya7TWQDD6KiupleX58P8G-LmPlpz_nW9YyAGr6gOYyzy0_s6Aik61EEwjE49RYoAbKMRpVXtPHUaKOV1L16BQAZsDsBRT4DuZNK5IFszgCvbQhvqaLDere22oLq9wvkbZgRkU3WofZeIwZUlpKTSPgcE--89tkk5UlpOLRnS_fqzvfhm2YVrm8zUowlndEPjrDE9ILDE8aRD1_bPwLTzpct8E0_T9vBLGHEYsgLo0U9lA8UIzL9hzLN003MYXvGCeKt5KYA6K-BBAAjrKo4C7GDji--0Ck76rK9YFceh21h43-e_eyMnLWbQV7YfVkwf5c8faHASwbQtArZ8fFHtdCmn6zYMjXcshsQ6Y2Bdk92AOaXS58EaudFm7lSCNQFEaOluMQPUmqsxJw_jGgHHd7yDALJdlyn5ny8dHKGFg_6OvaPiTewRu1INoE8E1KYc7yKWmWco8_KVHEdJi0RJ4QnYpikW-PZjV1P_LEw6quIfIGw5T-I0iOPRXJceybXyEFIo7gd8f1uy8Yxf8qXd4Qee4caXo5yDVcuErLs4wcd_HkG5-Oj2177-4hnPmhtDXXy4LubTxQcDhTKTRzMB9KVWu_KqddsyD2qd39iKbhlNo-nzJpvsPzis9904vpyAoi9h_k-piJRum5SActZ-V0a4zmADJpAsIUzadu2cODrFTQOBhV6a0xDirVVxbEHg8_oCTHNxkOhKzPtIdJc0s9JjfgcyCfG2vKBQXn7RJgEgyT9ZzkB70O4vjl1pG2pslOtVvXImXfm2OJevHL385HMSWGjFmAEjRlPfZeNXLzMmAwP1wW8UMGy2U5sG9L-vTnh9d6U7QJSnzB0VzaXi__6Dpj6AtwnRZovUvnOcXTHMJBJCrIgoZgniIyPcil3rMAHNDprHlvpUSbN8_jinh0ve04tl8hQjHdIl7EaJfnfSFA5OIKKuIZv1657U5OFpksFZh1EZo94JrDeQWBmD6vXcK9kjFz7Ynat4ZvNF6vODhinSTXSzOM6a_U6iVxsPTLH8ckQANVVvxxJUa_pC-OjrslW4supzNZWZz1Focqb1PXmt0Cl2gL0pq0PSB4auYFx4OtvKiJwKT3f0zsUrGfCjlmnmgDWqyINDM67UCH-d5PPGMluKoeqv2GknY-l4lAaBWFnC3_D6h7lxRqBRIk_7QcHNU6QngfNGGqC_fkpfyb2s1j4lpY6WzfcM-o_b21YwIqvqTzJWckRoTeaAEGh1yAHncwYs39IEZBYuk6W4RIaQrLJgEzTTpVlWnTPn_iHRPETWd0216R2LnG2WuSS1trhnu11QaU2m7O1xjl8xbsKgmJu94_ETXNEikr5cnXFIbwEshyGT9fQXE5ebV52gJ99ItrmDm9QqanUJoeYEonKlAAqy0JAoj9XjV5RsuDrWHPUU2LA5jMPzvJ__DtURb0halTN9C-A-lo-a3v44LbN0T42pydSZeJXO0_MLHmWUzsoXIj7kdLs6eQ3ayzxQwNs77I43x7eIK-X0tU-i7SvapmJn3U_6h7nzAWeXPEjC9bc6nI15L440OqVryGnNYwq32nkFzJXI6_uyCtAWQ3VEekKZApQISth8Nhsh9_8enyH_rsgErsjZrASPRnqUr2gM4tT5a2m_nK8Oufjw6Ku3JXnLYlVl9XOfao325ynsVNG06tA4uCASKJPIy3oZsg4mK8sbIYuT0oosZk3RzhuzLH-LTObhMBiq24Zw4twzAw4L2aIEGaJgIzgsIK3gLbkg6vFn0pvbiBdaISu-xg5rhNVf9v64DfUraCfCJhaI0TcQwrkdfObcCVdhQAeSmhEdLKa55kTbRuuGra587cTRjAZLvVXJuhnT6g6xpBmftNglss",
+    "summary": []
+   },
+   {
+    "id": "msg_0c686e76599ed4ee006b1bfcd8899c87d1b8d5c98bc5ed02df",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 929,
+        "start_index": 853,
+        "title": "Mathieu Irigoyemborde - Office Life Manager at Swile | The Org",
+        "url": "https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Mathieu Irigoyemborde\",\n      \"title\": \"Office Life Manager\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde\"\n    }\n  ],\n  \"generic_email\": \"hello@swile.fr\",\n  \"generic_phone\": \"09 74 59 42 17\",\n  \"generic_source_url\": \"https://www.swile.co/legal/company-details\",\n  \"notes\": \"Mathieu is publicly listed in this role, but the listing is unverified and does not establish that he manages the Paris office or currently approves furniture purchases. Swile has advertised Paris workplace and procurement roles, but those postings do not name a current holder. The generic contact details are published in Swile’s legal notice, which lists its registered office in Montpellier; they are not Paris-specific. ([theorg.com](https://theorg.com/org/swile/org-chart/mathieu-irigoyemborde))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 15
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 24589,
+   "input_tokens_details": {
+    "cache_write_tokens": 169,
+    "cached_tokens": 4339
+   },
+   "output_tokens": 671,
+   "output_tokens_details": {
+    "reasoning_tokens": 417
+   },
+   "total_tokens": 25260
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

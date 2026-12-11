@@ -1,0 +1,281 @@
+{
+ "request": {
+  "model": "gpt-6-luna",
+  "reasoning": {
+   "effort": "low"
+  },
+  "input": "Below are the assessments of all 6 leads for Manutan - public research example. Assign each an\noverall priority, applying these definitions the same way to every lead. Today is 2026-12-11: a dated event that\nalready happened is not an upcoming window.\nA - High priority: strong commercial rationale supported by credible evidence, with a plausible entry point or a\n    timely buying signal, and no major identified barrier.\nB - Medium priority: reasonable fit, but the opportunity, timing or key evidence is incomplete or less compelling.\nC - Low priority: weak commercial rationale, poor fit, or a material barrier that makes outreach now less attractive.\nThese tiers are relative sales-resource priority, not predicted conversion. Never put a lead in C only because\ninformation is missing. Review all leads together before deciding; explain borderline decisions.\nFor each lead: tier, rationale (1-2 sentences), strongest positive signal, main risk or information gap, recommended\nnext action, borderline note (empty if not borderline). Then list the 3-5 leads to start with and why.\n\nAssessments:\n[\n {\n  \"id\": \"public-qonto\",\n  \"name\": \"Qonto\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 1,700-person workforce suggests substantial potential demand for workplace and professional equipment.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"Current office-equipment supplier and contract status are unknown (F3).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"timing\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"Whether any related procurement remains open is unknown.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"Qonto opened a new 11,000-square-metre European headquarters in Paris within the last 12 months, a direct change to its workplace needs.\",\n     \"fact_ids\": [\n      \"F7\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ],\n   \"negatives\": [\n    {\n     \"signal\": \"The headquarters opening is already complete, so equipment and supplier choices may already have been made; the event is not evidence of open procurement.\",\n     \"fact_ids\": [\n      \"F7\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ]\n  },\n  \"fit\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [\n    \"The facts do not specify Qonto's actual office-equipment requirements or procurement arrangements.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"The large Paris headquarters is a clear potential match for office furniture, shared-space and workplace-safety solutions.\",\n     \"fact_ids\": [\n      \"F7\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"High\",\n  \"confidence_reason\": \"Company identity, employee count and headquarters event are web-verified; the commercial and fit conclusions infer likely needs from scale and the new headquarters.\"\n },\n {\n  \"id\": \"public-alan\",\n  \"name\": \"Alan\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 1,000-person workforce indicates a substantial potential user base for workplace equipment.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"Current office-equipment supplier and contract status are unknown (F3).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"timing\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"Whether the clinic project involved equipment procurement that remains open is unknown.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"Alan reported a Paris-office clinic completed during 2026, within the last 12 months; this is an indirect indication of workplace investment or changing office needs.\",\n     \"fact_ids\": [\n      \"F8\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": [\n    {\n     \"signal\": \"The clinic was already completed, and its completion does not establish an open equipment purchase or supplier review.\",\n     \"fact_ids\": [\n      \"F8\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ]\n  },\n  \"fit\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"The facts do not describe the wider office footprint or specific equipment needs.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A Paris office with a completed clinic and a 1,000-person workforce makes office and shared-space equipment a plausible fit.\",\n     \"fact_ids\": [\n      \"F6\",\n      \"F8\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"High\",\n  \"confidence_reason\": \"The positioning, workforce and office-clinic information are web-verified; fit and potential depend on inference from headcount and the reported office facility.\"\n },\n {\n  \"id\": \"public-pennylane\",\n  \"name\": \"Pennylane\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 1,100-person workforce and a planned Paris workspace capacity of 700 desks indicate substantial potential demand.\",\n     \"fact_ids\": [\n      \"F7\",\n      \"F8\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"WeWork is identified as the workspace provider, not as Pennylane's office-equipment supplier; equipment vendor and contract status are unknown (F6).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"timing\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [\n    \"Whether Pennylane or WeWork controls purchasing for the expansion is unknown.\",\n    \"The planned expansion's procurement schedule is not stated.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A workspace expansion announced within the last 12 months is planned to bring capacity to 700 desks by 2027, directly changing workplace-equipment needs.\",\n     \"fact_ids\": [\n      \"F8\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ],\n   \"negatives\": [\n    {\n     \"signal\": \"The expansion is a plan, not a completed project, and Pennylane already uses WeWork workspace, so the scope and procurement route for any equipment are not established.\",\n     \"fact_ids\": [\n      \"F6\",\n      \"F8\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ]\n  },\n  \"fit\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [\n    \"The facts do not specify which party selects or purchases equipment for the workspace.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A growing Paris workspace planned to reach 700 desks directly aligns with office furniture and shared-space equipment.\",\n     \"fact_ids\": [\n      \"F6\",\n      \"F8\",\n      \"F9\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"High\",\n  \"confidence_reason\": \"Workforce growth, workspace arrangements and the planned desk expansion are web-verified; the remaining uncertainty concerns purchasing responsibility and open procurement.\"\n },\n {\n  \"id\": \"public-pigment\",\n  \"name\": \"Pigment\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"The facts do not establish the size of Pigment's office-based workforce or workplace footprint.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 500-person workforce suggests a plausible, though less clearly large, need for professional workplace equipment.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"Current office-equipment supplier and contract status are unknown (F3).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"timing\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"No dated recent event directly changing workplace-equipment needs is established; the registered-headquarters establishment is more than 12 months old and does not establish a move or expansion (F7).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"fit\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"The registered headquarters does not establish the location, size or nature of Pigment's actual workplace.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A 500-person company with a Paris registered headquarters could plausibly need office and shared-workspace equipment.\",\n     \"fact_ids\": [\n      \"F2\",\n      \"F6\",\n      \"F7\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"Medium\",\n  \"confidence_reason\": \"The employee count and register record are verified, but the potential and fit assessments rely on inference because the facts do not establish Pigment's actual office footprint or needs.\"\n },\n {\n  \"id\": \"public-swile\",\n  \"name\": \"Swile\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 900-person workforce suggests substantial potential demand for workplace equipment.\",\n     \"fact_ids\": [\n      \"F7\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"The reported suppliers cover a specific office project and do not establish a supplier for all workplace equipment or the status of any contract (F6).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": [\n    {\n     \"signal\": \"Swile has an established Paris-office fit-out involving a workspace designer, modular partitions and reported desks and chairs, reducing the evidence of an unmet basic furnishing need.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ]\n  },\n  \"timing\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"No dated event indicating a current supplier review or changed workplace need is provided.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"fit\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [\n    \"The facts do not identify additional equipment needs beyond the described fit-out.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"The reported Paris office fit-out, ergonomic chairs, desks and flexible meeting spaces are directly related to Manutan's office furniture and shared-space offer.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"fact\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"High\",\n  \"confidence_reason\": \"Workforce size, company positioning and office fit-out details are web-sourced; the switching assessment is limited by the fact that the described suppliers do not cover all equipment or establish contract status.\"\n },\n {\n  \"id\": \"public-malt\",\n  \"name\": \"Malt\",\n  \"segment\": \"Company\",\n  \"size\": \"? employees\",\n  \"potential\": {\n   \"assessment\": \"Strong\",\n   \"gaps\": [\n    \"The facts do not establish how many employees are office-based or the scale of Malt's workplace footprint.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A verified 700-person workforce suggests a substantial potential user base for workplace and professional equipment.\",\n     \"fact_ids\": [\n      \"F6\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"switching\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"Current office-equipment supplier and contract status are unknown (F3).\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"timing\": {\n   \"assessment\": \"Unknown\",\n   \"gaps\": [\n    \"No event indicating a current change in workplace needs or supplier review is provided.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [],\n   \"negatives\": []\n  },\n  \"fit\": {\n   \"assessment\": \"Moderate\",\n   \"gaps\": [\n    \"The facts do not establish the size or arrangement of Malt's offices or a specific equipment need.\"\n   ],\n   \"bad_refs\": [],\n   \"positives\": [\n    {\n     \"signal\": \"A 700-person company located in Paris could plausibly need workplace and professional equipment.\",\n     \"fact_ids\": [\n      \"F2\",\n      \"F6\"\n     ],\n     \"kind\": \"inference\"\n    }\n   ],\n   \"negatives\": []\n  },\n  \"confidence\": \"Medium\",\n  \"confidence_reason\": \"The employee count and company positioning are web-verified, but workplace potential and fit are inferred from headcount and listed location without evidence of office footprint or a specific need.\"\n }\n]",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_prioritize",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "leads",
+      "start_with"
+     ],
+     "properties": {
+      "leads": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "tier",
+         "rationale",
+         "strongest_positive",
+         "main_risk_or_gap",
+         "next_action",
+         "borderline_note"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "tier": {
+          "type": "string",
+          "enum": [
+           "A",
+           "B",
+           "C"
+          ]
+         },
+         "rationale": {
+          "type": "string"
+         },
+         "strongest_positive": {
+          "type": "string"
+         },
+         "main_risk_or_gap": {
+          "type": "string"
+         },
+         "next_action": {
+          "type": "string"
+         },
+         "borderline_note": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "start_with": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "reason"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0c77955029484a32006b1bfd2bce6887d191a5ce38d63f1aca",
+  "object": "response",
+  "created_at": 1796996395,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996412,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 13861,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 6419,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "output": [
+   {
+    "id": "msg_0c77955029484a32006b1bfd2c894c87d189678a80e888b4c2",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [],
+      "logprobs": [],
+      "text": "{\"leads\":[{\"id\":\"public-qonto\",\"tier\":\"A\",\"rationale\":\"Qonto combines a large verified workforce with a recently opened 11,000-square-metre Paris headquarters, giving Manutan a strong workplace-equipment fit and a credible recent buying context. The opening is complete, however, so treat it as a route to uncover follow-on or replenishment needs rather than proof procurement is still open.\",\"strongest_positive\":\"The 1,700-person workforce and new 11,000-square-metre headquarters create substantial potential demand across furniture and shared spaces.\",\"main_risk_or_gap\":\"The headquarters is already open; current supplier, contract status, and any remaining procurement are unknown.\",\"next_action\":\"Contact workplace or facilities procurement to ask about post-opening needs, replenishment, and upcoming supplier reviews.\",\"borderline_note\":\"Borderline A/B: the large, direct workplace signal supports A, but the event is completed and no open buying process is evidenced.\"},{\"id\":\"public-alan\",\"tier\":\"B\",\"rationale\":\"Alan's 1,000-person workforce and Paris office make workplace equipment a reasonable fit, with a completed clinic project offering a modest signal of office investment. The project is already finished and does not establish an active equipment purchase or broader office footprint.\",\"strongest_positive\":\"A 1,000-person workforce and Paris office clinic support a plausible need for office and shared-space equipment.\",\"main_risk_or_gap\":\"The clinic was completed during 2026; no current procurement, supplier review, or wider office-equipment need is established.\",\"next_action\":\"Qualify the facilities/procurement owner and ask whether the clinic prompted further workplace projects or upcoming purchasing.\",\"borderline_note\":\"Borderline B/C: the specific fit and company scale justify a measured qualification approach, but the only workplace event is complete and indirect.\"},{\"id\":\"public-pennylane\",\"tier\":\"A\",\"rationale\":\"Pennylane has a strong fit and a planned expansion to 700 desks by 2027, a credible upcoming change that could create meaningful equipment demand. Purchasing responsibility and schedule are unclear, and WeWork may control workspace procurement, so the entry point needs confirming.\",\"strongest_positive\":\"The planned Paris workspace expansion to 700 desks by 2027 is a direct, upcoming workplace-capacity signal.\",\"main_risk_or_gap\":\"It is unknown whether Pennylane or WeWork selects and buys equipment, or when procurement occurs.\",\"next_action\":\"Engage Pennylane's workplace/operations team and WeWork in parallel to establish purchasing ownership, scope, and procurement timing.\",\"borderline_note\":\"Borderline A/B: the timely, directly relevant expansion supports A, while uncertain purchasing control could materially limit access.\"},{\"id\":\"public-pigment\",\"tier\":\"C\",\"rationale\":\"Pigment's 500-person workforce and Paris registration create a plausible but comparatively modest fit, with no established actual office footprint or recent workplace event. With no timely buying signal or demonstrated need, it ranks below the stronger current opportunities for outreach now.\",\"strongest_positive\":\"A verified 500-person workforce provides a plausible base for workplace-equipment needs.\",\"main_risk_or_gap\":\"The Paris registered headquarters does not establish an operating office, workplace scale, or current need; no recent timing signal is identified.\",\"next_action\":\"Use light-touch research or qualification to verify an operating office and facilities contact before committing meaningful sales effort.\",\"borderline_note\":\"Borderline B/C: C reflects low relative priority due to weakly evidenced fit and no timing signal, not missing information alone; upgrade if an actual office or project is confirmed.\"},{\"id\":\"public-swile\",\"tier\":\"B\",\"rationale\":\"Swile's 900-person workforce and documented Paris fit-out demonstrate direct relevance to Manutan's furniture and shared-space offer. But the fit-out already included desks, chairs, and suppliers, and no new project or supplier review is identified, reducing the case for immediate pursuit.\",\"strongest_positive\":\"A documented office fit-out with desks, chairs, and flexible meeting spaces confirms relevant workplace-equipment demand.\",\"main_risk_or_gap\":\"The described furnishing need may already be met, and there is no current change or supplier-review signal.\",\"next_action\":\"Identify the fit-out's timing and scope, then approach facilities/procurement about ongoing replenishment, additions, or the next office project.\",\"borderline_note\":\"Borderline B/C: direct category fit merits targeted follow-up, but an established fit-out and absent timing signal make near-term opportunity uncertain.\"},{\"id\":\"public-malt\",\"tier\":\"B\",\"rationale\":\"Malt's 700-person workforce and Paris location support reasonable potential, but the evidence does not establish its office footprint, specific equipment needs, or a timely purchasing trigger. Prioritize a brief qualification step rather than treating headcount alone as an active opportunity.\",\"strongest_positive\":\"A verified 700-person workforce in Paris gives a plausible workplace-equipment customer base.\",\"main_risk_or_gap\":\"No office scale, specific need, current supplier information, or buying signal is established.\",\"next_action\":\"Verify office locations and facilities/procurement ownership, then ask about planned workplace changes or supplier reviews.\",\"borderline_note\":\"Borderline B/C: B is appropriate for reasonable company-level fit; the lack of a demonstrated workplace footprint makes it a lower-priority B.\"}],\"start_with\":[{\"id\":\"public-pennylane\",\"reason\":\"The planned expansion to 700 desks by 2027 is the clearest upcoming and directly relevant buying context; promptly establish whether Pennylane or WeWork controls purchasing.\"},{\"id\":\"public-qonto\",\"reason\":\"Its large workforce and newly opened 11,000-square-metre headquarters imply substantial workplace-equipment potential; qualify for follow-on needs despite the completed opening.\"},{\"id\":\"public-swile\",\"reason\":\"A documented office fit-out confirms category fit. Start with a targeted check for replenishment or new projects, while recognizing that the basic furnishing need may already be met.\"},{\"id\":\"public-alan\",\"reason\":\"The company scale and Paris clinic project provide a credible, though completed and indirect, basis to qualify for further workplace needs.\"}]}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_prioritize",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "leads",
+      "start_with"
+     ],
+     "properties": {
+      "leads": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "tier",
+         "rationale",
+         "strongest_positive",
+         "main_risk_or_gap",
+         "next_action",
+         "borderline_note"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "tier": {
+          "type": "string",
+          "enum": [
+           "A",
+           "B",
+           "C"
+          ]
+         },
+         "rationale": {
+          "type": "string"
+         },
+         "strongest_positive": {
+          "type": "string"
+         },
+         "main_risk_or_gap": {
+          "type": "string"
+         },
+         "next_action": {
+          "type": "string"
+         },
+         "borderline_note": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "start_with": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "reason"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 3306,
+   "input_tokens_details": {
+    "cache_write_tokens": 3303,
+    "cached_tokens": 0
+   },
+   "output_tokens": 1249,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 4555
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "personas": [
+  {
+   "id": "public-role-workplace",
+   "name": "Workplace and facilities",
+   "titles": [
+    "Office Manager",
+    "Workplace Manager",
+    "Facilities Manager"
+   ],
+   "aliases": [],
+   "templates": [
+    {
+     "id": "88c6d3c46f",
+     "touch": "email1",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand workplace setup, equipment coordination and day-to-day support at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "5df169b33d",
+     "touch": "followup",
+     "subject": "Re: Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand workplace setup, equipment coordination and day-to-day support at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "4dbaa0ac83",
+     "touch": "inmail",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand workplace setup, equipment coordination and day-to-day support at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "a42d2966c7",
+     "touch": "connect",
+     "subject": "",
+     "body": "Hi [First Name],\n\nI am looking to understand workplace setup, equipment coordination and day-to-day support at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55",
+     "note": "Hi [First Name], I would like to connect about workplace equipment at [Company]. (Illustrative draft)"
+    }
+   ],
+   "active": {
+    "email1": "88c6d3c46f",
+    "followup": "5df169b33d",
+    "inmail": "4dbaa0ac83",
+    "connect": "a42d2966c7"
+   },
+   "dates": {}
+  },
+  {
+   "id": "public-role-operations",
+   "name": "Operations and people",
+   "titles": [
+    "Head of Operations",
+    "People Operations",
+    "Procurement"
+   ],
+   "aliases": [],
+   "templates": [
+    {
+     "id": "79d64c1248",
+     "touch": "email1",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand office growth, supplier coordination and purchasing needs at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "a2985247fb",
+     "touch": "followup",
+     "subject": "Re: Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand office growth, supplier coordination and purchasing needs at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "d72c3d49ab",
+     "touch": "inmail",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand office growth, supplier coordination and purchasing needs at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "327730b687",
+     "touch": "connect",
+     "subject": "",
+     "body": "Hi [First Name],\n\nI am looking to understand office growth, supplier coordination and purchasing needs at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55",
+     "note": "Hi [First Name], I would like to connect about workplace equipment at [Company]. (Illustrative draft)"
+    }
+   ],
+   "active": {
+    "email1": "79d64c1248",
+    "followup": "a2985247fb",
+    "inmail": "d72c3d49ab",
+    "connect": "327730b687"
+   },
+   "dates": {}
+  },
+  {
+   "id": "public-role-leadership",
+   "name": "Leadership",
+   "titles": [
+    "CEO",
+    "COO",
+    "Co-founder"
+   ],
+   "aliases": [],
+   "templates": [
+    {
+     "id": "32dd10fb15",
+     "touch": "email1",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand who owns workplace equipment purchasing at your company at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "91e934a146",
+     "touch": "followup",
+     "subject": "Re: Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand who owns workplace equipment purchasing at your company at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "53b570ebbd",
+     "touch": "inmail",
+     "subject": "Workplace equipment at [Company]",
+     "body": "Hi [First Name],\n\nI am looking to understand who owns workplace equipment purchasing at your company at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55"
+    },
+    {
+     "id": "292fd774bb",
+     "touch": "connect",
+     "subject": "",
+     "body": "Hi [First Name],\n\nI am looking to understand who owns workplace equipment purchasing at your company at [Company]. Would you be the right person to ask about this, or could you point me toward the relevant team?\n\nThis is an illustrative outreach draft for a public-source research example; it has not been sent and does not represent Manutan.\n\nBest,\n[Your Name]",
+     "source": "Illustrative template, not a company statement",
+     "updated_at": "2026-12-11T21:42:55",
+     "note": "Hi [First Name], I would like to connect about workplace equipment at [Company]. (Illustrative draft)"
+    }
+   ],
+   "active": {
+    "email1": "32dd10fb15",
+    "followup": "91e934a146",
+    "inmail": "53b570ebbd",
+    "connect": "292fd774bb"
+   },
+   "dates": {}
+  }
+ ],
+ "variables": {
+  "Your Name": "Your name (example draft)",
+  "Calendar link": "https://example.invalid/replace-with-your-own-link"
+ },
+ "updated_at": "2026-12-11T21:42:55"
+}

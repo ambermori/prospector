@@ -1,0 +1,873 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Pennylane (Company, Paris, France, website https://www.pennylane.com/).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0c7bc2ba90d768f8006b1bfcb2b87087d1998c950926d51d23",
+  "object": "response",
+  "created_at": 1796996274,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996295,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 835,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 112393,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcb3f82887d1994210412415ea78",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHm_Eya0AJHcgK-T_STitxYepmaJNK_1VtuTBZdQOJ6q3ihlFEaPwMYBn-OD9_Mke4N20VbIVSO8Ol-Q2srePVfcBZ5FW_GtK6B57JxZH897D2BDLmsRNlpS9l4p7nKnp9oxxXA0GBwoGt109H6PStNYsIdr7uX78ePLupaKSoamJHbH3Y3xHH8_P1tGL6tfEPuKqTIgZjNW4DXLTDv0NSofjj8_mjdvzFHxp6-s6ARsJS7o04qhgh2Mo9V5Kff-yTpVIApzybdfaO0qdjFFW-u7jquO9nN9z5RP8ckE63TYFuhcbjxD1dR6lLVL7TQlA6d8iT95RSvHgD_QTrFqVFwWBy-mo3awbnMo7JMyEYZgdZtbNGK6Clpi67zTN5R8qIJJVCSyjsiG2fFZBk9fRAsvCZFtfbFMzVcxKiG0c2GNVoDB8WG7f_MUpVeGOrNJDMfOqWSWcThQuszCTghDoK_sRLOr0B2j4dO2HAdD7LQxLHEIUulye7nrzkkVDWQF9_7zbtaGCIQpTywVAgzUAeIfQBDQiF7wpEetcxiDtoHl74tzSLAaJGUGh-gu1ptIJ520L3y9Vb4iumDq6rN7oOWc7w4l0usYJxHc2RFBziiRlDtJEcxddFlo5DPWzXVKoMEYhR_kHx2W1fTT7iNV5Ij-6bxYN8iWMXUHsnpNyyVKLZ_MsLYWwG-ZxjF2h7_srt10MOk2cuVTg-D323RDny5eJw-lQY0o5a_lCQ6g-_KzmMoLdfCqeGchy4_L2i9j-JvxQEdjGJFUjzZVIu4eO3V-QYiSL37vAcO8oBHTe8rf3EoqyR3Ep_-OcLJ_job59rtCoLr0sPEbVdubNwRZN3W9bRlzSapRFNHONm_kH10NZHofykEqd9Y7pWYaPxVMnB_f4q5c2OqKqALSXvdocv-SxUs-bYZFJ5XyvFMS3Sk5T8VmigPbNIuZIBYwBvv-sCYcrsP4QCtyxd0wUuYW5h1BX--duZG0LkMANWau9uvd2faUoQkzSTmb4n7vy98lSNwYlRjKs8wwLXLvrALriv2OijhIt8lWU5zpOoJK9DhD4dkfm3j_WwdLKvqdRamqF5oGrtv3Ubg48lBybGkzEoyD9AfG0ixdncXc25jYNPKFHHaUdFnmM7TG4lJAXY-Xid6IH9HBSwi6Fv8bMkwEkYKwChWzhqdHg_NEUSvMpsap7plW267IQWWqk1G-vdVvaoPtiL8PWHXOKP1Q789QSzht1FskqhGlo21XpIPT19aWfqO6oHdPfOyy8uPXno7oLLXpx1C2m6kwFkuaNRKQcxhmG8aivzWBZV_GpbKGIhmm21233ZKbmTJpsZ_kJ1lWtramFViec_GtwvqZOMHI_2i9e-kDTcE9Sh34zS2elvp3jNuEy40DxM0LXc2sOlxIpcwYCePBbeHG_MxbEDXBE0UymismESUnmIPEmUMFpmArEYn_kRyQvnqZbuX4GL-pU9ZMCm_YnNAWDIr4iZkagmhQ==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcb4381887d189187e4fe252a3bf",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ Pennylane \"Workplace\" Paris office manager",
+      "Pennylane office manager workplace facilities operations procurement équipe Paris",
+      "site:pennylane.com contact téléphone email Pennylane Paris"
+     ],
+     "query": "site:linkedin.com/in/ Pennylane \"Workplace\" Paris office manager",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-office-manager-pennylane-emplois.html?vjk=d9b3c9569a1dbd36"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/860022-contacter-le-support-pennylane-par-telephone"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pennylane/2f8519a7-bb94-4be6-a3c4-1045a1c47e51"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/nous-vous-contactons"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pennylane-l-paris-%2875%29-emplois.html?vjk=b88e6a499599d066"
+      },
+      {
+       "type": "url",
+       "url": "https://demain.pennylane.com/mentions-legales"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pennylane-l-paris-17e-%2875%29-emplois.html?vjk=cb48d1fe21f1c6b8"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/22349-contacter-l-equipe-support-de-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.comptalents.fr/emplois/93570-office-manager-responsable-administratif-et-financier-junior-hf/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/support"
+      },
+      {
+       "type": "url",
+       "url": "https://www.ziprecruiter.fr/jobs/647551137-manager-strategy-operations-success-department-h-f-a-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/collections/26768-support-et-assistance"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/e1a0543e-43f2-4e2c-8f36-171b32104d73/application"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/confirmation-inscription-comptatech2025"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/alternance-office-manager-pennylane-6557295"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/discussions/compte-pennylane-et-parame/contact-support--commercial/29994"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pennylane-emplois.html?vjk=ec972685077f99e6"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/946510-exercer-vos-droits-sur-vos-donnees-personnelles"
+      },
+      {
+       "type": "url",
+       "url": "https://www.cadremploi.fr/emploi/detail_offre?offreId=156589174197985430"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/contenu-dirigeants/support-pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://www.jobijoba.com/fr/annonce/54/de109333ed8c542c76f31cac1b7c1622"
+      },
+      {
+       "type": "url",
+       "url": "https://community.pennylane.com/discussions/compte-pennylane-et-parame/contact-pennylane/10475"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-pennylane-l-paris-17e-%2875%29-emplois.html?vjk=36b3848a3c6b2c1a"
+      },
+      {
+       "type": "url",
+       "url": "https://help.pennylane.com/fr/articles/220301-tout-savoir-sur-les-e-mails-de-pennylane"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcb6bca487d1b85c779c2cf5ebf8",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHan3bSXJB-yYR03NHSl-AEG52GVB_Pv3lezE5YxMPYw71nfFjm2wHoaxpv9KhnP9P-G5_zQ5VAi-ZZpaaYI2f0Ku1wVs3f2C2LTEKIoZ_tt5Hjbc6rrr1YwBgdIdSs-A8hWOLQWI-w-ejhu2YIflKKmy3NowbJ2o3W2tdOXPkFDrYSpscWPxR_99v0-MoF2B4NW-vTikptKn7weYkeW0WEpWhdoCi-QWPQ7crQebOWxeUnULWYPUcvj6MGMyycmSyjHnSbfbpfoF9cx8t2rCB5NkimcJVRn6TaegrbAnr6rROvP8Nfu7toEbAwrw-fp1KQsI5UIT_OMMbX7E5ipYHYsgmxg9uBjZ4Axtkutqoxsyj5tGcgv71Z2Irrzissru-ymMgwgmyOB1ImA9Q8RiFWRGMsknSkABD00G2K71a2l_m7n6kcHrt325470M97d0PAb_Es_YY-60yggWjMb0PEp4svRn1GulE5YjrrV1_Fc69SRGA2NhuFDivXBRr3bD9QULgGjIdF51EztM8Y84woerUUCj3AyQZ_sZ-u-arjr-4MpWqJ8vdr12f8HdjrrViLpn_5oZ4peelQAt4S3h3F-cipRPg3xlcSADkCzeorDZ7kCDYzYWq_V9pSumDiJXXehJXd3XgmZ8v4DyXRwIZUXoYEgdhPxIN462_MBpN-TOBZAsjmMXHANFMl_LOeldFdwE_6P3ZfC_nKNMBn91byga-a5k14W2GVPNX3L5Dz_Zb7XRHkSPkIgHoN649FY6F1vShyWmQ2KkYL815X0n4APPwpxNPrU4VI4JINQfkEGVtqWuNPDrr1DUp9cUkAMf_QFqQ5lVid_pwV_8brjy54MNt5bNDgI1T8-ULmHvN-WYLxTqfwdpC8GD65XZY1raxdMmuF5LfLt1Xc8BB1t1sqKCDiCvaoA-zgffMKdJNUPrsOC1Kw8winr1GjgkrlVw8Oyjf-dE-_Owg_5ZNBjQi2bJYhA1THTuAUbDtqZZ0SsJSaaeXKjlkJK9SZuu23k8NPbUxMJDR7kFNH8OIoZ476I8FR9PMEAqGsLuV8q7lXuWNkfZc63LcB6DP4WO5ILcqiEPkk3TcYCkBC87UDuu8IwwkdpMS7K8buIE7ojqKFTNigZ1MKw55WuOHeoEE4VSgDwqDcLRdXztHd5eSKbQs4UuUvuE4CstwQZKd8edw7YS234s8dUjRLA0NvIMYOh2nIktdV634ERKr4R391KQTNZTg503o1eXtKZeQ4dMVySwL9sudtlstw6m2z0s-QpAIMoerJR5YH4-Fwg2hJilIo7BZWkzQwDKsmKySg_8Q-EXg1JE8Tb1vDViG6cgnb0UYY76WG_asExKMaAiP0g2sgqgCO9l2OEGwUqw9AFc0R8CvAyGB85N3sspi8shqLH51nnr_clrz23Iy8fnX2Jn2yo6-NJLFCkoXcu876qN1Gjo=",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcb6cc1887d18d1a94324f79b4ba",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Pennylane\" \"office manager\" \"LinkedIn\"",
+      "\"Pennylane\" \"workplace manager\" linkedin",
+      "\"Pennylane\" \"head of procurement\" linkedin",
+      "\"Pennylane\" \"business operations\" \"office\" manager linkedin"
+     ],
+     "query": "\"Pennylane\" \"office manager\" \"LinkedIn\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/celinelebreton1"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/pennylane/org-chart/arthur-tarlay"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alexandre-roquoplo"
+      },
+      {
+       "type": "url",
+       "url": "https://www.recruit.net/job/alternance-office-manager-jobs/BA87ABFC4C1C65BF"
+      },
+      {
+       "type": "url",
+       "url": "https://simplify.jobs/p/b649fc53-26c9-4c22-88d7-ae3fe19ef6cd/Senior-People-Experience-Manager"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/edouard-mascre-42g8d"
+      },
+      {
+       "type": "url",
+       "url": "https://www.grizzlypeaksoftware.com/jobs/manager-strategy-operations-success-department-hf-pennylane-sas-arbeitnow-045427"
+      },
+      {
+       "type": "url",
+       "url": "https://www.collective.work/profile/jessica-waldman"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pennylane/bdefa58e-dd4f-48f1-8195-d3c8d7643c25"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/e1a0543e-43f2-4e2c-8f36-171b32104d73?workplaceType=Remote"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/roxanelinieres"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/alternance-office-manager-pennylane-6557295"
+      },
+      {
+       "type": "url",
+       "url": "https://tekkit.io/en/entreprises/pennylane/thomas"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/biographie/edouard-mascre-42g8d"
+      },
+      {
+       "type": "url",
+       "url": "https://adequancy.com/commerce/16594"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-office-manager-pennylane-emplois.html?vjk=d9b3c9569a1dbd36"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/cb2e13ae-8d19-460e-b25d-617a288a294a/application?amp%3Bsource=linkedin"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/pennylane-profile_b4603667fc5dacfa"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/senior-strategy-operations-manager-accounting-firms-pennylane-sas-8352219"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/barbarabrochier"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-ops-manager/7582515"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/louis-veuillet-email_622126585"
+      },
+      {
+       "type": "url",
+       "url": "https://broxer.com/jobs/manager-strategy-operations-success-department-136spw"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcb94c7c87d1b0b25bf2881d9a0d",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zH3oE6TnW1udvUGju45r2UuJ3DnyUrit937AyWdyUoUBjWBBxMvEifHc_9UQCjA8OpE89jkv4tjhd5yvnylNS_WmzJXzmr5-cVq9ZqFXFHRnTcGihCn6TCqzqH06BfvUaLiO-tI_QGgYvbOii1GBgAUCsSLuBRxegonHqrlJrRPhVBnBNCH70VVTgPua67m1ETHVFYLMmUyii9wt9o-iPk1FyKsP1b_56GF53Vx_t-4fywKU-wObsKMh9cXsuPpEAmp4-G65Nc3-YSr6hfg5nzfYBjYUPkMWbZxwfeYZyjn1wNfGzsbBloAxfcT8dVIQDpHgjativZSo02gpOmRcN-gNfrxhbpJT3_TzrEHOW7dgf4abY1WBGnJPXlaQjWGMt_IRpVDoHAgPxjAYEe-YIoyQ4JXcwZZKTkQwUE2K98yEmcK81DFA7OLEkQH9LrJI5XaAAj_lMgFppuNTEp_54YHssXqg5VjBgQkdquXuMsRMUDlstJA_08lizX2eWVDUIVOXIegv5NEIqNFiCmsTXO3ao_-QwkrBNw0NDg1dali4GNZVkwiTKGBVVjBGufKhdwuDkmhVKFk-HrCsXhSlQxkOFAvkNJR9kmE6tyfgCixs5wlmbuFjDXvvgTNTpPHIPk4OX_vVwmKJjgkRY-gHu2pMg-_WGeTjMip-Zi4GxzKGIXZ82lEoaVxs9aj_EZenmJBPxmXEegPN0GGV2S7ybKCMH5o39feWf14PkYEQI92iBT7dVsuTgSr7jxWbil2VfAKDCSHjQe1bMJ5voKpKjYVVqocElie6wj1dZKjN1T7gBUGWnj1b-_Hfnn06TPH9XY8_NyucaMVMqZ647_zS-obEBJJTaRY-N5jDebMeypJyNiiOWUEWHexnyPMJ5_ZUHE1C-HB7xXVweslr6SU_nwRcydJKpqIic92qidwDObf_SX-BDMka2uK5-1naHwS9516HIcb-_UMoRhqzxgOFsYpVIyfXs8ZUxHKeK9wI8cqoKtU8C6kxiO7Oe8PDxeTxMRz6aCU_flgPZnt64_SYeAWNpQn9iqov6a7ksbKjP4BMqdhiQ8bH26Q1J3uyrVWZRPJ4i3565LSJqXwDZGcXq_5DBA1DnswtjtVfeG-icUyA1X1SUHKJJr77vHQ9DrWcfbVE-pKeZgdL0jd0KwRsL-jxVpCbDdDuOh5d9k5h6FChv9gjSvz3t2vDhXTz0m1zL84-YBgce7ntN35enPzwpWjwdSVeyh_qsdprwIILAKEL6cVphTuy2zR2P4Pld6QLkSxhhJkWt0VBzYTxLlDCpmYAP6DypYlx3P_tHXonyUGChXpimq3Km1kqK1Xa086_VSN3nxCJo8NuXXp8Xc5kRGYQODAIIlZkTQVKN4Ln12efYyl4kNhMMOUsg4j1ioYzTv57XpfEz1Rs1v2bSlRj5FxA==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcb95c5887d1a24be02967642f7e",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ \"Pennylane\" \"Office Manager\"",
+      "site:linkedin.com/in/ \"Pennylane\" \"Workplace\"",
+      "site:linkedin.com/in/ \"Pennylane\" \"Procurement\"",
+      "site:linkedin.com/in/ \"Pennylane\" \"Head of Business Operations\""
+     ],
+     "query": "site:linkedin.com/in/ \"Pennylane\" \"Office Manager\""
+    }
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcba98c487d1b63d85651efbd6fb",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Pennylane \"Head of Workplace\" name",
+      "Pennylane \"Office Manager\" \"chez Pennylane\"",
+      "Pennylane \"Head of Procurement\"",
+      "Pennylane \"COO\" \"Felix\""
+     ],
+     "query": "Pennylane \"Head of Workplace\" name",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://datronis.com/jobs/chief-of-staff-pennylane-sas-20261104/"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/pennylane/2f8519a7-bb94-4be6-a3c4-1045a1c47e51"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/c4226f83-54d7-420e-abb4-69f6603b9684?source=linkedin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/blog/pennylane-news/presentation-pennylane-felix-blossier"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=XVa9OYUnY_s"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.indeed.com/q-office-manager-pennylane-emplois.html?vjk=d9b3c9569a1dbd36"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/9425c878-0006-48fd-8ea7-1db38dbbed42"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sequoiacap.com/founder/felix-blossier"
+      },
+      {
+       "type": "url",
+       "url": "https://www.zeliq.com/company/france/professional-services/accounting/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/alternance-office-manager-pennylane-6557295"
+      },
+      {
+       "type": "url",
+       "url": "https://headhunter.ng/jobs/external/Mi6QnkkY/procurement-specialist/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/biographie/felix-blossier-d2g92"
+      },
+      {
+       "type": "url",
+       "url": "https://startup.jobs/chief-of-staff-pennylane-sas-9952726"
+      },
+      {
+       "type": "url",
+       "url": "https://www.comptalents.fr/emplois/93570-office-manager-responsable-administratif-et-financier-junior-hf/"
+      },
+      {
+       "type": "url",
+       "url": "https://entry.fyi/jobs/pennylane-procurement-specialist-0frt75"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/felix-blossier-d2g92"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcbd0b1087d19a6c767e690b48e9",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHiutWvTJorui0_Cb_gQXlJJXeeytP6_H1_0eE8BXfsZKIbobsxwZeY0ZEGivtvmz0piyEpPwrTfoWcezMtpOqS8H9QuWXAfp2CVIn5Qjd7KwjRutxrY8QPtfwi8TmRUdKri20jefanDtwBVXQNLErvcZGtbvui6l_0Kzjk8fYrzA6B7ydQ7lvOv41mW3PZQtMFGwxAZJ_EIi1vg8uB3ibnE4LdeGO45vIjfa4W_gm9qAb7KE7SeTfDc0oOaZ-HIcLLhhBQNtsV0BZPG2XiYSKHOMfNMn91MRDQGkv8QW06JYo3L2yWZUAXtU9XdMeHHrZiQAo_OtMoCXxkwCAxbT1Ofsz-FOcT8orRwxETRPnLIWqBc1Qgzm2eQKC_nBBJZdsUmqn1SeG8T33krTn4YeSizYwDzpS3xpCyfa8Cwhl0FelMCCAOptsPsjTr0u0A65HfU1sNMqUgi58EjxVXO2tsRSWeiZZQi7kX-J28XGq0OZx5RGxTeC0fwCkSEd9aEVmACtSxd0vvN-qO3rVHlYIPj8E81-R-i8QZUndS_DwHGA6sIOvqAc8sZTp_2BlAAexMuWT0OK8d7sG0wrKBR8kc9CQmchHQADN1KxF53qdzZM5ZzhPYq_DTpFJ2BuSf6lbfdXF2WUcnBg1nQl0iB-Kmec6mWX19WIH_YxiavW3I7ctL2y3eGkJ4ncTG_NFMB9lXMTx7nSCnfyxMGd-rd12oQ_EMf0p2uwjduvHVlBRPkrwAmDMOyhwWshxzqy6LkOvP_uORGZWOBLt_kb4UNfyCQvdOstdARY26J8uTAJjBAHTNycYNFe5ZZKVMEZHbES5kRrvfftm6zRKrKR2BEgRD2ThMmYsJtZmYOz2wl0sd3VJbTjto0QhPPDTyayHjqJfz1czUuZtrS2U03uQMFbkHgYnvvkIJHhlfxAe7esYXoRZshhi0dHF5J9uxT7tefegs5zXApOd4i5TxELkWfzblYjCb7tZwzuNFYdwMwEyyJYNawNgYoghl3VQe1eRU1aogkrkFBY_94RsZ7wWcTmkYAtcWge0L9UBWazRW768zuMgXuwny7XcMKPxrpazWRpp8Hugp_RpIO2dc8RG_zTJe5lOg8uqY2FXYZX0Lma0BYLyhMj-kwIetGnxYhxZ5_DF--hwtSJvVidXDLjdRXNks2IdgnMQf_3Hz9aXZaTMVxGaFgFBV47hpgmnlCLDMblL6RRXk8seJIYZP4CCY9jgjiORaYVbawhChj3trRnMfoSzYOsuFfYOQ_7FiFrfPvzgqntUlBLpmN8-cPDq7-E_500uDx3zeEzJB7zghHzevLa6tjGrJ9QTxuqrkrZu_aeVk3qXdaf638IsdU0M6HwUolJXzs7v7ZUmfSipshY1P_MS9kxg1FxXoVfPiAj0V2ji5byc3gWXU5NuYrfJpv-izd_tUzF-7kjY____9vprgbNvIA_RpiVOi7lE7nC2a5JPQdIY1GavXfXnCPyMK12SDgO3xh87uWvSFY-TI0FWaPNUnXBuZJxRscA3FFN5USHymbox2anlJs29vSiBK6VKjg==",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcbd236487d18147b4493e7351f0",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Pennylane\" \"office manager\" \"Mathilde\"",
+      "\"Pennylane\" \"workplace\" \"manager\" \"WeWork\"",
+      "\"Mathilde Blin\" Pennylane linkedin",
+      "\"Félix Blossier\" linkedin Pennylane"
+     ],
+     "query": "\"Pennylane\" \"office manager\" \"Mathilde\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=XVa9OYUnY_s"
+      },
+      {
+       "type": "url",
+       "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+      },
+      {
+       "type": "url",
+       "url": "https://www.french-american.org/team/felix-blossier/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pennylane.com/fr/carrieres"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-blin-mathilde-31527002"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/felix-blossier-d2g92"
+      },
+      {
+       "type": "url",
+       "url": "https://remotive.com/remote/jobs/human-resources/people-operations-specialist-6427817"
+      },
+      {
+       "type": "url",
+       "url": "https://presseagence.fr/paris-immobilier-dentreprise-pennylane-etend-ses-capacites-a-700-postes-chez-wework/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/mathilde-blin-8g26g"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.fr/biographie/felix-blossier-d2g92"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/mathildesaintpere"
+      },
+      {
+       "type": "url",
+       "url": "https://simplify.jobs/p/b649fc53-26c9-4c22-88d7-ae3fe19ef6cd/Senior-People-Experience-Manager"
+      },
+      {
+       "type": "url",
+       "url": "https://startupintros.com/people/felix-blossier"
+      },
+      {
+       "type": "url",
+       "url": "https://finseats.com/jobs/people-ops-specialist-f-m-pennylane-388195"
+      },
+      {
+       "type": "url",
+       "url": "https://workinengineering.eu/jobs/pennylane-senior-engineering-manager"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.de/biografie/mathilde-blin-8g26g"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcbfbaf087d1aa865a508f72df50",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHQvzJ62HQRbG5Wz5fsS7ohvwUH9r0Z7C0BkvOgt-hNMcUJjKvR_dRVATfUFVlRxgLKUMUTUoZP_LxfHtGIQsfuXrNRNk1zsYAHKBuNvHMVAXJzlPSNH8WQEBxw6vawA50u3l5a5-PVZUaGjH3EqinemlNAhJAoT-KO4vwR2rlK69F4111-_qAqd-pvYZL2uM-_8gy_XpLwrMGviwRPpaWtXT3eEF0a5DWSYCuBtpR2ki_LnuxmA8nSBkwTVD9TPdnPoVTBJUU01MVvH_wE38GGFjJpjlvvllgKWkeZD5pqAzENNmbqTyDDfz_cYcDehEuEyrQR-m7bGh9XFAT-Zf5t8MnKmQqvgxd6ushpOBW7EMmb4UD3az7DAdcW-VajEzNkBXm0esiYsDE0yne5ZB-e6UCusK7ojcCf6UXHtkuyeC1PI2_FhdE6r91Kmoo6dOBmTpmTy5oR0g-rGMaGAWeEyXSOqEq_XVdqUdu8l5bRYUrb6EG67GrHgOd6kc5pxfxLJErXqck7ewOLAqB_jUU10bnq-WoDNYnAM287mwL6_lMoUR05PTxEsXxhbrw6b5Ka6B6qzh914aI24ZrhT-yJhStEUkAaZ1j1jRDDsQKvk-FeUjUIHbVY1IfF4KM-Hntq0MYWIrCeaCCH61XmiQ1eAFBi4sxN39s7MT6BFmO4iqcB8vMjjGuoThRKcbqEAFujuJbIwXLPWnzre8VLpM9U2-n9cRltTynIFiK1AgtRz-gDs5IBjTd3cskR2_c3mUG7GUBmH__yOvjozBXX3hrWLas6stVeZUqQwX2Ve5dcMMdaGxzYt_6OvDR-gP5LYamA8FzPcQqThMJMW-BpKVsP7uK9hetRFuGq2f7_ZkbRSnHyaDufuVRo1lG85trrGAJN1QciSX_6b2jjt-mrW-BohfFf875-FojEj_N2YdmGLndU6Y1EjoHPymlYl3VBzsrfRadcNtRgmBEGo9T18BYYgriRrI8_W_xkxlpjaZDF1LNVKN1pfhlVwHdoYCFVlxSIfmE3wAB_lQAeBUxGD0z-4qlwyB0k3sxlmftG8JpPCTnYjUpuvIsX6D6i6u-gTxP-fgLVL5nlk8__BG30CG_JW8M8vbj75a57Ja9oSDLngFGdbNcdEQK8jC-eHW4hPOGo79mtfIdIaa0c9OpBQJEOgYBLcwLlr9ilLy1jSde1gvUbhr5haGssa9S6Euc-a5GRIJjXiSiTE8HFkyNnVLUFee8POv1Yr6AK3dsFoke2BDW1FuyhbUkE-uZ6nfJ9N9nPMVUNmzic0rTniKbEI6g1XDCM-vHrn7_Gha0lVxSagcND2tJZDjjC7IW9kat5vhvQVA7x1kc4KFL_JhJ-DcAI-_9sqjsFmg8ujYl__GYhFFICQX8o6FIxTclazuP_ZAg9T0U7-bmuzorakdZDLl701y1Yp0ZidFBHjr7IgDs0GduPVY-9IFpf9XkJSlNMtn3",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcbfebc087d1bf7bab75ae6f6f4c",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcc0e86487d1a42fa15ba3c5aae2",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHbc7T7BRt_8Nj8K7bmp96GZw5A9fd01kGeV6rTEFp_x8I69XrVt6IcoZl-w8fbSOfua7jqAU15TZuRBD66qC_S0496ekkOWDG4RVTiQRP3dxM4a9Vw5-cWJSH9fEuJrbFzcaY-uCRBfozd8mIQzZ94dfg1Te4LY2OtlP4_9aoPKZ-3fbrSog7Seey_7Abz7Oh7V2kKuxef9yUdsCutsS6yUhRTRiWIqMoRc2doThh8-4DZRCtRLBj1gtcKj1FdaNcIQIc399iha2xRmA7LgWJKZu23D4vXYZ_OkyUWAPGDBgyDarxkoG0S9WnHqO2ThfRi11SZNsctqoSpeLDBkOUZ0R19SY5iuANTYOHfJoVO55WxiXI9A6IeCHsA44jVD8IJG_dKE8fzSktBTgf9LrWKisrLKUD5zkrAlHflk_FwkPqSOycpVyudp5ZrVyB-euD7UK4ZGGJz5nFFTTw28DxirTd73kbUunXotPx72eKiAjwvpoGoMPHxJzHVYPhirOdOmyrrmmjQfKme4g7d_zZUMzh0iovBnTdJxd4DuLtW3WjIuRhLIuqpWIBjNvZEJ_lSv1_JNAx4UcOhRlAn2hhTgVGMCEV1vmz6HlBYFaYWRop6A3C2wCaFVYc35iZhM1JM_Nhnj-sPwEHX-4m8keNX827I4NqwGZTX38HRdeRWXlcHMoGHx_4IQZowXEB32qgVjuexbKoIT_aQntF22FipGGr_Pp8_GeAGvLNNtoY4jlg_DgXr1Wwi52TtE4BOuEtDTyPozViW5niqh2K6Q9lvIA-ijY0XFmiKdo0zaTU0Gg8qY0oLCi94vbZ8CBszVm14p8r7BIL-wN2IJX7W9U8oHNbrqvsr9J0TVhqxCJY2FOMd2baJBUnNNxReZ5-5enm4ytKqYShEFAq7Qc41D0zrIzorcV1SCfxdN0553z2KdVw2UdTpBu5x0DsKPD6ZrjTaBaTWyGSi2yv0f3vzMs3-OhOTli0ytGy2FviImNkSqwnc9qxrLTeMmEeSX8yVecgZH8r7S2kOGfiayHXGQ5-8Eq8oadZkyJdHUGhriTATfJQK4P73LvV9KKBfei2rZgoBjuCOroozmS9dbnaQ5DvB2eUaz9isNHOHV8ovTghDFp6pRjFJgANYxKNi0Y-D78LreYRal_akGxrnuVJKGXGWP2J04GfnXwtM2L2SFl73vHJNRo73wX_MWvK9u_XaNakT9ka3wmiwWvR_rxulVLLqVPFO-PuIUmeyxeG9wJwrNbqKp02iK0THxgZSbiPbEJfSXAD00geCnyzAPJnhHAbJejkIDFNTsw9zHHHDlvwOa80xa5dSKvBLg2Pm0aebinPK6GqKbTyJh_C6C0TpBPXU-jSCVj3t1X-9h1wUZfnKJq5TI5_wOYFeorPWKAUXjvfC00WUkSInUiLGaHRZ0PEUhpFzFkzdeCuwAQfMDFl2oUy5R1UO8Pp86YPY6qMLdthVFUhwI2rrXI6K6KDRTZr6REcV3oh2JPzgc6gSAkM8_KKgNi0MbhrMf2JCoHZObhMWCJsYUWg1GVb83PMxI_znZMFEHxkMPtYSXRJVvi0M3XbAbbaFP1YMe98CKDE-kJFs3J0HXGxlazlKAHM_NYXqQ0X6ZP7is8uVddzBThvZp5yHv_0qbPVKAoQ1uxqn9tTr4rLPJk-wEYZDsk9O5mG0ADHZZt7532IYO8o5aV3x7x9mdI40Bi0Zg3DWvFYta9pYvwjc-n01WYqO3Q00cD1KNCvOzyVJQhslVrN7WX3q1FdpuT0_wEnNXOLcptG3ZE6IzJ_k4sx2xUUW57lIAGenLtFPnV5SdHto0CJKTF38pLJR07y5iYPiQbNbOWOJbNKTdNwF5PDgBRvoiTU74DjSKUASslg_Z8pchCHiTLgG3mdnkYS5T4Dk45HD_9QpEQ-D1XGjSNEB8HEhdUaX4Km71vhmDC1S1tXNs-jzZAexM-1NkmGy_T-UwHDInZoZW5Q2JtnzvNZL3rWKFnaOw9SEHEMIH4Nxe9MWmof9AuS4tQ=",
+    "summary": []
+   },
+   {
+    "id": "ws_0c7bc2ba90d768f8006b1bfcc193f487d19c3599975d4cbc3d",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Mathilde Blin\" \"Pennylane\" \"linkedin.com/in\"",
+      "\"Mathilde Blin\" \"Head of HR Operations\" Pennylane linkedin",
+      "\"Louis Veuillet\" \"Pennylane\" procurement linkedin"
+     ],
+     "query": "\"Mathilde Blin\" \"Pennylane\" \"linkedin.com/in\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=XVa9OYUnY_s"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/louis-veuillet-email_622126585"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-blin-mathilde-31527002"
+      },
+      {
+       "type": "url",
+       "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+      },
+      {
+       "type": "url",
+       "url": "https://tekkit.io/entreprises/pennylane/louis"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.com/biography/mathilde-blin-8g26g"
+      },
+      {
+       "type": "url",
+       "url": "https://tekkit.io/ent/pennylane/portraits"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/96cb93c0-a03f-49e9-9c8f-12e0c0ee272b"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/pennylane/e1a0543e-43f2-4e2c-8f36-171b32104d73?source=linkedin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.theofficialboard.de/biografie/mathilde-blin-8g26g"
+      },
+      {
+       "type": "url",
+       "url": "https://euremotejobs.com/job/people-ops-specialist-f-m/"
+      },
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/pennylane-profile_b4603667fc5dacfa"
+      },
+      {
+       "type": "url",
+       "url": "https://remotive.com/remote/jobs/human-resources/people-operations-specialist-6427817"
+      },
+      {
+       "type": "url",
+       "url": "https://www.tcv.com/partnerships/pennylane"
+      },
+      {
+       "type": "url",
+       "url": "https://viadeo.journaldunet.com/p/mathilde-blin-5152974"
+      },
+      {
+       "type": "url",
+       "url": "https://app.welcometothejungle.com/jobs/3MwbZIxA"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0c7bc2ba90d768f8006b1bfcc44b0c87d194df023d0cdea6ea",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_zHs3rhffQ-Ta_lKYa7_8DZn6FfTpuo-d5zsFRV-X8eWVnScEOeb4SgtxghLbOiCSkNN0S9K2ztZTIdFlwrdIdxwzFwasLJ2BUk76RQk-J2ME_0Ow_6YI5nMwgAMwGxHKLDR_D8XWvRUOLjq8XKoJUvRBwGvKsDzaJj5EHCVJ0qKFHwZYJUH60kasAsqI1o0Ut4m7UYUjBYQdACbTpkKAkfTWLeAznUIxLNKUJqgZKagcwDVhIm9cVnARIxnk53morwzAmUGpjB4bKH57_tavN35qSK28dN9K1BmF2koehrH2MLe0LqzvzDKIuNbcwnWHSk3ybdA_5kI7LQDm4EekVhH-_P0MK8LBtPdhCmS_qp01u_cDeKHmQ7UBmx8mYtD24X919SayTYJpi8f7j2P7rAhH8cCu12lhEUl1MfVzeacacMF8J0BKFfV7gXGyPtnVRfUzm-Pxve-F7yoFRuDJbISchVjz1avR_OvBvM05wplurYk1CHsqRXw39YvNgRbKMnV5hLYy86cI2jE27ROr3cjHRpHKMPU-5IMSXfBJmtHpCSqFY9dDWfD_jgiBrpNDOTO0Zf7bSc7zx3OIHhJeE2bwLJUkyRKqZeF1zHEb5aWDQy1ot0Ta1jG6OittmSY76Ts4zFfeVLLcj1S1Sr93m_iN6_9sZESWGWHAjAo1jXbEtyeIeNNpS1U8us5fDP5mg96Yk71rFVNSvd08ABQnPggLIeb9Hln0zzthppGVCbM-SHG482PeyYPHZm7zy1G38SMQOshIa3VnOKCegAezd3H3J8B9opJOPIWmzSgykDOPr3qh500bLDsWG1G-47c34NVZGfQCL7H3L9MiCPxYJ35HfC6vMPAqdUOgKfzN3s_TTdg0lORk15-CaalNd01a6_onxzB5elUpxvagqxm5eL-NFaoGwqxn1q-pWTFM7PxQbY1G7nyBAhlNT5uZWmZarYqoVzNwCIPRFvaPAQviZbPPVpxBhu1VULPUSLJ1MtWbSH_ylS9ZX29xFwLNNcedqC9UAIOfJGc6dLQDAkSPGqIraXgH7lbAO48DYEMG-LLFoDGPCpbRN4oYQxUpKIgAA436Zo0KLIQZj82MbUlbIpXFcA6v8FJ4BNHw8VbucjPTTDnQqoYXH5J131LoN47HbzOKYDGcB86_vQPYsEwE9cLgkR9s7fxDRv7XrJDBZx9W1-HmaGlybWVYz-zf43gocZQ3B1ILHutp_c_7DkvYUKnb6gJrwSPUyqMMkCl9Ok3DJtslR9K-BG3cgt00JV2fmeI0uLnTGWOmaNtJpAZ5Bq5iDIMoOMOT4HuCIRaJSPtKMJ2gKzP00Ji37U9IYLcf2rzrxj1rHpVDg6POy_Vn5nWpERF6-XFxBdhq6SP-h2KzvPo7k-vCIv-mIFNytGI6GkytMlSLLVRh4qBe36SdTauGdEjaov6W5FARE6VFmzlBBWrfrIdIgdbG1fDMWOEZcT1d_QgmI9nR_ca1L5NYOzO4DA9xwX1eBaQWDDaguXfDTguca0wPljC6KoL0AZgQ0vKgM0dBxa-Y86gmTC9iFQXM9SeH6WUilklfxi1tNo4NbRiY87ZSTuWHuHl1XEnBodXL5EMLAYIkXjYDe50Z9sJReeF7Pafr1lJmwzMLyVekDimLtCXoNLrBmpNmb2c5J4l2hQVfYtdURtvjrIqCoLW3GDlQPL8qN9UBNfIEltS2K5ypbPjM0zAXBYkHrIhhrRJA44dbs58R1ABYc2ZabIWBCYAdzUxkwe6pZXLEzlsKJYzOGf_XgGOrYbNMVXQeM9e1sR80xh36-kVYuypBpdFion-5Tz7kMvUwpDwErgcsiMXK0uI-0PUIbX8uakLPIRc_lHM4kLdigOHtrNEynanZzFykleqyZGLbI148ZgJK8ud2HMc5cre-rodPD7U3Lo9ekE76Z97xhTuu4Wr_9EbIunIbJRW6OH7E3ZSJ7xTo3p3kw8kg-8FFy8R34ogjOKMSIoaw9Sye9UVJ791J9pQDU1-2RaxF2VPrU3SU9Pf4YBCLCQjR3BYraqfFYkMw86Sn6OTm_Q7i1uL6AUv09YXhttPapkkwh81TcPNRJLaRQSvwXoZ1B0SLTP0gB6c43u6lFHFRjXam-grYh9qntaxajeHsqt39uB7NMJBV2aYhpA4ZggGhpiVQie6vy1lroPLGnD2cKKVWYu_j80IipkU9Pp9ejz-Gg9UupTc7Ss_bJ_5f_cfyjHgwzFnQwqBkJS0iZ0G9ARdkl6E6wVpfZEn8553okyoR8iUyCF_ieEJldoMf81dpyF0bvPfba39hHDdkhTU47Ioz2lJLfO6d_e1FMeDwor7yNCsSunmlh0Xm3qvt1n0KlL02MZn1GxQGsgpl5VTGop_d_UR0t5N1aGogFqH_XtfQWwzwP8UmpCWmJPvNzh7_YQLsMsNBYa0dCmMJ4hchRAWfAOrZPzvFFcZTPHigr7Cmpp5Vv0kGCINWT96JWhbPrPJN82FmArSeJ5qKZqPhFjogE3vD7jrweGwyL8XxneF7OJUBcUrVW79yV-mIgtS8tCFnMCy1109JAm3W2jQDvocnz1nVglxV-BMWY8vtY5d-fI0-yXpE4WqNHRXk7tdG-h3SfEMT3hdhRUGbO_9Id1BaylXttqhGxyvTtcYbZkgARblryLKYJVuy0=",
+    "summary": []
+   },
+   {
+    "id": "msg_0c7bc2ba90d768f8006b1bfcc544a087d19cbaf33fb386ca1b",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 1418,
+        "start_index": 1270,
+        "title": "How Pennylane sizes its Paris office with WeWork",
+        "url": "https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Mathilde Blin\",\n      \"title\": \"Head of HR Operations\",\n      \"decision_maker\": false,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks\"\n    },\n    {\n      \"name\": \"Félix Blossier\",\n      \"title\": \"Co-founder and Chief Operating Officer\",\n      \"decision_maker\": true,\n      \"linkedin_url\": \"https://www.linkedin.com/in/felix-blossier/\",\n      \"email\": null,\n      \"source_url\": \"https://www.sequoiacap.com/founder/felix-blossier\"\n    }\n  ],\n  \"generic_email\": \"contact@pennylane.com\",\n  \"generic_phone\": null,\n  \"generic_source_url\": \"https://demain.pennylane.com/mentions-legales\",\n  \"notes\": \"Mathilde Blin is the closest publicly documented contact for the Paris workplace: Pennylane’s workspace provider identifies her by name and title in its account of the office expansion, but does not say she approves furniture or equipment purchases. Félix Blossier is a documented operations leader; his LinkedIn URL appears on a separate public profile. No named current Workplace, Office or Facilities Manager was verified, and Pennylane says it publishes no general phone number. ([wework.com](https://www.wework.com/ideas/community-stories/member-spotlight/why-a-mostly-remote-fintech-is-growing-its-paris-office-to-700-desks))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 22
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 33543,
+   "input_tokens_details": {
+    "cache_write_tokens": 172,
+    "cached_tokens": 4339
+   },
+   "output_tokens": 1095,
+   "output_tokens_details": {
+    "reasoning_tokens": 726
+   },
+   "total_tokens": 34638
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

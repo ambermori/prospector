@@ -1,8 +1,10 @@
-## Try the offline demo first
+## Browse a real collected research example
 
-On first launch, LumaDesk Demo opens with a fictional brand, companies, contacts, outreach templates and priority results already filled in. Follow the guidance on each tab, or create a new campaign and replay the workflow from pulling companies to exporting outreach. No API key or LinkedIn login is needed: searches and assessments replay local scenarios, tiers are preset examples, and exports are real files marked as fictional demo material. Editing criteria does not run a live model; source links open local scenario cards.
+First launch opens a public-source Manutan research example. The pool comes from an actual official register query; company facts and public business roles were collected by real web searches, followed by model assessment. The original collection time, sources, information gaps and actual model request/output records are available to inspect while following the workflow.
 
-Use Reset demo to restore the starting scenario, or Use my own data to work with real prospects. Your other brands are kept separate, and Try demo in the top bar lets you return later.
+Browsing, editing and exporting saved results need no key or login. New AI research and assessment require your own API key, and LinkedIn searches require your own session. Missing configuration is reported rather than presenting old results as a new search. Restore collected snapshot returns to the original capture while keeping other brands separate.
+
+This example does not represent the companies or claim customer relationships. Public roles have not been checked through a logged-in LinkedIn session; unknown suppliers and buying intent remain gaps. Outreach templates are illustrative drafts that have never been sent.
 
 ## From a target customer to a sales conversation
 

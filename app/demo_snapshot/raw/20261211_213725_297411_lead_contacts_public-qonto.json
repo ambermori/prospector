@@ -1,0 +1,849 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Qonto (Company, Paris, France, website https://qonto.com/en).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0fa749e3d0f5fb8e006b1bfc798d7c87d19bb3f78baf4f1e32",
+  "object": "response",
+  "created_at": 1796996217,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996244,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 19908,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 131658,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc7a334087d1912e90e7f509683a",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yUSskR_SM9Og21SBu05DYnAFu1qrzl8cvR-t98lFz5AO36bPrEEnoggdVJAp1HUAA8yetFA1cCR_L-yHzWQiAxkrHN2JbTtCpxaPuxsGLpokZY6xuHHg3RLQ7HEkgOPTaQN0O3Uw3Woo6u8rfG_vH-PX-p8hUTvhAq8UKcYOajujO4eONGPJYiBVy_U7QmKrNGlpiQEUXOjZadV8M7XhPXhbT1DKdGRfHbnpOR4ZWYD17vs7jJVXcYbhszHSwzRDY9CxHe57h0A3Rk7pwUNSEKHBxskSOVqt2NVqvs2pzzel1zPSuMCKwDyfU-XnMMale5hzb0JEBsUzT-xTQvN_YODFmv02nNW2Ook8_FLy8xhjLfcgbKzllYW1MjrqLOmA6ZLIBh8n_r8PqwNVduCM_k-RXYLie2ZxgV0lmAcCSJP0EiswboGZG83F1-TRiU67LFFEk1nWdFB62LneoORTQ1YXAtOLV6lqb17-81PEQeI2R3CeJ5IkMhc576MXxZ5N9M5QGDYs530_R_26id8KyHQDCdEWXK_ksjFdG6MrtPEK66joyn2bk9qUZnNrf1AXjp8f6LmWYf8Py0UdLgopYtHpKN2OawSkI3swqd9vZB68Gypx31vSqT2b61WW_3g3Ait6w9KdqOmyc8lVbIQbTxeVXHSCyWfAVcNpk0aXusJ3a34-XgrAs0A9Aj7CEDjGrsq5KlPpgG1thnuNO4cCaTthgDnlkH0TBwCRG6OPxOHK-Z72Vhr6LJ76uwPLilCEAI71tJvOQQmUMYLQ7VLtnjpgLBdjGbOqvkM5rMvilzbwc3xuVNqWzZs-3r1GcmTD3ADl10vxrj-fWuyXi4pPWKmJe5-GBiasVVJKnt_xThoy1r95zbCKFE8-c7p9gMAWA2rfE2S_DDlzfDKkVRWjTH9Rzwmob58U1oEMKEnUwgthHGvf9bC5AGk9LSRShkiMVeIEmGDEijOuOKneQbg7QaJzCbZ5-PFtpn2ou_77dt66ypWf6mqJ1IvetTXvBLEeEopLhxLSarR-Lnq7k9cjouJfGiHFuJ6xWWDWhyYuuQhudDdxWB-SA38Qwq5W1pfVDTMowCDLbjfiAR2rMPlRCXdXBP-4jAth2__N4RKnhGJyZAYBn3LkjhVg-8FKFDxZS0yKlM-d2q2kw0Y0z-bcMg3QZFywbDV1ZT43ROQhn0MIFajG9QoCmsBXEQJj6tVzHZaJnQ3m9BTeybFSSkvn-jBhTtLUhhLfyl4xcouwxjzPJ-EWqB6vHngeeWqr-NjNvexwPzBwBjWop6cBxYfb-lNrpFGeCRC-UEXmQHmyz01j4xwCJBshotSXAmr03LXtp79eRlBsGS7CmVwriGH0-Sg4eCEf1Pi5gUqX_Y8n9OGLpZzqoTsrSgmN9CMtkSWa41zPZwtvsCGbJQKwpUsOJpxVNtyQieCaMz7-62-pT6fxJhbIAdgOuxWXUZzCHjE4DlIwhP5z8q2PDXt4TsKWkEo0wyx5l7H1uQXC0QR_Lg9e6uuU3bnb-Gp9ZvM_EkiucCeLQY4PC2d04eGHAf_PreZJLZdp2hROt-ZkybpEbkFVQ=",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc7a7af087d18d474e1c86e9490e",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ Qonto \"Workplace\" \"Paris\" manager",
+      "Qonto workplace office manager facilities manager team",
+      "site:qonto.com Qonto contact phone email France"
+     ],
+     "query": "site:linkedin.com/in/ Qonto \"Workplace\" \"Paris\" manager",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://support-pt.qonto.com/hc/en-us/articles/31003715679761-What-roles-are-available-on-Qonto-and-which-one-should-I-assign"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/fr/articles/31746311823633-Comment-contacter-le-support-Qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/fr/articles/23947722927249-Quels-sont-les-diff%C3%A9rents-r%C3%B4les-disponibles"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/en-us/articles/31746311823633-How-to-contact-Qonto-s-support"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-qonto-HxNtfMgg"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-de/imprint"
+      },
+      {
+       "type": "url",
+       "url": "https://support-pt.qonto.com/hc/en-us/articles/31834993752465-How-do-I-create-and-manage-teams-on-Qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://support-it.qonto.com/hc/en-us/articles/23950004508305-I-need-help-how-can-I-contact-the-customer-support"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/fr/articles/23947666322961-Comment-cr%C3%A9er-et-modifier-une-%C3%A9quipe-dans-Qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/contact-form"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/qonto/969b8bef-40ad-4a7b-aafc-8cf9010813a4"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/de/imprint"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers/corporate-middle-office"
+      },
+      {
+       "type": "url",
+       "url": "https://support-nl.qonto.com/hc/en-us/articles/36331461186065-I-need-help-how-can-I-contact-customer-support"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/qonto/5c1f5abd-e05b-4646-8681-d7202b2d9dc4?gh_src=Alkeon+Capital+job+board"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/fr/sections/23521452811153-Contact"
+      },
+      {
+       "type": "url",
+       "url": "https://support-be.qonto.com/hc/fr-be/articles/32448569735057-Comment-cr%C3%A9er-et-modifier-une-%C3%A9quipe-sur-Qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/careers/corporate-middle-office"
+      },
+      {
+       "type": "url",
+       "url": "https://support-fr.qonto.com/hc/fr/articles/23947671545233-Comment-puis-je-faire-une-r%C3%A9clamation"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/workplace-intern/9072600"
+      },
+      {
+       "type": "url",
+       "url": "https://support-be.qonto.com/hc/fr-be/articles/32420248709521-J-ai-besoin-d-aide-comment-contacter-le-service-client"
+      },
+      {
+       "type": "url",
+       "url": "https://support-it.qonto.com/hc/en-us/articles/23949973149841-How-to-invite-and-manage-team-members-within-my-Qonto-account"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en/contact-form"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc7da2d487d1bd59dfc517b654fa",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yUn3_l6_ep4U0SBUVpdPhbBXOuxaMOQ6m1RaeEZAgpYb22jeHtVT7KNz8WzrwaghaPY5WMECXa8yyCApgz6H6xFGaI0sWvSu4FMGdjtF0f2Amf8WjcD_d0iwm_hcQ-EJipzoXUBxzRWP1SUITuOIjMUhKLA9e-Vje9j-Gx_8NgsCG3_-FbP4G8gwN4N4d3rqcTKO6hQCOY59k2UvXxJmgFEQVS9JWvWEqMbKzg51kr-Z2WV3C3ivtovhaRjuxZX6vB1sO-crJ71qCMlzmwU6wMAroQb8BVAWcHfCsJCb-uKQdY_N92DAh_eJlBCw386cWamZRl7ue_x_Qh2l2YHsvlyJefOn-yQeKmSo92LcSGrwjilVvpKqBe60YTkhOl5sjIlStSDAng7vg4SRuXzl6KE24Pgwxbx-KsBvIm-anrXxh3rKQH0DXO8YQzdGD22kXM9pWe7WtCVuhuWscZDaAkNAKVrP9PD6P5aMiDFJAlfHwdFlZd6aCQOpzAfG48CXhXDpcW3OZl1E5ofqtSkAvtrcM_OPxXRxIS7YOs7fthtabcLcvpcwOEwsstTFXrbNhZHChzDu4iqK6vkCE_QUIQ2Mc13KvtsPzzfPM2eG7e6tQ3OF7gYeW4sJF4Zn5N5570OFft6CLnSwn3ynKYjapi43kFnhCX3_lII7XUY6DQ1MGjFgydj2TG5A2mhclmAYsY4VRmu4nC44ua66G_lUHjbKemzircPr_yWVkKZCs8zsWGJX5jiWf7wwOx2zxqQROFGdqECVIJYa_rswCV4joM6aTl91COBwR_CIhS8-qFReTcmTUQzZCrD-y369thCk6ZDAy0aHjQvY_i8RzPZ5CvHmFojT4nCBoCePbHXqNUwAbtl3E9JH-_rB1RJYCRXAFoDSwukUbLnJf4qbGYwx9d5r1op10ShRnIg4h4OA5VK6kM5KhW34pSX-4lDiDC1Lngu0BoTx6cttnFs_37_P_otBHZ5oUHLiQZeORndo2xJP0MbBxjBZ2aaSP_buYfzlE3Uhm7_ZFuqjdiJzr-C_WKR9PTpNEqrGor40iU2iSTSSDF0xSSYx2nPXtyGK4cCn09o026or80BNyJDwdyot9s238TbXpx_6RRuNAQfendfRj7imwH-YUKYiIEYNmP_cOyakEBkxkHsV2v9HNoHpVrkRRBwHTlcAIh0wrdz688KRNe6qvThgzsx1zguS2PMFcR8hmpJZKMI8i7digv1-OkFJU3dqEyd-J0bTEyc6wWw2_nf0EpWV_xtAVSfFOClNeThC-DrjwqvrK2spIpgaZehrLa39ntbEpkYwn-s7VMLL3lTYUNu9xEM4bYylW6ZJyZL2mS_igVFRgNq9qAHnYxaF10n-49CDMKF9WK7BpAp7iO-vXTxJrPqXsQF9-CZ-0SOk2IiJix_55pVG1m0gJO7A==",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc7db38487d1a3370332ab2c2a1f",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Qonto\" \"Workplace Manager\" linkedin Paris",
+      "\"Qonto\" \"Office Manager\" \"LinkedIn\" Paris",
+      "\"Qonto\" \"Head of Workplace\"",
+      "\"Qonto\" \"People Ops & Workplace\" manager name"
+     ],
+     "query": "\"Qonto\" \"Workplace Manager\" linkedin Paris",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/people-operations-manager/10023834"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/back-office-manager-cards-french-english-fluency/8851850"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/linkedin-qonto-openclassrooms-agathe-voulfow-reinvente-le-workplace"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/qonto/org-chart/andrea-pavesi"
+      },
+      {
+       "type": "url",
+       "url": "https://portfoliojobs.tcv.com/companies/qonto-2-79344f96-d218-4d55-a7d9-369f9b76ccf4/jobs/52267439-senior-people-operations-manager-france"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.trabajo.org/offre-3811-f7afc7244167b17e85ccd25683c2a749"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/qonto/969b8bef-40ad-4a7b-aafc-8cf9010813a4?gh_src=HV+Capital+job+board"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/qonto-people-operations-manager-77e84cd3/"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/strategic-workforce-planning-manager/8550172"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-qonto-HxNtfMgg"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/qonto/1b1437f8-11e4-4736-9992-5c6899a2e56a/application"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/qonto/org-chart/julia-lecointe"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/senior-workforce-manager-capacity-planning-bpo-strategy/11418096"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/workplace-intern/9072600"
+      },
+      {
+       "type": "url",
+       "url": "https://simplify.jobs/p/9035d411-a624-42fa-b598-9ef5ca59599d/Head-of-People-Operations-and-Payroll"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/qonto/teams/people-operations"
+      },
+      {
+       "type": "url",
+       "url": "https://grabjobs.co/france/job/full-time/others/remote-people-operations-manager-72799166"
+      },
+      {
+       "type": "url",
+       "url": "https://grabjobs.co/france/job/full-time/others/head-of-people-operations-and-payroll-138249777"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/qonto/82416108-04b7-4087-b157-3cefaa9bd6da?gh_src=HV+Capital+job+board"
+      },
+      {
+       "type": "url",
+       "url": "https://finseats.com/jobs/lead-workforce-manager-capacity-planning-bpo-strategy-qonto-paris-67109"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.insightpartners.com/companies/qonto-2-79344f96-d218-4d55-a7d9-369f9b76ccf4/jobs/52267439-senior-people-operations-manager-france"
+      },
+      {
+       "type": "url",
+       "url": "https://finseats.com/jobs/head-of-kycb-qonto-belgrade-421898"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/qonto/3d4ac821-23a6-4fb2-b78a-f8054264f4b4?lever-origin=applied&lever-source%5B%5D=WTTJ"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.jobrapido.com/jobpreview/3969758048146161664"
+      },
+      {
+       "type": "url",
+       "url": "https://simplify.jobs/p/bcdeb808-124b-4bb1-9b6b-6624855ffb9e/Office-Manager-Internship"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc8248b887d1a6b077deca8ebbcf",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yU7pcIiKgiS8HB3-h0zZGVq0Mftpa7p896xIpeU891akMQt3hAM7KhDUty3BRull4PPxBaDpVEhvgdgxbGlDzsS2S_7rop1HO1-rRjnClKLW6Igoxh5-7_AF0HG_FXQAUDycyzd_Y4oVqBcRaeb07b2DN7KHCPCaroQtUFVR5uk98gltN1yjjx-k-GMh0wNuPf0Wv80SEqMJ5E98D6QA8c_xE5QE1OWAaZvJq_CoNyt3tT2PF2eVE9a_deFkBUMzr4UspZzZu9AuwcOIZcMaSxf3MgSxCmTgRSw4nXtQisexjjRzrWtuDgzv1RcMMgSaxpUWRdxnOD0AvPBlV13IOfcmDyMe3_D3C2Krk9P_UJohdSu7J-hwOhbnFe0jUZIwdO2IggXmNYkooiHmjgo7doBICclh9qn-xD3aCgCYpbfuy19C8kw-0JnpNKmnBgYol7HR5sRyw-CMkdUPGKHXy-WezjKL5QDjBWFh8p0TzZOHxgeLxUIlJAo0EAGIuGK9YOduM_G1uyeIZc1fKH_2II9PJOZiNepVNSaKuwvJtq3ivGLf6fUzwFjOwqgFkYWvsdMvmhytAFmvz_v1s9i0OECg_ZkXfilACfEMdiVblKqIljOAscL2AwXehgO2gwgWCZt7LaxrueUyxTWyocEEQtOy60uf6GahwTQJstUFlOqtVV3qcCIK8KsliLl9rJgvFmJw4Or1WgianTGS5TzTSa22tjaJj1uSkdxLXPsGfzImkFDCbC9FiEbDd9ayGLPAzLqt5a382UojCg7k8BXQqqWuxXlRinnWcmIymdaVUe_yzsynLaQeDF5yKxAgKC0KHME6fe4CCOZpFxM6644v0Ph4rAzw82n7tx7GTzSWmsSkVNgivGDqxSvt65aWBkiP4yRjke8fptpCOtmm9CvHuVEQtM4El0IpX-e-2gchcyTHRoyHMNlc52jwQ1VsGAC7w3r8yTW9UvuYnIbxpp34IUfpY2DzCdZCelqbyFdLf4q-eUlzRiKQYpAl4zYfe_-IXyCXuJgYYG0_oo9BOuY70X05Io3yuP2VCgf8K_YaH5gV7jZwJw0Xi_rW37n4MzPgsMPMlNTr130V41pHp66BkUcxSTJIm7nBiaKU_eTVnLKjmR5Qh58SOgDL_ptfUvgOOaLYtLRFKOA_Hr18xJdbpveK06k1ByTfpYVmDu3graxQWtk986bnzPBYxH5kb2MBOUmRvCWEv1H5GtO5aAtvouCJZymgPpX_AwVgmr5KGStqv63ivaESoVoMMESv2ob95hV09h-pytkjc6L2KYeNOZiXOR7Joq-mns7kDa773dskLcm1L41r7GY3aYIpT-dhguY0-GmaC0xATjOiSSa8nwUUQTqUwEPecbtdXHUYd1J07rcQyjgQemj26t97SdjcdEwzkMdlAIsOKacdyrbyC7K1OmD-x2dSK6ETFO636Th3DzKgHftxCq4wLZzi4x0_E2Ml-OJbXNVylFhsCkYr8dyg==",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc825bcc87d1a3bb933f6749fb43",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Agathe Voulfow\" Qonto 2026 workplace",
+      "site:linkedin.com/in/ \"Agathe Voulfow\" Qonto",
+      "site:linkedin.com/in/ \"Qonto\" \"Workplace\" \"Paris\" \"Manager\"",
+      "\"Qonto\" \"workplace\" \"Agathe\" 2026"
+     ],
+     "query": "\"Agathe Voulfow\" Qonto 2026 workplace",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sora.space/en/lp/evenement-le-bureau-la-nouvelle-signature-des-entreprises"
+      },
+      {
+       "type": "url",
+       "url": "https://datronis.com/jobs/workplace-intern-qonto-20261104/"
+      },
+      {
+       "type": "url",
+       "url": "https://open.spotify.com/episode/5haR3AMPQRqoZbCi4msfxx"
+      },
+      {
+       "type": "url",
+       "url": "https://fr.jobrapido.com/jobpreview/3969758048146161664"
+      },
+      {
+       "type": "url",
+       "url": "https://www.arbeitnow.fr/jobs/companies/qonto/workplace-intern-paris-379522"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/qonto/66e3b12c-f97b-45ed-aeea-4aa4f3c244f5"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/workplace-intern/9072600"
+      },
+      {
+       "type": "url",
+       "url": "https://youllgetit.eu/internships/9421321e-a856-548f-84ad-b25862283d14/workplace-intern-at-qonto-paris"
+      },
+      {
+       "type": "url",
+       "url": "https://portfoliojobs.tcv.com/companies/qonto-2-79344f96-d218-4d55-a7d9-369f9b76ccf4/jobs/35276886-office-and-internal-events-manager-italy"
+      },
+      {
+       "type": "url",
+       "url": "https://app.welcometothejungle.com/jobs/-oUXmPpn"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/voulfow-agathe-94/entreprise-133729962"
+      },
+      {
+       "type": "url",
+       "url": "https://emprego.com/jobs/workplace-intern-a561cd38-2b2f-40fd-9d71-5c31100f4f1b"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/fr/blog/authors/l-equipe-qonto"
+      },
+      {
+       "type": "url",
+       "url": "https://www.studioglobal.ai/discover/answers/what-did-french-neobank-qonto-unveil-on-6ab65f8477f878f3265862b8"
+      },
+      {
+       "type": "url",
+       "url": "https://pitchbook.com/profiles/company/169758-19"
+      },
+      {
+       "type": "url",
+       "url": "https://cumbernauld-media.com/qonto-bonne-nouvelle-paris-headquarters-bank-license/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc89326087d1a1cb95015d0c3fc2",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yUya9Ga2Sb9UyxR6GEQo5Ltl6XnJGD2hGHgdjVPmhdxyQS7EISOfP08t9GTpcYjxSn3oWgS7tyTxfWdUnGlVI5w89DD7oUC1IrBcozZ462DQti0L2Sb1ffAplWyTcNwizUG79UrrKdQ7k_p-dHNznmApK-lf9qOLx3uz8ydg3h5-_klh-O_w6ekEN3glKofJ-poDWbVkOph2UZ1m8sPeLLYEwbA-bRDkpSuFXWWzv8Or9zVoJljgjjZa_1A0b-Ty-iy5nYthYz4MsdotJ20xJ6LSE0ROEwQ4cUlxv2dpHzf21Skx8L6vo0z1mr6HCE7sMy6YS__bZphfGpFRG6dDdJroIqw2AFWZkryQNtF_yqY-BGxZRXazyioZbSFXXjjHEkU6NNd6j-qnmNl-NJn_QWdtlMM8O-PN2DIJfQbvLZGIY0jVH2nDc-twmb52DE2TQ07hXSD9UcnnV3ZewqqVNl9Rl3pzpNeXsI2JTH5EtkLNzpYNoC3XhkHXJINcUnMWNQ5s_N3jTAEFEFzjnTCVsRfhgzc-9jFdLDKIx-JNQQUNdHPM8d7zbw-IBWPgTjtirXIWx6AOAag-GJ6dPx5cRg2RY1D6eA2fg7jka0V5IhukDUC9M9lSoriTcRcmlJ0fQpPrRgpozZaD4hjBu7fZRGqdy5ML_HMEyYIWxKeNqk2GDo-qD5B93AqeoLXKr0sMaWTWkenEykt5TGkXVYFUi_1stgfgKECb7NV9Hu-tRQUSFEhpGPLKSPoVEiSW1mN2fMS8_AYCpeZjSqjB850G6sJKVFTPSqWDRXkAzTkKxRXDyw_O6oo9l5BwXrhq67GWAVi3yQaRZ_6EanRdzAdqt6ZD2wQtTjmduOzAHCzNG8o6gHmeIUT_MmiW0bojqQ9VWASXKVCXRs7dW9RnWD8Mzc2sh6gnJq76YcEAzFOyKx9sMzOmsDSp_JeSkwqeIFDPiM6d1cur-hvyNgqIPIX4YlBGGHMBvMk7-EOlBv078un1miNlPgMmyyRgmL_LUbKSTZ5-PP6inTcRzdaKiH4Nyw5klr_6232nTFCgxuLlBX8PjuZzLeaDVkwOQqAN0eJfwkURWvremq4jgwHtGZVbdnCdb80DbZdy3yDg06-xrF_Gtq3DcRsaCZTrRBuIzhX_uFqqkCFEScGwy6bYcpEQfLd9U46aLTTDIzHF7D_upZ0u7VEPAEN4XtIhOHpDlw3lXitansdhH9cmZ9SqdsupkGZ8JJ840M9LvVEoJ2JzwjqUByb37VVf56MnijhluwhyyS9CUMLGTooob_JoWh-1BRsOphhAUBZIc9wjQDMd0JlDXLWqLNVNqckhzwThN7RF6slyGeAExDKXLaRCLsF3ZfcL3-8TY_6agmhva1SzIvquw8cBlTDE9sdxM0KJj5AeKbO5PaNN_9O0rPPxkwmgeydEUoWW1wMpD9iQE21BqYn3h9yK7MR4FmYMfTHn27Jptf",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc894ce487d1a56434d20d8420fc",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux"
+    }
+   },
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc8b046c87d1b2c647ec4f9b7c79",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yUWQ40jjyhIxjo8ldbrEZKC5PE6cDb5E7jrIV4Z6WLLuXzV-CrgmRPcUqmAyY7byaZz9zype1dc9faA_FthDY531oJvIpys8gHc7E8DAQFkXsnNB2qDzT4_wF7glWvu6ya9fl5YGQDX-EvUSBalMwUpgy0REWAkAu14N8q8E8PtX_gvkBeVHoBrnI_uWuwASFCUBoK5-X05sTczprTeESjQUxzyOf-MYqm8wVHvWu1gFp-tfKVrrE4X0mY4wkD9HbCFaesJJecWpswkmyhkGCgsOGDzsc0MHQG0Gj5sHPvVT_kQFel9M42FKTLwUzEqMpbO1P40TVBYNDswc1_TOeN1scTsKW4VTd1wjizCH2QZWOZ9PIr8kK_QA4Xb4uyvCzKtNnNRLtiqzmdLfASrTMWBBrbVZDrrJ5KKnDE9oS-Q3zEiNdGYiM0MiYqQpDTamrkJxP9NaziNDJRFMWrrh7o0pqvSCY-Im5R_ACx96qyGJB5oiQKmQNNMthNT3H8GgFQ2wyskY_-kMaYJ-E2B01pwpLMoXY9k66vRTG1nVp_EWGN8zWo09_nDJzbMy4oeH6uYLE1GVAcGSnTPMMNIXEWQMYky3Jy5K5HVPnA43MO07etl8dOZWJVgJmiCAW-rzXINSHFV7oFCN4z6Ye9GK2KP5XVITPRALJLkDF6FyC9y7o1LUr-cViR-0AxF1x6oMTgnWQ1_D_W5_uIL06uiBTjLgDOiR4ssnw58XGapVm2jGV1bbIMb6XIr77DS_M6O8R0ShKTpoQDpgd5QByI29-q4XVSOthvJsuFwQwOMwSQWoD8vW4CVb8xH7J1c331osZCysYZPH8N3vRr-5SDeIKMLeQS5TiU0KL-qm0VX8NvU-5CDMn65a5tRxckw3Y1i1hr6dQPMpctdJMr3N5PuXqvUSypcxIrNVayV2PVggK9wba0rxpPVyIQNJo_99R5CW4LEbW2YalxnETPnquH_XYFm1C3ubd_UdMdARU_9YB-3QnGNNiPZ5GfgxWPvncZt3LiqHoxw9UBeaoA97Z5p-fHsvqXcztH-oyx815XHxqEIaztecKwKHCj9d-LVJKCq5y_4dSEALjyJuNyo1lVNgdIMGb4FKmyD_9A8FqLxcDxmUgRF0y5aUrZviPnMlMPDsiEKYQca35L0bVzuiCRdDg_yd2hHaGM3hiydvNahJ4sllbieGt5Oe4Kj9Us8h11CrjXncU14PQCHi8sQU_B07D8XS0AOYmku8wx_0kBGDCrSI2BImLA4digwV2A9kJPJvAQCX2hwvhuQxgdlvNAq550apzJb3O5TcpJEsYDw5RqWLlpFbEPHyCEU70-IHtwEgEiADP7bPXfW34NvCabnr-a2Gxh3CC3B0mEHwOOtKHgfvb_4-6nnVqT0T02bahqc4SY_Vm_T-WbYPB0HsCoLEIv6Q0tv20CUoACm0fWmcS_8Ew=",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc8b1d2087d19f5603a9fcbfa0de",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Agathe Voulfow\" \"linkedin.com/in\"",
+      "\"Agathe Voulfow\" LinkedIn Qonto",
+      "\"Qonto\" \"procurement manager\" Paris linkedin workplace"
+     ],
+     "query": "\"Agathe Voulfow\" \"linkedin.com/in\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/linkedin-qonto-openclassrooms-agathe-voulfow-reinvente-le-workplace"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/qonto/420839f4-3892-48f3-9182-6e24938727d1?gh_src=Insight+Partners+job+board"
+      },
+      {
+       "type": "url",
+       "url": "https://www.cvsportsjob.com/wp-content/uploads/2024/10/CV-Agathe-2024.pdf"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/procurement-manager/6618478"
+      },
+      {
+       "type": "url",
+       "url": "https://revonect.com/contact/Agathe%20Fauvel/id/6cc3494443"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sora.space/en/lp/evenement-le-bureau-la-nouvelle-signature-des-entreprises"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.lever.co/qonto/877bbac4-8140-47e0-91b7-0ebc555f6cdc"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/agathe-aggie-oulidi-phd"
+      },
+      {
+       "type": "url",
+       "url": "https://btobradio.tv/radios/workplace-management-radio-tv/linvite-8/openclassrooms-une-evolution-en-continu-agathe-voulfow-facilities-director-chez-openclassrooms"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/procurement-apprentice/7118079"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/l-invite-de-wpm-radio-tv/openclassrooms-une-evolution-en-continu-agathe-voulfow-facilities-director-chez-openclassrooms"
+      },
+      {
+       "type": "url",
+       "url": "https://qonto.com/en-nl/careers/paris"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hyperclapper.com/fr/linkedin-profile-finder"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=OWeiogLeKCQ"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/qonto/167a495f-3d71-4128-8fc6-214fa16dd7cb"
+      },
+      {
+       "type": "url",
+       "url": "https://www.deskeo.com/en/blog/community/openclassrooms-new-offices/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0fa749e3d0f5fb8e006b1bfc8e494887d1a7dcda1e0ba115df",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yU32wG0ustwU9xIADsQrHypcmje1OlcMKAxe6xRLc4jBBSsEDrtZxZsW5nHGkmK-TP2FjqpC6wXV1DJNukDsBVC3102QyHXAa4bUtAv1hpC0vCYnGMFAjL0zCI4w27Y9UsyUAs6fKjrRY8UdqxKJbnqKguZD3XgRsc5y0AvCvtorqCYEbmLRxO5Lb5lr9KQOYr52IntqOAHcEhGABITEJI4lyGY3Kq-aQkkyxyd8ErXflxSbNCGBMbZF9gFgC2Mt87VBADB29RIoX4RKT3Af4JwsX1a873eYv95MoHTa8EaMEqTshd5wVDuLcwBWpvH7DQex2iEKmxPNyGSyKaEBgxkckh535v5mUeeNc1ye2U2x7d_O_9iovDoaYaWaD5Y3N0X5OWH29-iWqCzJMDaah72n3kklvBlAlPWSHQQfz09WdS_wbT7htqNC6P5VHpF2tvv3_L7AM5D7OZ_NhHDGjAC4-l5B2c9av2Oc8KdmNFB1PaLQbGwvQRGMPnwrlrUUQhQRNTeY0lVl9GTDFBEVXP7gWjXhBdxIySoGLAgDdAm7lPCsGnwzZ-Y7afIEy6UzZ6K4DvlPz-WfGDgJnD8M3fQH1lXT-I-Go5l70ozCvSuiE8QKjx23lPCeGxcyhlQaPJWtng5Jv1Q4rxsXe409P8IIXztxaka0MT7B-PFmvF1-HuYksdTw74Mb8b_ph-8MKm3gmudLCiG7dboINgnZbGtkXIrc4RxaZ89Fnalh5QmJ7gf8rOWuY1aQk_dc13UJlWkLTkpKHexR0m6HOnHlRLEOA1MoOSxj9O_QLn1RD8Xi2kIYZngz-hgbTwd_dM0Vgroi78ZynsqH-SXYUI6d8qa7oDPFlFUeihOwVpCMuavtHzw5ZOvI1Q877GVnmlBj7EvMC5trzXP0K9P62C0LCAr0_Bntu6vuylctMpZ0wRBAmuXJFQUqnd_QgikmuzOzJb4_ezorVzDdXxl7ZJj2KrobkCceGQ0K7_M15WoiLoQSNOof5K1nJZCclziKQ3YK-WhuuPRylpTw2lGGfUaztGQ2wIQSyZ_9g2PbLmlDi-E_imSVMtYYw38I9Nr1BtQu2rEzEayGEtE9f06kzXZ-zsfzbu-Awsn-qyP8ywDglu-kZ2WQ1N1_O0WbP-3W_Dg1DYymyQP4TbdnSLJOf1z_wYwXe1YDxvIIg1_w41KY4L4V5pK0yyy0xnYVTcRjtp1nm0kk3J1lyyLTwbwkjLRrgNXTt6gS5YbkN6f_fzJJO7P20uaLdhY40iSqUiqTOpwHTzkBsUcHh5XS9GStjXUg1jXeFvywrjA67KdoesTrXVj6m_fqInPPD092i-ucBXG7l7t_DAJ-N_YQWhs5U8-Q0L0NpRN_oEiz18gwhzFXSYoSY0OMY_SowuHdCgnoshb9dHhjMmb7DTVrpkFnB19AC46zYxDbJcB9l9F4FlJRIdA3a2yLMKXGs-CySMozZKWuPfl5-dcNtcBzfRkeNX6GEJu728N3JdkdddyMrbVk7jWtTmeesSjmOzWDInR2wu-APC",
+    "summary": []
+   },
+   {
+    "id": "ws_0fa749e3d0f5fb8e006b1bfc8e6b7087d1b0ef5e89eb23e10a",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "Agathe Voulfow linkedin profile qonto workplace director",
+      "site:linkedin.com \"Agathe Voulfow\""
+     ],
+     "query": "Agathe Voulfow linkedin profile qonto workplace director",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/linkedin-qonto-openclassrooms-agathe-voulfow-reinvente-le-workplace"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux"
+      },
+      {
+       "type": "url",
+       "url": "https://www.sora.space/en/lp/evenement-le-bureau-la-nouvelle-signature-des-entreprises"
+      },
+      {
+       "type": "url",
+       "url": "https://www.managersfactory.com/profil/2903/agathe/"
+      },
+      {
+       "type": "url",
+       "url": "https://btobradio.tv/radios/workplace-management-radio-tv/linvite-8/openclassrooms-une-evolution-en-continu-agathe-voulfow-facilities-director-chez-openclassrooms"
+      },
+      {
+       "type": "url",
+       "url": "https://portfoliojobs.tcv.com/companies/qonto-2-79344f96-d218-4d55-a7d9-369f9b76ccf4/jobs/35276886-office-and-internal-events-manager-italy"
+      },
+      {
+       "type": "url",
+       "url": "https://app.welcometothejungle.com/jobs/-oUXmPpn"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=OWeiogLeKCQ"
+      },
+      {
+       "type": "url",
+       "url": "https://www.cbinsights.com/company/qonto/people"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-valluet-agathe-637a189d"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/qonto/teams/leadership-team-1"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/l-invite-de-wpm-radio-tv/openclassrooms-une-evolution-en-continu-agathe-voulfow-facilities-director-chez-openclassrooms"
+      }
+     ]
+    }
+   },
+   {
+    "id": "msg_0fa749e3d0f5fb8e006b1bfc92fd1087d1a285263122741d2f",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 963,
+        "start_index": 846,
+        "title": "Siège social : ce que Qonto et Ledger ont appris en concevant leurs bureaux",
+        "url": "https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Agathe Voulfow\",\n      \"title\": \"Workplace and Internal Event Director\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux\"\n    }\n  ],\n  \"generic_email\": \"support@qonto.com\",\n  \"generic_phone\": \"+33 1 76 41 03 08\",\n  \"generic_source_url\": \"https://support-fr.qonto.com/hc/fr/articles/31746311823633-Comment-contacter-le-support-Qonto\",\n  \"notes\": \"A December 4, 2026 account identifies Voulfow in this role at Qonto’s Paris office and describes her involvement in workplace planning and budget decisions. The published email and phone are customer-support contacts, not dedicated procurement contacts. No personal email or public LinkedIn URL was verified. ([sora.space](https://www.sora.space/blog/siege-social-ce-que-qonto-et-ledger-ont-appris-en-concevant-leurs-bureaux))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 16
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 37853,
+   "input_tokens_details": {
+    "cache_write_tokens": 4507,
+    "cached_tokens": 0
+   },
+   "output_tokens": 751,
+   "output_tokens_details": {
+    "reasoning_tokens": 497
+   },
+   "total_tokens": 38604
+  },
+  "user": null,
+  "metadata": {}
+ }
+}

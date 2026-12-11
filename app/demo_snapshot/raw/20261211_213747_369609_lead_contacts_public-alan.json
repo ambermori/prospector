@@ -1,0 +1,1015 @@
+{
+ "request": {
+  "model": "gpt-6-sol",
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "country": "FR"
+    }
+   }
+  ],
+  "tool_choice": "auto",
+  "include": [
+   "web_search_call.action.sources"
+  ],
+  "input": "Find who decides on office furniture and workplace equipment procurement at Alan (Company, Paris, France, website https://alan.com/).\nRoles by segment, best first:\nFor companies: Workplace/Office/Facilities Manager first; Operations or Procurement leader next; a founder or CEO only when no relevant operating buyer can be sourced. Publicly documented current role only.\nReturn up to 3 people who currently hold the role: name, title, public LinkedIn URL if one appears, email ONLY if it\nis published on a page (never guess an email pattern), and source_url = the page that shows their name and title at\nthis organisation. Also return a generic contact (contact@ / reception email, phone) if published, with source_url.\nNever invent; same organisation only (same name and location).",
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "lead_contacts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "resp_0f001af41d37e5b7006b1bfc9145f487d1967456214a5984b1",
+  "object": "response",
+  "created_at": 1796996241,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "completed_at": 1796996266,
+  "content_filters": [
+   {
+    "blocked": false,
+    "source_type": "prompt",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 19904,
+     "check_offset": 0
+    }
+   },
+   {
+    "blocked": false,
+    "source_type": "completion",
+    "content_filter_raw": [],
+    "content_filter_results": {},
+    "content_filter_offsets": {
+     "start_offset": 0,
+     "end_offset": 151426,
+     "check_offset": 0
+    }
+   }
+  ],
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "model": "gpt-6-sol",
+  "moderation": null,
+  "output": [
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc92bfa087d193c228975ebb2645",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqVKOEMY0uymLwgqjFPizH7zz1I-ubRMSiA36UMPLGI-FuibUuDk0Zhfs8dfccY8KMyA9-SRID6Bz1-QjdYBFwmSpQmzoNwPushNX4y2Fs0nS9a8g2Xl8cfnR0gWD9xQhBS9aKI_mY3r4CANBdTK6jHPlHT5pm2w0EO41KtkG5oy9CXAto10o4A1Vu5lO5c5QGAxzhHOdV4B9YGwDZviGUNvruFHbO_BTKPZgnt2ND6ooYYrDbg3c2eBlEoowsvhhNlXHrj8OQtt-Of1dlxVY-JyPlcizrR5Iz9ZAGCqsEMMvTyGu705ek0KXWED6oVzocVNVPBltUop0b4Ovs11XRt5PsnpWi65sgHzWMPf4KgeG-YzNoKA9vYtzv5Ntml9FsB2Xx1gDo2W4711O1AYFsx13Q-Vq5992UNzgBskeoU6EiRMpR0b_QSRn1DrPMkpjCqryBupI33yoY-EpPeVAcv_uU6Fq6pDrlJMlcBkFVvCVrcITMS6jEmhrCE0YOMS1Qm4KNcPvCB3YL-P18NELDD51knp0-tRaG7Y1izBoLuLBamtW5GQrGA0BLhvld7CrylRb3Vjnr9g25_PqwHEboNoKkIRwEHp02kO-H4ZqX06-4lt9gD5sgCebSFOhjhB-JAWlDxw5ti2D-pKJwUQaCHdvZowfiM3u8wT8-4crkRhLDg6sKwcQpic4ToRy8rOaE15K4skRJinjdcfsBHHEC0vZcNIkq-O2_Rc_LKqmShlG8dANu0GzFUDc-6w7CqM3GifHKCepsX_aAkkaj8vL7ZeaSwdJYk5ShdSuHzRpWGFM1CjHnpHXRvj2lkNAz0X4ATwD3VAMkYte0sH2POSTkh6NemloyiEyQ08IsX4tMNr2wPDSZR7dplQWjZAQJqeooGNbAoXZav4qA7SkEhfq6sm0W8gHkhOBTSM06F5apUmxezJTjK_aQrY2yRHbbx-udOXAW7yFMKJTvvpjHDpJqo0VaRPZ-Jf4xR-U0sVumFFxTKHHo-lTXXi7Eo26_0FvXSE0xSyM0x4KXWQMiNBiWnv6C8pxFEtAPG_PHR_Lvp05FoFg3-ixJ4k_9uOMtYZiZt-3fyA3qd5wNKDD0KqBCeRTn_2Dva7FAi-K885yPxs3xqUdLl4GsY1VloIcAvG5qXGyYGn7_XdMD81IxAgn_fD3pVXoA9fpbISyXVOAozpTtKcOUCPtqo-scVr8kGHrd7Alg7IDjbZ0_SzmrsGFxDssrBu7kOciroGo55ypZxsVh-WB-mcYxbe1AFMhi5ViXqNzAjhd9YTNbqdNIozz_upDP2oI4-aMcof7RNMzRy7juhUmWfVeIBjScygVIFuloi1Bt2SRL62l3EFKhkCjg7qvXEFj-39BA_f2afWLZhUZ5aUdkDhS3Aq_YfpMIZacgLViQiAag6yktIjt-P02-vg==",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc92e67487d19b91042f88acc7c2",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:alan.com \"workplace\" \"manager\" Alan Paris",
+      "Alan Paris workplace manager office facilities LinkedIn",
+      "Alan company Paris head of workplace operations office manager"
+     ],
+     "query": "site:alan.com \"workplace\" \"manager\" Alan Paris",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/healthy-business/a/alan-coaching"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alan-paris"
+      },
+      {
+       "type": "url",
+       "url": "https://okkojobs.com/office-manager-alan-kuGPux3M"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/healthy-business/a/coaching-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://letmestart.fr/offre/alan-workplace-experience-facility-management"
+      },
+      {
+       "type": "url",
+       "url": "https://builtin.com/job/office-workplaces-coordinator/9844345"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/a/sante-au-travail-comment-nous-ameliorons-les-organisations"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/alan-office-workplaces-coordinator-e6916103/"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/9ec16053-1a11-4a7f-8901-e6f4c727c57c?source=xgA7zbmLWw"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/a/alan-culture-excellence-coaching"
+      },
+      {
+       "type": "url",
+       "url": "https://you.ashbyhq.com/alan/a5a0eb02-4ab5-461d-9b42-2f46fc578286"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://www.glassdoor.com/Location/Alan-Paris-France-Location-EI_IE1696043.0%2C4_IL.5%2C17_IC2881970.htm"
+      },
+      {
+       "type": "url",
+       "url": "https://www.startupjobs.fr/offres/411-office-workplaces-coordinator"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/blog/discover-alan/a/alan-culture-excellence-through-coaching"
+      },
+      {
+       "type": "url",
+       "url": "https://tryremotely.com/job/workplace-experience-facility-manager-in-paris-2f46fc578286"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/sophie-b"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/assurance-sante/pourquoi-alan/sante-au-travail"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc94d02087d19e37fa2856d7cfad",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqLk-eoZH6joRGvPuoZEl4SkGW0sqbuvKyOl25w6RpHbA47q-KAnw1Nd49qoT2Z2vsNdXXs2_76QUjtug7jJIgMJr3kyxNW1t69TDA09CTw6cMCd6aTfKEEFZtJRRQ5USEN6uxVsWWiyV1no-ojkuJ4hHdU6frKYveUQ9USeb89HTa7F7vOtDK7A0JCWOVQMMfV5GLzFuxLp3CQUfP5_y51TsexUaNhBb_pbhcM0EswNmP41wa8Wwb6KfKVuIYfWYH925P1-B7AXmgZywwQvlKvEVaEk5g_t5R8s8NlqEIwJh9Me1OYyWzqL7UiUxJYAlDZjUbUrZjuAydy5zT_mAtO_2E-5YXYRSQoO1kw8d1FLf4Ns0grPSUyKwWksU1z8V7NA8wO-Jve9a6eBEJTOO2LOiCJqPIAgTRpDSe4e4erFDWeLygAndqCENieXNfxgTEuvZH2kYmE7yBb0Do4kDbv92uljl31kYzou3jOy__OHTCwzcDnbWotz962K3S-vWb_r780pXfrjo-twAIjABkJz0oGI-fu-DAN4AtJJe3fPjNNiV7ZJpSbnNKGurPNgT-suXUX7yT2y0BAFo39pXqDCWV0EJbgGgBKiJshS78QDTcPWwekl5GTnp9VLR7fz6VZTfTvw3beNGscvWZ8cBHLV4P7oIHbAFuGegF_ZL4yyU8FEkf63OZuQq3lMSi0GR0en5KIdiskYdrHC85SFdoa3JVqdD_azZG7uw9Yyhzff2ahYhO1MTHYwJxbEKhS4fM0qJMW-PwCHt6M6WQRyJRNqgiMTuFXkXF1BmD8sgYginlYT7Zs5Dt0oyu2gMUj6SuCGNoMS-zQehzSA2x3T0ffy3SfL0pAyVZyfz1efsljlplplBzTv-sTLIAYd8Gm1-VwD4pGazOk4YgIPtHQVkqFbxcKqKJuo-mpTqwHE4RTBh0X7lmanbmQZgj24O1ZXGRE3c-FtgfLuxEAn5vS5c_o5F0igsl5nPTBnamDTQjIARWSk6tzi-8RAzVUh1WLyphSgvlP1GA-fHLmoQev3Axkiajd5fg8yvqVUzFIE-fXLd_R93MnwyR2JrnLSh_O8DY7ND5E4x2x_J1tqdU3Tih-Xq9yu3xuYfVAMoxccd5h7t76gAApJZxoQYHLUkx_0homkNg8thvCL9NxKp5_A756F1VhGqT2RSOUtt2F-7e0Tce7VGLPV0mctJP-IQb5PQRpVMoXKVmUwpNCqKPBOx2_x6r0yd2fNsVLLGQpOj_hOZXISFMQ0MnAxrIrBY-44YKh-j0kb86XOzFB5uZmN6beNoYnV19i5BtJobzjv9-GbR1rEm_n2j1LQTSH7AM-EHE0gYU9k5CHjZSDtOh-2tkbmuw7hHxbrN-tokUDsnZdpFU9FlMcll3oQpZvg19jNo-3vrK2xFGYmhjgQJa35C5zyssfRXCqR1K9Q7cjscK2i4OnhJgcZuS6ltiKTBrqqOl",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc94e00c87d1af67060167d8831b",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "site:linkedin.com/in/ \"Alan\" \"Workplace\" \"Paris\"",
+      "site:linkedin.com/in/ \"Alan\" \"Office Manager\" Paris",
+      "site:theorg.com/org/alan \"Workplace\"",
+      "site:linkedin.com/in/ \"Alan\" \"Office & Workplaces\""
+     ],
+     "query": "site:linkedin.com/in/ \"Alan\" \"Workplace\" \"Paris\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/thibault-g"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/margaux-d"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/jeremie-p"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/sophie-b"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/stephane-s"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/amel-r"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/deborah-rippol"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/ujala-a"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/etienne-m"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/alfredo-s"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc96677487d1b53fe921e58d482a",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqV7i8PMnh0CJPZQ5XDMJ652zwo50sUrUxlstV7Mw-vI33rO-LLm4mHR4CkEhxsWLpQk4FcT4UjDTHsSgC6vOp4FEbq3zFMvLcCBtrvXoN-vHskHxlDiCrvdojQSCT0sUSohKdGzwMx2fYlVESZuU1C5qyvmtya1Xuipcb4SitrtaKMXjjm_X5g5zNJiuN9K3S2EOygCug7BXNYMTndacKIW0MxAPIzLSU1yNS8DIXy_kcKvVAFcdtxFmJnfqyVcXRvg2vSkh1BszcxiGH21G3VqkzbtS8jJLeksBS6Q1yEpnL4q10qzCV4CNjuGjVZUqJPH2CKKZk6Sk30ewYMVKjZcfl8371PTljbt8I6ufIp7sLSsUw5mHM6dbK3pDalFY1JljDkUYiO7GUmhIcgspxlTqagJedfr_miXVYeayqz2eQG9iEHiVk63IoqTBqvpGYLsbxDRnbTOHKK4LQt1RH7fSk0Uhw9Vt3VEfmL23_RnNQOpnt_zzYK09Yj6gHytTnG7B6IsP6cCxxCIkD9gBxHdMwSykbUekBGe6URYtaqH_C-bS8QlDufMaiAv91Uc_xrrkToLwkQSe18B9Mx2Q_wrIEl6dHel0asvKFUKUOasd61JrDP34QZ4j4a44XIRCrwW1_dpTxA3S6Dd3IOhSERlXWJgw4AAke_tAsO_AlX7Xm-L1xQaqs1SwHi-7PiFWebpELbVdqKlD6gVl4aAwjuU5i0eKFvJAkS7tadRAHl1z_doP-grh1wPvpjJMEPZtLluRkfBLCeRtaCLTZ8q29UzPCu2o6bkQ0P5SAOlujmIWi996uoHZZ3MEvEjzBuzjpE2tejcfL0K5sDrRqDrKRXmZapAMftvAG-vQaP9NE-E0pmnvUqOsgcto_1L2rQzo_e8iQ2VPndJDqkRkbEkpM8oQmk5iBlCLL1bgh9b4wAkn9Aoq80Q71ijXTH-tm_5ffRu3yI6_yZOk2B9f-_nVWfA3rhTWoW_dUMM9yBuV6msK8MHDazlmBX4swjWowju2IH5LeArSwa5qObm0qc04uWXaxo2yp-vH_SosEAzE7kcNSmA_ilvVOuT4SxwBJ_Pdqco8c1DELhDkoJoFVu7F-xY6bOV3DrnsSBdPrOViAjS4jxFtc0E9vV1-CVNqv0b8iIIlCOLbv_MPaHrdcQGv6j7PVp_OJz8KBFc3vyqdhTJRlld6Gd49HApi5VE7X_jUsDZSi-s8Jr62Vuxtslu2CghV9fxBEWRmAIUEkn0PsBu0hy2Q2Wsq_U6KGHaQqrm4XwdFzBG22ZiroP7XGWjRuhLldEUSPSsn88WhCXIZgzto06MlXAOQzXK-gozbWd-qzaSQ8j2C8Ed_LLSsfiUK9ddgPnDguyky-F91_tbUlxHTqJjBlzRKJSPzJybVhPwMTmJflhR7PD58oGgAaETy2FEmZ1LhhBjAl1qzMxK-bd4k=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc9675bc87d19ac6222c17d5b9f7",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Alan\" \"Head of Workplace\" Paris",
+      "\"Alan\" \"workplace experience\" \"lead\" person",
+      "\"Alan\" \"office manager\" \"linkedin.com/in\"",
+      "site:alan.com \"contact@alan.com\" téléphone"
+     ],
+     "query": "\"Alan\" \"Head of Workplace\" Paris",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://rocketreach.co/alan-boulic-email_206324776"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/9879029a-1d14-4351-80ff-59cf1963d7ff?src=Linkedin"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alan-winkleman"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-be/aide-et-contact"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/80326443.html"
+      },
+      {
+       "type": "url",
+       "url": "https://simplify.jobs/p/e802bf0a-c956-4bfb-9caa-dc60c3ab924b/Workplace-Experience"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alan-carr"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/aide-et-contact"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://jobera.com/job/alan-workplace-experience-facility-management-560f17a2/"
+      },
+      {
+       "type": "url",
+       "url": "https://vockan.com/en/vockan-team/alan-leite/"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en-be/support"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/7059bd81-4363-41fd-b7e0-601917195421?departmentId=e2d57d52-bd4d-433d-881a-9a0adbf7baa0"
+      },
+      {
+       "type": "url",
+       "url": "https://revonect.com/contact/Alan%20Olans/id/62d53164037"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/nl-be/support"
+      },
+      {
+       "type": "url",
+       "url": "https://www.startupjobs.fr/offres/411-office-workplaces-coordinator"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/7059bd81-4363-41fd-b7e0-601917195421?department="
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alan-park-0f9d3a22"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/tags/customer-service/page/2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/81007210.html"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/c208b524-f5a2-48a0-a43c-f763d1b76aed?source=xgA7zbmLWw"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/alan-benedict"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/es-es/ayuda"
+      },
+      {
+       "type": "url",
+       "url": "https://jobs.ashbyhq.com/alan/c0cbc89b-b837-4d95-9e43-1ee41a9e0cf8?source=xgA7zbmLWw"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hellowork.com/fr-fr/emplois/75521868.html"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc99428887d1a57ecbe5d4955ce0",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqX_jL8jYfVf1zucmBdVvvfP-ZANNWGRrsvsZImnEmL8lXbajwJI-RoRrbQkKzhyO3u04tv3oxslRPeIl1R6yIiHeoP26VIWlj-DrFXdpVIEI1N9hF_CXrs3iX2qtxitIjjBoj-yKlCGD80ELGm0W4N8-il7V5Va-Mewu9LgUzybgrK41vx7uFNDzLVaIS3r-O-CH58BUMjaSHgg4zIAcf0j0j1P69Q9PAZht0wxUw0wDQs0jvdOa0eKg77jID5TGQvchjlhjxh9K7ByqDKinCDgRiqNm7ERdLYBxP25zOAPT2Wsnz7sEmBqDLl5zp8qnMo-ngG3XyiLNQ-tammIPnjIaiXWDBO9WctPjXYq7t0WTEoKnSp1OJgUEcyTd9x7HtcFH8bJO601megyyG4uvR7LdAWo4Ebhh8fgSbqQ4v3Ju1oDXYqoaypbvTFkTFdjzt1UpbKsjL8h1JuG-SHY-VfncNbJ57ptloPlRPVqz-KZMt7BRoh4U0GmgcG_J5sWAvZkzPS7aOZr4U6FU6qaGB9vWnmunt3EG5tirfsR5Ic-wI1-D5V_yRzRp099w1ANgri0a-TwIneea7yHo63knuQ0WdktzkE-uCiicPhxIBjoUyNtTLkMktjhFD8GFA_qY-6O0SHwq0ot-ptaW_AoaM57tE5ZUWG7P5SGGdEeCnLB3155QQXtO1atKjj1aeJsDLcvbaF_mb0MI5lOlRyxqyPobzVulqB2KptrA_pOnWAhToLjcVjHZHiB_lwFfPVkh6umD6hWNhB16jOTkHpNP_1GqJ2Ed8Vfp5FOQbF_cFrssvmSGc9P0Rn_mHF5M0mdTBWMsb5hluMFZT0izgqjP00E8d3BWhRvMzjgeguf3SZNGkAgK9PA-1JplTzluxC9N1d0YJvMsoDd_rGAw0McfMy0VJ3OJ6MW0Da85cHfVu38-IRdtt6ZUF5Ss3mrdcW_vwp9T6Ux8DNjCyWagglk7imkJkv2vclv3qdZnqwS7-gMK1aqNVycsGx4nO63lkEnfJ6rh3jncqoav115E4AU34Gr8NH-NNhyr9MGhGGxr0luxlCsoZ2Er3da8mrh-JDMy7e63pRZ8zC58s6NJg3zOte5uLhIb_VoDB9FLVRhYIgLYZgp9nV5yoxQW6IeNnzp4GV9VZvVkqWkK61XHSgrmQclZENooSzyGu7XikYrNEMOzZWZsEvt4s1QIvrMGurBD7sC_zM_LDF3pcEIMIRj_l37GtZkH5oRzGZLrUxDURQlAktPrBYHvGv5GoaC2VWdh4FczDCYCZePCSA5vqtXVGejc-atwfVK7Zx26uujMcE1OvUasLQso8LZ4CO2OZkS7xFpVkMTleQ29sGl3Heyetw8mufqzR3rFE1P1QJvNl6xKW_XaTNXrwrN7kui3JvW3rOfxMngcYXNUK7IPCaF_giWty8gjMt67uTBHuSaYwGDM=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc99548c87d1bf4bc0c53932ddb1",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Lucie Paladino\" \"Alan\" workplace 2026",
+      "\"Lucie Paladino\" LinkedIn Alan",
+      "site:alan.com/fr-fr \"@alan.eu\" contact",
+      "site:alan.com/fr-fr \"01\" \"contact\" téléphone Alan"
+     ],
+     "query": "\"Lucie Paladino\" \"Alan\" workplace 2026",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/aide-et-contact"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/31461a85-f512-f111-a69a-000d3a39bd37/alan--notre-environnement-de-travail-soutient-et-accompagne-notre-culture-d-entreprise-"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/lucie-l-1"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://podcasttranscript.ai/library/12-l-importance-de-la-culture-du-workplace-entre"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/en/leadership-team"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/cgv-shop"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/blog/tout-alan/a/au-dela-de-lecrit-comment-alan-optimise-lexperience-de-contact-avec-le"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leosquare.com/office-tour-alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/culture-workplace-fonctionnel-et-emotionnel-lucie-paladino-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/accessibility-notice"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/tags/customer-service/page/2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.slean.com/episodes-podcast/12"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/cgv-lunettes"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=wpnkVGtfk-o"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/privacy/securite-protection-donnee"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/trust-center"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/assurance-sante/retraite"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/lucie-lefebvre-touchais"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/assurance-sante/fondateurs"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/assurance-sante/tech"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc9be44c87d18a1f2d1b07867a30",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqesay-d_WoL2yx5QCp2UrO59ghQmQ6YN3xjt0OcsoBLprHVjyX7TNu8My1zcVQYTS8qlDI0mV6FtQgZ64Mns67AqcMmbYEZ6Zsnb9lYiTD5y2W4jR4peTv2xx_IhZCuRjc3bUMTPUkYO84EklW77nF_9-Mq5ieCjdPllK9shbCXA0-wLQhv0Luaj4xc8hmxqa9LR1koq1q_9ITukXdBPCYJxG8E3BokcWjr0wwM5ZWBpzzj-dpw3gWfJNqP9J2moUo7RUP1ULnXcIEr2rjHEXI6m7Iw56HI8qpSHALvLxww8NRhggPcHMEdQGdMeCleQBfkOoUe1jVaHJ1CGR63cXFogRoVz6lH1rSCPTUy8J6bH6oYZQA5ZsAnD0aocK6xnUIQz8ihkszo_ac-2dbN6lJwGC2guIyoUqWnZcUWpT4TD2OxcN1SySeqiMd5Mx1Lrwa7lrbTpx53ibRDdZRAti02OVnnTcmSXHhbtuLVUbuPPtcmqMcpebCC95wrQNunOrq8j7ZIpAJR2T4xwAFfRykc1fMUEmJW6Y80i0d3RYLaD77DBhOT-QO6a4xB11Mf_LQXCaGo-fgI37anI7LZaR2G9u2TIbakGnVS0ZQu_4wt0WVaOxXZS6PO3lXKVOm5mIG2HF8W-2aVOGqCPuWYZ-wcYHqv38UcwtSDvqjxGBbEoF_TbyWKevRJjceZyYi_MAVtYHCsbgj4FsSfWNgaBEzguYm-f_DYuYfcIwMUxciNA4qS6q7Cmn3lBUNPsiJOxzK2V5NfLueL5bNvfJ4sJabN2G6QxE8BR6VwCh2UEyqoDguDbAw1MLWUiVlQHIfvnb8tn2ch7QKg3IwLlu866t1v6syK6eywZHAws5TZZ6n04gdvoOzcqLwT-RURbQiYKzIqD84A1hDMXC2GnelH_sfjWrTXmI_eeDJbKELzhYzlJA4l1Me70oaKxyd1NBgjyMimHQ677HI31KHShwdwngTNCTfM_9EYXXcx7RStshC_yko-L-rKM62BVijFcHebkhU5Mh6lTu-uQrUbrV4dvwqoMHmKDyMC2qAk6Wzt5ufc7ShD6tKOkc8mE1sLkPe78HT-pyZLtpAv9POQrAgn01My9485eUArRufQNAXmC24-SREC9_dGYBpePH1lX687oL_iFBXVuA107zQYTrtL4U__ik8MvwpKZ3Sp228hske_Uyr_yKhhSwGOZ7ExyjarO-4bkSGEv_BDLAsOqVwSdlF7eNiZL19mPSPrw_DyA7kHC0hAsV7dFu8E0LMIahjcZMJ3pB_b2qxr2obEHXZJqcvtNwYF4ZY9lr5HV5feKd6-T31QlZJrmD-NSaDDzcwHD2oRu42x6mE1xmj4jWor0RcdjGDEKhpwLIuLiVHq7qy05Ybvp2sCsqK9RYWJPhsvPSCKnnTdr-bUWI0ysgPNKSrSBd7G87kgC9p3nexxWzRH0GW4vq0MDaGcMx9EKE9_OM9yR63AQb7UhpVX5-y-lGsD8D8pUVoTYKq12C628l_Pk=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc9bf4c887d1ba3d451c6ac45217",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Lucie Paladino\" \"linkedin.com/in/\"",
+      "\"Lucie Paladino\" Alan LinkedIn workplace",
+      "site:alan.com/fr-fr/mentions-legales \"@\"",
+      "site:alan.com/fr-fr \"contact@alan.eu\" OR \"contact@alan.com\""
+     ],
+     "query": "\"Lucie Paladino\" \"linkedin.com/in/\"",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://revonect.com/contact/Lucie%20Pale%C4%8Dkov%C3%A1/id/623398631020"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/aide-et-contact"
+      },
+      {
+       "type": "url",
+       "url": "https://pglex.it/en/professionals/lucia-loulou-palladino/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.slean.com/episodes-podcast/12"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/cgv-lunettes"
+      },
+      {
+       "type": "url",
+       "url": "https://revonect.com/contact/Lucie%20Parizet/id/f34407284802"
+      },
+      {
+       "type": "url",
+       "url": "https://podcast.ausha.co/afterworkplace/culture-workplace-fonctionnel-et-emotionnel-lucie-paladino-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/accessibility-notice"
+      },
+      {
+       "type": "url",
+       "url": "https://www.hyperclapper.com/fr/linkedin-profile-finder"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/31461a85-f512-f111-a69a-000d3a39bd37/alan--notre-environnement-de-travail-soutient-et-accompagne-notre-culture-d-entreprise-"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://derrick-app.com/fr/linkedin-profile-finder"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/lucie-l-1"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/trust-center"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfc9f7bf487d1bff485094c9eea06",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yq_uFdFrOItRNHP1JcDhEW43X2lLrShUY7kkezEszqfIpCS5n8YNreNhwEixUvGWiUk2vz_NoV6C_zgv2tW6QeTM60mhABEHFgIqkGl6rk_rz9gkcc4xHpFCrgYE9DctlGBqwxb3WbT3ZgYd_dqvEtdqiyyw6GIzJ0yrAUwFBdqXpPd6YtbO0-8v2U0JCqO9-eLYy5nrX9YgFQ-sPblNgLyxgKPtavbtXbJqtu8UH6U6Hg3i_2TQWXA-rPp__79H2olEuNGFmPO5QOAwDxBUgV3D0jLO2Nw2d5p3KiacTyv0VRrfhxNctWfPaZsBxnYnGnlXHcZgkaTTh7WaPVWiqKUBZt5ymbvnbY4VDSMDVfe1WLuUOev-Fo7ZO3hJ6xEJvjEc_j5Qd5yT6gvSgwt7RyfdCYNSR4CL-6Emp3wM6nlxXJ1FvUrjQufIYNJQ87lWOnWdnczmeDaGk576Ys3uQrIax_ldOByrU-ZoOPT9UnP63Bv8dM8u3r6irefq3HkrAkcOFIGj92X3D_glDdDcpsBETaKUo2ajEEZPGJJ0T8PKy0MfxExQW_YlbB7wz7bzhoC5hHDRXlAyHGNlCd74IcqaaM_Pkx438jajpUEtiAvoQJ85d-GCYLFVoHBtP6I_TyxK9md34_ZbQkLorzlT7LB4IvosuRWEZTk98aDvQ7pl0bgKM108vslDDppKRFnu5Qan8mWeExdLDMufq5AbGxxQafRBKxiAF_cShj3a8_S2P-3R1p-jQ9oqxMR7u4Zl-Bg6pVYgHmlb-Rp9xcnkz2VHNNnjOks8RLWqahEGN9Au74yR0ez8YG3famIzSi3CIeOxE8QNbo9FFdeeeIxmSofAA4qEK7tDE4d1gx9mIY4E0h4T8TOTG9ITdh0AZ6Z9BveC3xJlqlOsn-JzHDjlEwW2SbDcXCJsc-U0EPJEN-FztuSkr4ebtHUBJRTpRmXmosa8LJ0HHds7XU47Hao_gzSvzdvxXWHSKSPQYJDLnsxbnjtdLWrVLY9XhqIPqCS1smOPJhypF1IEDADAcJV50H_q7zw6dvDh0zvazL1ifw1AdR3aSfqNGMjNn65nLk9-LIcJ7zxDfzlIqTTwEM7XRS_I2xazsI_ngcM7b0f4ifnbCus9XJ2jACz4lpyuTKcuMJSTVEcepFIM46zrdg_Sg8jHZtZ1BnAshpSis3TA6-u0As5kGrCZDQVihlvmQfPFGB-JylIkcBc1Wly0RjK5SDq8guxs6S_bUhHESz34audj8fqsVj86TEpwZlvtX3FpyyxyTgbvYSgr8y-y9RO7lkzqcfEGj_5N1tVJrK4HLZc4WHYglz2Qh4vW0yIFg8XzSGdbgLPHP4fNR30da1hqxUhHQMjhbymb3MH-uEXn_oKAANWgLNKZM7X9Cj6RyQjoHXN4KdgJikNXQMay3hjSXii5lit4OUSKQcqoq6IqPB-6HAKSs_nKNADZ3OCiMoaiJqUISmgHxgvCwFqFKcBKkjO319ZrQEdwSwvhvXs46w66wGAMvbhXEQLpMNkKOdUxI-JRYq_8pBF83_CwpvovooPYC3Gl9k03WOr1e8hzh41JvKj9Urc0bbOy-WVZZvjwXV",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfc9fc41c87d18d5baec453749477",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Alan SA\" \"contact@\" Paris assurance",
+      "\"Alan\" \"bonjour@alan.eu\" contact",
+      "site:alan.com/fr-fr \"hello@alan\"",
+      "site:alan.com/fr-fr \"@alan.eu\" \"contact\""
+     ],
+     "query": "\"Alan SA\" \"contact@\" Paris assurance",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://infonet.fr/entreprises/81835307000050-alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://selectra.info/assurance/assureurs/alan/telephone"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/aide-et-contact"
+      },
+      {
+       "type": "url",
+       "url": "https://leserviceclient.org/contacter-alan-assurance/"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/cgv-lunettes"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/contact"
+      },
+      {
+       "type": "url",
+       "url": "https://local.infobel.fr/FR107986080-0173177299/alan-paris.html"
+      },
+      {
+       "type": "url",
+       "url": "https://www.pagesjaunes.fr/pros/61475591"
+      },
+      {
+       "type": "url",
+       "url": "https://le-serviceclient.fr/comment-contacter-alan-assurance/"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/tags/customer-service/page/2"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/accessibility-notice"
+      },
+      {
+       "type": "url",
+       "url": "https://www.comparateur-mutuelle-sante.fr/assureurs-sante/alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://goodassur.com/alan/telephone"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/trust-center"
+      },
+      {
+       "type": "url",
+       "url": "https://alan.com/fr-fr/privacy/securite-protection-donnee"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfca393b887d1aaae3ab4bcfb23fe",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqMsFZSuoBaoQ6o6kwXCxN4AGzR_RAFE5rztvux2TvJfPl4Jw4TNrua1A2ieYyBBBAYZghe-tR6aw3iM7uHzqVXMDQHQ3rNAE74Q6SCH71F4GKg6dxuDTeO548it7HR6ENEsyJcKBoL71dWm2knvWx0hqaCPLn73wGaooHvvHtLZEInzGVv_0bJzLhJcob8rBuC5xTp0QEo21CF5Qe7zj9KhjrNVk0ZUMunuUlrRKUPJ5owSxNufvZlkGiAiCO4shdvpZj-pkPPXiVqVbZRmJW9ZzsW5meCu0-OqsEOjE0YSBZAAcXk8nMdwu3_kjJ8lQ35Qp1UZxq4iJMGbNBaqOL-ZGlm0IdFe_xpiT_4oIec0hzD8FKosTwzB02EKePDCVgRpb8Va4fG5mu1BjpKqqftHR7nuWjVr96_ykjnHdOUNwo8U2ROEShbxK4bMmdjFR3Y20tDZ8hUSwdJqXKm9LzTL1PRGU2hoBUk-HoWV7rVHPlrnyyEHV-a2e10hsMkFTGPjhzGGz2TTJ4eB2G9oB1KDNsHR8c_EUGUV-RTEzHOy4jj2BWjslb7KWU1NLC29PDvECrPRy2fcHn_bQ3ypbD3iPEaptmhmTGVJHolwQTqUge7gDL9NydpreGYsTMd5u2jVXNeMEhjVGe4hQrMwyw_g-fFWHIPBboJU0NFak809LlVE_ldQvPWRarGekcOsmHIyNVXI4axH3MGE6D19iCMmYFSO3gEfXTeJzz4rfUNxSIN4e5-Ap5RWDvdWIUXC5uAClVH--Vpv-Ec5h1qMiTb3D-sIfWfzGEMR3oOKhc83LWiGgFU1SuiWC1cmrHcc0VMu4BoiGVPf891AGoB4o_7tJc9qSrGoo2ConHDxfBjA0u89WDzZ9S11R8Jk6kvBGt3GygmNoFeCG1K3OVvy90RNehElwLBC-jo28Kk-7aHFHMjVDYfwUml2OPdnrttgQSdSkOA-nqHod1PxfGpWGjQ-kij6AawR7Gx38v6p_tvimux9oJaOuVzaCmq-cMw0W6odlIM6Bk3cw42FQMBSJR0edsUSTpdp_4ybyA4ZEZgg8gWHE9zTvqZLI5DheXrhpMUIoZ0U-BziiN2JEcJoCBTwDua2OD_tYZqOP2-Z0UmNsmlshRLXvC6DW21sOBDOfEdxeZw92iBzcb0yOndMOSDa36vSYZ_ta9PtMgWMEJ-iJo4r14YGefybnmkyTQp_IsOIyQov9wxn5VHb02z9UJ30q7XdgkebRmJJuNCif-q9O7fsgdODw9Z46jwJMjZenR33S-I-C_2giXC4oWr-IJ4VF5Sp0aKUkMDFDjRn6bh5xYGEk9NqlXMsgZoYNderRNWyrLIf4MZBhYwdpA_XOcdTEaDI1rwqHwBfJjR8Gc23uofSdaC5cz392lHQDxqM_vs4zTr1lM8ERKQeTBpXZSdulLqHgoDLj80Tr6bx-EhVkaMoO1mS35MzsxwaHGCCSseI-cTkI-nMyhwo0e2WMNZYWXzxSQ7yf247ULYugK-XICEs5qr3YjI-FmsVBBQbLrjDbQUqHGzIWTD7t46DbHtNX4uhHImJToTH_rKHg8B8uBRNwqwKWVQs0VetBcns-v8-nhc5VOGJlFcZfofr4cnpezGgYX_FyYzz6LekkqhzvZ-ALwjtf9mIgB9Q8gTD7vTs58FluK6gQ3NFH_6Pvss9rImiN5jjZR_B9xk5NgOXLdFo3G6ksaVbafT1rQfIWc86nQbuW9-ZNZnQToDKMVwV_GclGiWaXaKC3Oj4qhU1T9_akFvNWBJvAyoMjKlN-AXxBKwDmip5m7c5QDSAsXPMKC09LLAkluk5uC1-6BBs7dQbIdZukij6iodFVkfcy9c-jMFWo0OCNC5sVhzfhd8OyP-38oV1DVNNwPXPlfzH0=",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfca3fcac87d1b87698fde4f103cf",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "open_page",
+     "url": "https://www.republikgroup.com/articles/31461a85-f512-f111-a69a-000d3a39bd37/alan--notre-environnement-de-travail-soutient-et-accompagne-notre-culture-d-entreprise-"
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfca51dd887d192181cede3cd02a9",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yq_RvmUJixq_B7rGl8ZNke01AhKq-TRQV2fm7Q4IhnCV5vt86LOXwLwV7dD3xfPHPV3irLdcnEbYbfJVyD_08holhJukdT-9AcQwZTMitFJnndte-mH9bSgSZhfWer5dkTXzmwobLp8kWdDhjvN4vasKhk7iId6AxuoizzTEMtWLeQ8phzT0y3nk0fuOs1mFT0IeHiA_VlpqVI_Wq6CeFX97IAT7YqVX8N6VF_up3XTHNAORXnX6FBExqmlb0DDpvM1t2dY7Jj9EBJ6tbjwiclyheseXnOyJtKEDdcBTBjpzaR5Wkc9eFE3Yl2sUO-fpisX1kzZ-fLByAL--CGuM5VDsjgs0nd4fBXasDK7a0Lmj8Y_BhaGs7oX5g0T6KUIsKAryjWjQHMeEc71yMxx3s02jz2Ge35X0p_V4Dvx0I1BsQge1HLUcjpuX-WLJPNPQrIFIkwLbcHpR2fO3ou9P2oJe6fhtOHzz6rMKdFXzDoLoPpgtWuZ2BRd_6c5L_p6gwl0jIqALwwbJpxGyk_wYln7r6Rexl50qnKmFjTV7BzYWTIXwSM0wqqXgoO5g14MI6Ixt-QeCF9St8PAr3CDv9WLglaCDHNeWaeTbBeame7g9MouQarXGEyxppNi5O47I5BrwdZVMoMUeTSdkr7j1q_DSHJWFCQWg9nGD3A5x7k0uokDsmqRI6ZotK5fCyNE7_fS0NNjNUnYTdOKnBqpezar44z-wysKLwKRSzCKCPrMkTD2uFeE2j0gcaYGJrBT3MFcDC6WN1SzS7RQ8EwY32z_ns1vPWbtVBiDCz-mmOa9J-Do3YC36pUUfE6U_BAffKc97eEWQUfHPUqt-1OV3QOVJ4R55wB9oNX8rxu_prakIdmbeMeqPQ7_Dsk-WErmmKOWIxi0i42240W7uHCBOhyVf9rG7ByaZ7gzVJYRv-7RIRdtHcEkp5y708MFWQ3zP2oXRIweRCbTSvxxpZZp2mhENzDUO1PWLNsDp40OfyqQHGpT6J0mJ4w53uhGKHQKomlI_8HfkzSL1dVOlQ5h3kCYlARpnICznu0X6LqA-LqAwTTvOgYRQgu-1YJO0Yfb6bmaJZdIQlO36JXCp1-PWyhN-qwk2dqB0C_3yYsFdrnEbVX9qcy6FVG9mqI-74-hRm-TEzPLG8cT8p9V_oUUxhtwCQVadOLUVTq43VwOr02yl9I9yQft7T6SFM1v2S_s70TVVoXThfJsTOjSQ_UaAAWToANDA33P2TSiFlErmKBJL4vF2JeF3zbELF5BaKHZFa9ESal96PuI7jNIkN1C6gC5YzrlPZhQ1u7ifeYxjiYNmYVtBIPOtfUToCugEkrIBH8mbzUCFNUMFE3qPPVx7Ns3wmhKeTiQ-1MyiJElL8cOmprBCi3ydy2g2MreM8vWvAJmfCeunN-61Au6tSsG7vqyo7DVIyCZ2xhnTjg-lIcV3OIdiev7WhxjFW4aNMgN3SO3khidkhQA6_XyfZhYM0rUkZwZRr04xtUoNqaawpF0N2YCfmP0rxA4SHmoeBQhr6aU_JCuG0awek8_V74zHJIPhhB8mG7Jq0PWE55sRfqjcF3NpJ24GSmGLAUITq2KFzqG71_jvYUHl439m7SKbKiEnzt2iQRVjAr-Uq6xgT_G9XdTzO3s_k0NqdvtiqbADev",
+    "summary": []
+   },
+   {
+    "id": "ws_0f001af41d37e5b7006b1bfca56aac87d1b22d1346deeb3d2e",
+    "type": "web_search_call",
+    "status": "completed",
+    "action": {
+     "type": "search",
+     "queries": [
+      "\"Lucie Paladino\" \"2026\" Alan",
+      "\"Lucie Paladino\" \"2026\" workplace",
+      "\"Lucie Paladino\" \"Alan\" \"2026\" LinkedIn",
+      "\"Pauline\" \"Alan\" \"Workplace\" manager"
+     ],
+     "query": "\"Lucie Paladino\" \"2026\" Alan",
+     "sources": [
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/31461a85-f512-f111-a69a-000d3a39bd37/alan--notre-environnement-de-travail-soutient-et-accompagne-notre-culture-d-entreprise-"
+      },
+      {
+       "type": "url",
+       "url": "https://podcasttranscript.ai/library/12-l-importance-de-la-culture-du-workplace-entre"
+      },
+      {
+       "type": "url",
+       "url": "https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan"
+      },
+      {
+       "type": "url",
+       "url": "https://me.sh/profile/pauline-allan"
+      },
+      {
+       "type": "url",
+       "url": "https://vibepeoplestudio.com/vibehub/vibemakers-alanpaulin"
+      },
+      {
+       "type": "url",
+       "url": "https://www.leosquare.com/office-tour-alan/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/le-reportage-de-la-redaction/salaires-l-entreprise-alan-ou-la-transparence-radicale-5816352"
+      },
+      {
+       "type": "url",
+       "url": "https://entreprises.lefigaro.fr/dirigeant-allain-pauline-e4ce3ef9"
+      },
+      {
+       "type": "url",
+       "url": "https://lessentieldeleco.fr/7661-alan-la-startup-qui-inquiete-les-mutuelles/"
+      },
+      {
+       "type": "url",
+       "url": "https://www.youtube.com/watch?v=wpnkVGtfk-o"
+      },
+      {
+       "type": "url",
+       "url": "https://www.malt.fr/profile/paulineblanc2"
+      },
+      {
+       "type": "url",
+       "url": "https://www.slean.com/episodes-podcast/12"
+      },
+      {
+       "type": "url",
+       "url": "https://www.eurac.edu/en/people/lucia-paladino"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/alan/org-chart/lucie-l-1"
+      },
+      {
+       "type": "url",
+       "url": "https://theorg.com/org/ferrero/org-chart/pauline-hoinard"
+      },
+      {
+       "type": "url",
+       "url": "https://www.audible.com/pd/B0DFMPKMLF"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rs_0f001af41d37e5b7006b1bfca80d4087d18b0fdb6544ca70b9",
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrG_yqx3nW9NkdhASVElz9Sfr0-mlckXMKAOAN0Thk5UMWhQPLEvl77WJkXRlpZodURAIZvMHA5YBP8-sy3L7rs81CJiAAjvhFHsvdFYGRbmNCwLjBobbNYKcefs5jqvmPz4WT999UfBQslT-FtldYDJ126hoTRDyO4l2owrio5Bv3vf2BKBY9QYkszXi-EO3jW8U1Zx16MtyrmVfs7grV51-zZ-L1yqq6EcEAvCHppOOTMDgrjxTcFLwnBZOZy5zLwFc0b-_w_vU8ma53XblCSzaPDlwaDiN9lYwWg5cqhBdaagy1qyPbZ42xEUhEWSKn5AHIwW92TXaWsvbFqfKUBEmBXvJjGanEc_JRubpIFoAYYxcxpe7hsNYyu_mbojyRab0Q4-Z6vFFF5fYx-DqAtRsoi7S_1elJHR9Si0ygm1LAPBk53FuEg6CErXUc5DiVnq6947Uvy4fDOj1DzxhpHBmpVELAa3klH45NARIetgELqk_ep2uTgytHXIPUHis3SKi6uBf3cujI4yzVeylQqCxGFpuMXnDsLM0WlGywqXJO0jdDutHM_XTaJLxzVvA970EXtQijhFS-d3-bAUub-YTHHbY4kqGgTLm3Ok6c4jDaCz8wGm5S7aE6aFFCrezKW2odEwppJYMUtLnNj23al9F6To9CuGx79UIOrDTUK6iaXB2vglbglc6pnxiz9FN3m9Wz66gZjTZaCuDBMZlBaSoCm-l9VR1ctnItaEl84w5DbmmZ_lFqPBO3GK0i9RuXz_mKFbvCd_TcPzVGmZlfpAZJALWfWwU9Vl4YTaiHGdgVUxIgcyAQqkja6jVnlj0YHw2KhhBIh4erkNAn0kM079_2BkfNBEt54fCa3_Pp5XYo7mVTZg13rEIyBtOtM8d5tXsH22D2ZffvxJ9attr0I4n9TzhlI_AWFQmcBS2SBUvyHJ8Q4tIst6wc7HnPTRz9D9gVRNQ0AH-MwHy_Z_R3tyHp_Q1i_OZ03IWZ2GDgYOviU4ohtNFxkoCgFS0nKO-jXyIuTWZirWfWQk9689Y6QZhWdK5boSzj3_DXlczeicvh2aFVjgd9KOGfo_7G0kC_8Ys17zHaDl46CaeR5Kf9xdTcQg6BRPa1_hVdurrSozHda1sN2qPcTEG5-P4Sg1gxJRYqloJb1G3ketrCrczdneTD1AwvZIuFalEIZNgFkyPvqLx3jOKlnBA9Lf5C6ftECFKsYr9WCBy5ON57SmC95lkSbdKQJ_0Xc8qvjPDgCc_uNtke0hUmH0JE4V-PFY1bzr3wLJ7-yv73J-HaRtSJ49T2GsCOZqb1IE5LWnC_ZKziD49tAr6lfb_0PJmv6Pecl_Y72uV3qqBfHfbCTM-fJHKoqt19g_6RUYIjif2YyGNWTD0KqhnwLqTnLUUAwYxGhHDKY8EFoyOxLIrHKYeAALRviyUDWcTfnBDP3KCDxPuLOtpQEuKDLagDvV5rkPioJ0U4p2DcjeIjrfiGg6MqlPmJKFIyBT6eGxt9Wfh2lUt-0z_wwjKkXncNlhxbjIhwqdapANiYATK1qeeuKCJeULIIACMk9FKXwNQz4pxvUX7gW5m0tlaOIhNoK4mxQ8RA0jtqu4se-HHXZiZ9SExTn1iYa2524oPLludEgg_M-vRboBt1haSLa6ARm4UGAN5B29-_90gMNVRyjQvROBWDL3gpwk27QOVTV8aWgbdrOL1HsEtGY4j-Q0uUWJdE86gtQzaRSRREnm017V_UwIaCpJHL5S1rIbO-DeFP6w7yUSPPMAc1SMHxyZOaoURCM3Y9SS4IETIFMdln4S1jhk_-C1uHNxU3hlUW64SNCNbYvXDtRf30CoqS94CTfVkrVc4C46BzSrgWWz2n6jmME7LZkDyRCIAyI-8FL92yJdCvQHmGLikKTTYhCurumy5PW0RBVbydgrmq2wh22TZlJ0K29omh4fi4eFe4StSFeAOl6xtvzaG9Prvm7jAAgvHmA9eZroI0fKXgWuZ1jTRpdaxsPlN5x4RlU9nxXiHHBKXTs8bMnfU=",
+    "summary": []
+   },
+   {
+    "id": "msg_0f001af41d37e5b7006b1bfca8b99487d1ba1950778df47154",
+    "type": "message",
+    "status": "completed",
+    "content": [
+     {
+      "type": "output_text",
+      "annotations": [
+       {
+        "type": "url_citation",
+        "end_index": 1100,
+        "start_index": 938,
+        "title": "Le Portrait DETourné de Lucie Paladino, Workplace Lead chez Alan",
+        "url": "https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan"
+       }
+      ],
+      "logprobs": [],
+      "text": "{\n  \"people\": [\n    {\n      \"name\": \"Lucie Paladino\",\n      \"title\": \"Workplace Lead\",\n      \"decision_maker\": true,\n      \"linkedin_url\": null,\n      \"email\": null,\n      \"source_url\": \"https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan\"\n    }\n  ],\n  \"generic_email\": \"contact@alan.eu\",\n  \"generic_phone\": null,\n  \"generic_source_url\": \"https://selectra.info/assurance/assureurs/alan/telephone\",\n  \"notes\": \"Lucie is the closest documented workplace buyer: a February 2025 interview identifies her as Alan’s Workplace Lead and describes her team’s office-fit-out projects. I could not independently confirm that she still holds the role as of December 2026, or verify that she personally approves furniture purchases. The generic email is published as a customer-service contact, not a procurement contact; no public reception number was verified. ([republikgroup.com](https://www.republikgroup.com/articles/b8cf6a97-f512-f111-a69a-000d3a39bd37/le-portrait-detourne-de-lucie-paladino-workplace-lead-chez-alan))\"\n}"
+     }
+    ],
+    "phase": "final_answer",
+    "role": "assistant"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 1.0,
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "description": null,
+    "name": "lead_contacts",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "people",
+      "generic_email",
+      "generic_phone",
+      "generic_source_url",
+      "notes"
+     ],
+     "properties": {
+      "people": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "title",
+         "decision_maker",
+         "linkedin_url",
+         "email",
+         "source_url"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "decision_maker": {
+          "type": "boolean",
+          "description": "true if the role is in the list above"
+         },
+         "linkedin_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "source_url": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "generic_email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_phone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "generic_source_url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "notes": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "strict": true
+   },
+   "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "web_search": {
+    "num_requests": 27
+   }
+  },
+  "tools": [
+   {
+    "type": "web_search",
+    "return_token_budget": "default",
+    "search_content_types": [
+     "text"
+    ],
+    "search_context_size": "medium",
+    "user_location": {
+     "type": "approximate",
+     "city": null,
+     "country": "FR",
+     "region": null,
+     "timezone": null
+    }
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 42624,
+   "input_tokens_details": {
+    "cache_write_tokens": 166,
+    "cached_tokens": 4339
+   },
+   "output_tokens": 1071,
+   "output_tokens_details": {
+    "reasoning_tokens": 800
+   },
+   "total_tokens": 43695
+  },
+  "user": null,
+  "metadata": {}
+ }
+}
